@@ -821,4 +821,16 @@
       if (fileA.type.indexOf('image/') === 0 && fileB.type.indexOf('image/') === 0){
         try{
           var pct = await visualDiff(fileA, fileB);
-          if (pct < 1){ msg = 'A simple vista se ven iguales, pero el archivo cambió. Pasa al enviarlo por WhatsApp o
+          if (pct < 1){ msg = 'A simple vista se ven iguales, pero el archivo cambió. Pasa al enviarlo por WhatsApp o al recomprimirlo.'; }
+          else { msg = 'Hay diferencias visibles: aproximadamente el ' + pct + '% de la imagen es distinto.'; }
+        }catch(e){}
+      }
+      d.textContent = msg;
+    }
+    $('cmpHash').textContent = 'Huella del original: ' + ha.slice(0,16) + '… · de la copia: ' + hb.slice(0,16) + '…';
+    out.style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>
