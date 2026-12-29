@@ -42,7 +42,7 @@
     const a = document.createElement('div');
     a.id = 'aviso'; a.setAttribute('role', 'region'); a.setAttribute('aria-label', 'Estadísticas de visitas');
     a.innerHTML = '<style>#aviso{position:fixed;left:12px;right:12px;bottom:12px;z-index:9;max-width:560px;margin:0 auto;padding:16px;border-radius:14px;background:#121a2b;color:#eef2f9;font:15px/1.45 Inter,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.6)}#aviso p{margin:0 0 12px;color:#eef2f9}#aviso div{display:flex;gap:10px}#aviso button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid #39FF88;background:#0a0e17;color:#eef2f9;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}#aviso a{color:#39FF88}</style>' +
-      '<p>¿Nos dejas contar tu visita con Google Analytics? Usa cookies. Tus imágenes no se envían nunca. <a href="privacidad.html">Más información</a></p><div><button type="button" data-v="no">No</button><button type="button" data-v="si">Sí</button></div>';
+      '<p>¿Nos dejas contar tu visita con Google Analytics? Usa cookies. Tus archivos no se envían nunca. <a href="privacidad.html">Más información</a></p><div><button type="button" data-v="no">No</button><button type="button" data-v="si">Sí</button></div>';
     a.querySelectorAll('button').forEach(b => {
       b.onclick = () => {
         const antes = activa;

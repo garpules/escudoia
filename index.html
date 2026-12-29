@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070a11">
 <title>EscudoIA: ¿real o IA?</title>
-<meta name="description" content="Sube una imagen y mira las pruebas que guarda el archivo: marcas de IA, programas de edición y datos de cámara. La imagen no sale de tu dispositivo.">
+<meta name="description" content="Sube una imagen o un vídeo y mira las pruebas que guarda el archivo: marcas de IA, programas de edición y datos de cámara. Nada sale de tu dispositivo.">
 <link rel="canonical" href="https://escudoiapp.com/">
 <meta property="og:title" content="EscudoIA: ¿real o IA?">
-<meta property="og:description" content="Sube una imagen y mira las pruebas que guarda el archivo.">
+<meta property="og:description" content="Sube una imagen o un vídeo y mira las pruebas que guarda el archivo.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://escudoiapp.com/">
 <meta property="og:image" content="https://escudoiapp.com/escudoia-logo.png">
@@ -49,7 +49,7 @@ h1{font-size:clamp(84px,23vw,170px);line-height:.94;letter-spacing:-.03em}
 .res>div{flex:1 1 320px;min-width:0}
 #resultado{padding:40px 0 0;scroll-margin-top:12px;outline:0}
 .foto{position:relative;border-radius:16px;overflow:hidden;background:var(--f);line-height:0}
-.foto img{display:block;width:100%;max-height:560px;object-fit:contain}
+.foto img,.foto video{display:block;width:100%;max-height:560px;object-fit:contain}
 .foto svg{display:block;width:100%;height:auto}
 .foto p{line-height:1.5;padding:48px 20px;margin:0;text-align:center;color:var(--s)}
 .arch{margin:10px 0 0;font-size:14px;color:var(--s);overflow-wrap:anywhere}
@@ -87,7 +87,7 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 <main class="w">
 <section class="hero">
 <h1>¿Real o&nbsp;IA?</h1>
-<p>Sube una imagen y te enseñamos las pruebas: qué encontramos y qué significa.</p>
+<p>Sube una imagen o un vídeo y te enseñamos las pruebas: qué encontramos y qué significa.</p>
 </section>
 
 <section id="laboratorio" aria-label="Laboratorio">
@@ -100,7 +100,7 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 <a class="ver" href="#ejemplo">Ver un ejemplo</a>
 </div>
 <input type="file" id="archivo" accept="image/*,.heic,.heif,.avif" hidden>
-<p class="nota">La imagen no sale de tu dispositivo.</p>
+<p class="nota" id="nota"></p>
 </div>
 <p id="pronto" hidden><b>Todavía no está abierto. Lo abrimos cuando acierte de verdad.</b></p>
 </div>
@@ -129,10 +129,10 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 <section style="padding-top:72px">
 <h2 style="margin-bottom:10px">Preguntas</h2>
 <details><summary>¿En qué se diferencia de otros detectores?</summary><p>Aquí ves la prueba en vez de un porcentaje sin explicación. Si no hay pruebas suficientes, te lo decimos. Y como ningún detector acierta siempre, cada resultado enseña también sus límites.</p></details>
-<details><summary>¿Qué miráis exactamente?</summary><p>Los datos que el archivo lleva dentro: el programa o la cámara que lo creó y las etiquetas que dejan muchos generadores de IA. Todavía no analizamos la imagen en sí, así que una imagen de IA sin esos datos saldrá como «Sin pruebas suficientes».</p></details>
-<details><summary>¿Y si la foto me llegó por WhatsApp?</summary><p>Al enviarla suele perder sus datos ocultos y queda menos que mirar. Si puedes, pide el archivo original.</p></details>
+<details><summary>¿Qué miráis exactamente?</summary><p>Los datos que el archivo lleva dentro: el programa o la cámara que lo creó y las etiquetas que dejan muchos generadores de IA. Todavía no analizamos la imagen, el movimiento ni la voz, así que una imagen o un vídeo de IA sin esos datos saldrá como «Sin pruebas suficientes».</p></details>
+<details><summary>¿Y si me llegó por WhatsApp?</summary><p>Al enviarlo, el archivo suele perder sus datos ocultos y queda menos que mirar. Si puedes, pide el archivo original.</p></details>
 <details><summary>¿Editada es lo mismo que hecha con IA?</summary><p>No. Una persona puede retocar una foto real sin usar IA, y por eso lo separamos en dos resultados.</p></details>
-<details><summary>¿Cuándo abren vídeo, texto y código?</summary><p>De uno en uno, cuando cada detector pase sus pruebas.</p></details>
+<details><summary>¿Cuándo abren texto y código?</summary><p>De uno en uno, cuando cada detector pase sus pruebas.</p></details>
 </section>
 </main>
 
@@ -143,6 +143,7 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 </div></footer>
 
 <script src="detector.js"></script>
+<script src="detector-video.js"></script>
 <script src="analitica.js"></script>
 <script>
 (function () {
@@ -151,7 +152,7 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 
   const T = [
     { n: 'Imágenes', s: 'Abierto', c: '#39FF88', on: '#103020', p: '#0c2016', d: 'Fotos, capturas y dibujos. Buscamos en los datos ocultos del archivo marcas de IA, programas de edición y rastro de cámara.', i: 'M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 8.5h.01' },
-    { n: 'Vídeo', s: 'Próximamente', c: '#6fb1ff', on: '#13294a', p: '#0e1d35', d: 'Revisaremos el movimiento, las caras y si la voz encaja con los labios.', i: 'M3 6h12v12H3zM15 10l6-3v10l-6-3' },
+    { n: 'Vídeo', s: 'En pruebas', c: '#6fb1ff', on: '#13294a', p: '#0e1d35', d: 'Vídeos MP4, MOV y WebM. Buscamos en los datos ocultos del archivo marcas de IA, programas de edición y rastro de cámara. Todavía no miramos el movimiento ni la voz.', i: 'M3 6h12v12H3zM15 10l6-3v10l-6-3' },
     { n: 'Texto', s: 'Próximamente', c: '#ffc24d', on: '#3a2b0d', p: '#261d0b', d: 'Trabajos, artículos y mensajes. Señalaremos los párrafos sospechosos y explicaremos por qué.', i: 'M5 5h14M5 10h14M5 15h9M5 20h5' },
     { n: 'Código', s: 'Próximamente', c: '#d3a1ff', on: '#2e1b47', p: '#1f1431', d: 'Buscaremos en un programa los patrones típicos de una IA.', i: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14' }
   ];
@@ -162,12 +163,21 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
     b.onclick = () => ponTab(i);
     $('tabs').append(b);
   });
+  const MEDIOS = [
+    { acepta: 'image/*,.heic,.heif,.avif', elegir: 'Elegir una imagen', otro: 'Elegir otra imagen', nota: 'La imagen no sale de tu dispositivo.' },
+    { acepta: 'video/*,.mkv', elegir: 'Elegir un vídeo', otro: 'Elegir otro vídeo', nota: 'El vídeo no sale de tu dispositivo.' }
+  ];
+  let actual = 0, ocupado = false;
   function ponTab(i) {
     const t = T[i];
     [...$('tabs').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
     $('panel').style.background = t.p;
     $('pt').textContent = t.n; $('pt').style.color = t.c; $('pd').textContent = t.d;
-    $('abierto').hidden = i !== 0; $('pronto').hidden = i === 0; $('pronto').style.color = t.c;
+    const m = MEDIOS[i];
+    $('abierto').hidden = !m; $('pronto').hidden = !!m; $('pronto').style.color = t.c;
+    if (!m) return;
+    actual = i; $('archivo').accept = m.acepta; $('nota').textContent = m.nota;
+    if (!ocupado) $('elegir').textContent = m.elegir;
   }
   ponTab(0);
 
@@ -208,25 +218,30 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
   async function revisa(f) {
     if (!f) return;
     const mio = ++turno;
-    $('elegir').disabled = true; $('elegir').textContent = 'Revisando…';
-    let r;
+    ocupado = true; $('elegir').disabled = true; $('elegir').textContent = 'Revisando…';
+    let r, video = false;
     try {
-      if (f.size > 80 * 1024 * 1024) r = { veredicto: 'El archivo es demasiado grande', pruebas: [{ t: 'Máximo 80 MB', d: 'Prueba con una imagen más ligera.' }] };
+      // Manda el contenido, no la pestaña: un vídeo soltado en «Imágenes» se revisa como vídeo.
+      video = await EscudoVideo.esVideo(f) || /^video\//.test(f.type);
+      if (video) r = await EscudoVideo.analizar(f);
+      else if (f.size > 80 * 1024 * 1024) r = { veredicto: 'El archivo es demasiado grande', pruebas: [{ t: 'Máximo 80 MB', d: 'Prueba con una imagen más ligera.' }] };
       else r = await EscudoDetector.analizar(new Uint8Array(await f.arrayBuffer()), f.name);
     } catch (e) {
       console.error(e);
-      r = { veredicto: 'No hemos podido revisar esta imagen', pruebas: [{ t: 'Archivo dañado o poco común', d: 'Prueba con otra copia de la imagen.' }] };
+      r = { veredicto: 'No hemos podido revisar este archivo', pruebas: [{ t: 'Archivo dañado o poco común', d: 'Prueba con otra copia.' }] };
     }
     if (mio !== turno) return;
     if (window.EscudoAnalitica) EscudoAnalitica.evento('analizar', { resultado: r.tipo || 'error' });
-    $('elegir').disabled = false; $('elegir').textContent = 'Elegir otra imagen';
+    ocupado = false; ponTab(video ? 1 : 0);
+    $('elegir').disabled = false; $('elegir').textContent = MEDIOS[actual].otro;
     if (url) URL.revokeObjectURL(url);
     url = URL.createObjectURL(f);
-    const img = new Image();
-    img.alt = 'La imagen que has elegido';
-    img.onerror = () => $('foto').replaceChildren(crea('p', 'Tu navegador no puede mostrar este formato, pero sus datos sí se han revisado.'));
-    img.src = url;
-    $('foto').replaceChildren(img);
+    const vista = document.createElement(video ? 'video' : 'img');
+    if (video) { vista.controls = true; vista.muted = true; vista.playsInline = true; vista.preload = 'metadata'; vista.setAttribute('aria-label', 'El vídeo que has elegido'); }
+    else vista.alt = 'La imagen que has elegido';
+    vista.onerror = () => $('foto').replaceChildren(crea('p', r.tipo && r.tipo !== 'error' ? 'Tu navegador no puede mostrar este formato, pero sus datos sí se han revisado.' : 'Tu navegador no puede mostrar este archivo.'));
+    vista.src = url;
+    $('foto').replaceChildren(vista);
     $('nombre').textContent = f.name + (r.formato ? ' · ' + r.formato : '');
     pinta($('salida'), r);
     $('resultado').hidden = false;
@@ -238,7 +253,7 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
   const suelta = $('panel');
   addEventListener('dragover', e => { e.preventDefault(); suelta.classList.add('sobre'); });
   addEventListener('dragleave', e => { if (!e.relatedTarget) suelta.classList.remove('sobre'); });
-  addEventListener('drop', e => { e.preventDefault(); suelta.classList.remove('sobre'); ponTab(0); revisa(e.dataTransfer.files[0]); });
+  addEventListener('drop', e => { e.preventDefault(); suelta.classList.remove('sobre'); revisa(e.dataTransfer.files[0]); });
 })();
 </script>
 </body>
