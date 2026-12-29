@@ -289,7 +289,7 @@
     } else if ((completa || captura) && !pantalla) {
       r.tipo = 'real'; r.veredicto = 'Parece grabado con una cámara';
       r.pruebas = [...camara, ...notas, { t: 'Sin programas de edición', d: 'El archivo no nombra ninguno de los que conocemos.' }, sinIA];
-      r.limite = 'Esos datos se pueden falsificar, y un corte hecho en el propio móvil puede no dejar rastro. Esta versión no analiza la imagen ni el sonido.';
+      r.limite = 'Esos datos se pueden falsificar, y un corte hecho en el propio móvil puede no dejar rastro. Todavía no analizamos el sonido.';
     } else {
       r.tipo = 'sin'; r.veredicto = 'Sin pruebas suficientes';
       r.pruebas = [...notas, ...camara];

@@ -62,6 +62,7 @@ h1{font-size:clamp(84px,23vw,170px);line-height:.94;letter-spacing:-.03em}
 .res li>div{min-width:0;overflow-wrap:anywhere}.res li b{display:block}.res li span{color:var(--s)}
 .lim{margin:20px 0 0;padding-top:14px;border-top:1px solid var(--l);font-size:15px;color:var(--s)}
 .lim b{color:var(--t)}
+.mas{margin-top:22px;padding:16px;border:1.5px solid #6fb1ff;border-radius:14px;background:#0e1d35}.mas p{margin:10px 0 0;font-size:14px;color:var(--s)}.mas .elegir{width:100%;box-shadow:none}
 .casos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}
 .casos button{min-height:48px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--v);background:var(--f);color:var(--t);font:600 15px/1.25 Inter,sans-serif;cursor:pointer}
 .casos button[aria-pressed=true]{background:var(--v);color:#06130b}
@@ -110,7 +111,7 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 <section id="resultado" hidden tabindex="-1" aria-live="polite">
 <div class="res">
 <div><div class="foto" id="foto"></div><p class="arch" id="nombre"></p></div>
-<div id="salida"></div>
+<div><div id="salida"></div><div class="mas" id="mas" hidden><button type="button" class="elegir" id="mirar">Analizar también la imagen</button><p id="mirarnota" role="status"></p></div></div>
 </div>
 <div id="zonas" style="margin-top:24px" hidden><p class="arch"><b>Mira las esquinas.</b> Muchas IA ponen ahí su logo o su nombre.</p><div class="zonas" id="recortes"></div></div>
 </section>
@@ -131,7 +132,7 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 <section style="padding-top:72px">
 <h2 style="margin-bottom:10px">Preguntas</h2>
 <details><summary>¿En qué se diferencia de otros detectores?</summary><p>Aquí ves la prueba en vez de un porcentaje sin explicación. Si no hay pruebas suficientes, te lo decimos. Y como ningún detector acierta siempre, cada resultado enseña también sus límites.</p></details>
-<details><summary>¿Qué miráis exactamente?</summary><p>Los datos que el archivo lleva dentro: el programa o la cámara que lo creó y las etiquetas que dejan muchos generadores de IA. También buscamos algunas pistas visibles, como el logo de Sora. Todavía no analizamos el movimiento ni la voz, así que una imagen o un vídeo de IA sin datos ni logo puede salir como «Sin pruebas suficientes».</p></details>
+<details><summary>¿Qué miráis exactamente?</summary><p>Los datos que el archivo lleva dentro: el programa o la cámara que lo creó y las etiquetas que dejan muchos generadores de IA. También buscamos algunas pistas visibles, como el logo de Sora. En los vídeos puedes pedir además que un programa mire si la imagen parece de IA. No acierta siempre, y todavía no analizamos la voz, así que algo hecho con IA puede salir como «Sin pruebas suficientes».</p></details>
 <details><summary>¿Y si me llegó por WhatsApp?</summary><p>Al enviarlo, el archivo suele perder sus datos ocultos y queda menos que mirar. Si puedes, pide el archivo original.</p></details>
 <details><summary>¿Editada es lo mismo que hecha con IA?</summary><p>No. Una persona puede retocar una foto real sin usar IA, y por eso lo separamos en dos resultados.</p></details>
 <details><summary>¿Cuándo abren texto y código?</summary><p>De uno en uno, cuando cada detector pase sus pruebas.</p></details>
@@ -149,6 +150,7 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 <script src="marcas-datos.js"></script>
 <script src="marcas.js"></script>
 <script src="pistas.js"></script>
+<script src="imagen-ia.js"></script>
 <script src="analitica.js"></script>
 <script>
 (function () {
@@ -157,7 +159,7 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 
   const T = [
     { n: 'Imágenes', s: 'Abierto', c: '#39FF88', on: '#103020', p: '#0c2016', d: 'Fotos, capturas y dibujos. Buscamos en los datos ocultos del archivo marcas de IA, programas de edición y rastro de cámara.', i: 'M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 8.5h.01' },
-    { n: 'Vídeo', s: 'En pruebas', c: '#6fb1ff', on: '#13294a', p: '#0e1d35', d: 'Vídeos MP4, MOV y WebM. Buscamos en los datos ocultos del archivo marcas de IA, programas de edición y rastro de cámara. También buscamos logos visibles. Todavía no miramos el movimiento ni la voz.', i: 'M3 6h12v12H3zM15 10l6-3v10l-6-3' },
+    { n: 'Vídeo', s: 'Abierto', c: '#6fb1ff', on: '#13294a', p: '#0e1d35', d: 'Vídeos MP4, MOV y WebM. Buscamos en los datos ocultos del archivo marcas de IA, programas de edición y rastro de cámara. También buscamos logos visibles y, si quieres, un programa mira si la imagen parece de IA. Todavía no analizamos la voz.', i: 'M3 6h12v12H3zM15 10l6-3v10l-6-3' },
     { n: 'Texto', s: 'Próximamente', c: '#ffc24d', on: '#3a2b0d', p: '#261d0b', d: 'Trabajos, artículos y mensajes. Señalaremos los párrafos sospechosos y explicaremos por qué.', i: 'M5 5h14M5 10h14M5 15h9M5 20h5' },
     { n: 'Código', s: 'Próximamente', c: '#d3a1ff', on: '#2e1b47', p: '#1f1431', d: 'Buscaremos en un programa los patrones típicos de una IA.', i: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14' }
   ];
@@ -252,9 +254,29 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
     $('zonas').hidden = !visto;
     $('recortes').replaceChildren(...(visto ? visto.esquinas : []).map(z => { const g = crea('figure'); g.append(z.lienzo, crea('figcaption', z.donde[0].toUpperCase() + z.donde.slice(1))); return g; }));
     pinta($('salida'), r);
+    ofrece(f, r, video && !!visto && r.tipo !== 'error', mio);
     $('resultado').hidden = false;
     $('resultado').scrollIntoView({ behavior: 'instant' });
     $('resultado').focus({ preventScroll: true });
+  }
+  // Segundo paso, solo si lo piden: la primera vez descarga el programa que mira la imagen.
+  const AVISO = 'La primera vez descarga unos 56 MB: mejor con wifi. Puede tardar un poco. El vídeo no sale de tu dispositivo.';
+  function ofrece(f, r, si, mio) {
+    $('mas').hidden = !(si && EscudoImagen.posible);
+    $('mirar').hidden = false; $('mirarnota').textContent = AVISO;
+    $('mirar').onclick = async () => {
+      $('mirar').hidden = true; $('elegir').disabled = true;
+      try {
+        const q = await EscudoImagen.analizar(f, m => { if (mio === turno) $('mirarnota').textContent = m; });
+        if (mio !== turno) return;
+        pinta($('salida'), EscudoImagen.sumar(r, q)); $('mas').hidden = true;
+        if (window.EscudoAnalitica) EscudoAnalitica.evento('analizar_imagen', { resultado: q.estado });
+        $('resultado').focus({ preventScroll: true }); $('salida').scrollIntoView({ behavior: 'instant', block: 'nearest' });
+      } catch (e) {
+        console.error(e);
+        if (mio === turno) { $('mirar').hidden = false; $('mirarnota').textContent = 'No se ha podido analizar la imagen. Comprueba tu conexión y vuelve a probar.'; }
+      } finally { if (mio === turno) $('elegir').disabled = false; }
+    };
   }
   $('elegir').onclick = () => $('archivo').click();
   $('archivo').onchange = e => { revisa(e.target.files[0]); e.target.value = ''; };
