@@ -81,9 +81,25 @@
     });
   }
 
+  // Fotogramas por segundo de una pista de vídeo; 0 si es de sonido o no se sabe.
+  function fotogramas(trak) {
+    let video = false, escala = 0, n = 0, dura = 0;
+    const baja = b => cajas(b, (t, s) => {
+      if (t === 'mdia' || t === 'minf' || t === 'stbl') baja(s);
+      else if (t === 'hdlr' && latin(s.subarray(8, 12)) === 'vide') video = true;
+      else if (t === 'mdhd' && s.length >= 24) escala = vista(s).getUint32(s[0] === 1 ? 20 : 12);
+      else if (t === 'stts' && s.length >= 8) {
+        const v = vista(s), c = Math.min(v.getUint32(4), (s.length - 8) >> 3);
+        for (let i = 0; i < c; i++) { const k = v.getUint32(8 + i * 8); n += k; dura += k * v.getUint32(12 + i * 8); }
+      }
+    });
+    baja(trak);
+    return video && dura ? n * escala / dura : 0;
+  }
+
   function leerMoov(b, d) {
     cajas(b, (t, s) => {
-      if (t === 'trak') leerMoov(s, d);
+      if (t === 'trak') { leerMoov(s, d); d.fps = d.fps || fotogramas(s); }
       else if (t === 'meta') leerMeta(s, d);
       else if (t === 'mvhd' && s.length >= 12) {
         const v = vista(s), seg = s[0] === 1 ? v.getUint32(4) * 4294967296 + v.getUint32(8) : v.getUint32(4);
@@ -250,7 +266,7 @@
 
     /* Resultado */
     const sinIA = { t: 'Sin marcas de IA en el archivo', d: 'No encontramos ninguna, pero se pueden borrar: que falten no demuestra nada.' };
-    const r = { formato: d.formato };
+    const r = { formato: d.formato, fps: d.fps || 0 };
     if (ia.length) {
       r.tipo = 'ia';
       // El esquema de ComfyUI no aclara si se partió de cero o de un vídeo real.

@@ -52,6 +52,7 @@ h1{font-size:clamp(84px,23vw,170px);line-height:.94;letter-spacing:-.03em}
 .foto img,.foto video{display:block;width:100%;max-height:560px;object-fit:contain}
 .foto svg{display:block;width:100%;height:auto}
 .foto p{line-height:1.5;padding:48px 20px;margin:0;text-align:center;color:var(--s)}
+.zonas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.zonas figure{margin:0}.zonas canvas{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--l)}.zonas figcaption{font-size:13px;color:var(--s);margin-top:3px}
 .arch{margin:10px 0 0;font-size:14px;color:var(--s);overflow-wrap:anywhere}
 .eti{margin:0;font-size:14px;color:var(--s)}
 .res h3{margin-top:2px;font-size:30px;line-height:1.1}
@@ -111,6 +112,7 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 <div><div class="foto" id="foto"></div><p class="arch" id="nombre"></p></div>
 <div id="salida"></div>
 </div>
+<div id="zonas" style="margin-top:24px" hidden><p class="arch"><b>Mira las esquinas.</b> Muchas IA ponen ahí su logo o su nombre.</p><div class="zonas" id="recortes"></div></div>
 </section>
 
 <section id="ejemplo" style="padding-top:64px">
@@ -129,7 +131,7 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 <section style="padding-top:72px">
 <h2 style="margin-bottom:10px">Preguntas</h2>
 <details><summary>¿En qué se diferencia de otros detectores?</summary><p>Aquí ves la prueba en vez de un porcentaje sin explicación. Si no hay pruebas suficientes, te lo decimos. Y como ningún detector acierta siempre, cada resultado enseña también sus límites.</p></details>
-<details><summary>¿Qué miráis exactamente?</summary><p>Los datos que el archivo lleva dentro: el programa o la cámara que lo creó y las etiquetas que dejan muchos generadores de IA. Todavía no analizamos la imagen, el movimiento ni la voz, así que una imagen o un vídeo de IA sin esos datos saldrá como «Sin pruebas suficientes».</p></details>
+<details><summary>¿Qué miráis exactamente?</summary><p>Los datos que el archivo lleva dentro: el programa o la cámara que lo creó y las etiquetas que dejan muchos generadores de IA. También buscamos algunas pistas visibles, como el logo de Sora. Todavía no analizamos el movimiento ni la voz, así que una imagen o un vídeo de IA sin datos ni logo puede salir como «Sin pruebas suficientes».</p></details>
 <details><summary>¿Y si me llegó por WhatsApp?</summary><p>Al enviarlo, el archivo suele perder sus datos ocultos y queda menos que mirar. Si puedes, pide el archivo original.</p></details>
 <details><summary>¿Editada es lo mismo que hecha con IA?</summary><p>No. Una persona puede retocar una foto real sin usar IA, y por eso lo separamos en dos resultados.</p></details>
 <details><summary>¿Cuándo abren texto y código?</summary><p>De uno en uno, cuando cada detector pase sus pruebas.</p></details>
@@ -144,6 +146,9 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 
 <script src="detector.js"></script>
 <script src="detector-video.js"></script>
+<script src="marcas-datos.js"></script>
+<script src="marcas.js"></script>
+<script src="pistas.js"></script>
 <script src="analitica.js"></script>
 <script>
 (function () {
@@ -152,7 +157,7 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 
   const T = [
     { n: 'Imágenes', s: 'Abierto', c: '#39FF88', on: '#103020', p: '#0c2016', d: 'Fotos, capturas y dibujos. Buscamos en los datos ocultos del archivo marcas de IA, programas de edición y rastro de cámara.', i: 'M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 8.5h.01' },
-    { n: 'Vídeo', s: 'En pruebas', c: '#6fb1ff', on: '#13294a', p: '#0e1d35', d: 'Vídeos MP4, MOV y WebM. Buscamos en los datos ocultos del archivo marcas de IA, programas de edición y rastro de cámara. Todavía no miramos el movimiento ni la voz.', i: 'M3 6h12v12H3zM15 10l6-3v10l-6-3' },
+    { n: 'Vídeo', s: 'En pruebas', c: '#6fb1ff', on: '#13294a', p: '#0e1d35', d: 'Vídeos MP4, MOV y WebM. Buscamos en los datos ocultos del archivo marcas de IA, programas de edición y rastro de cámara. También buscamos logos visibles. Todavía no miramos el movimiento ni la voz.', i: 'M3 6h12v12H3zM15 10l6-3v10l-6-3' },
     { n: 'Texto', s: 'Próximamente', c: '#ffc24d', on: '#3a2b0d', p: '#261d0b', d: 'Trabajos, artículos y mensajes. Señalaremos los párrafos sospechosos y explicaremos por qué.', i: 'M5 5h14M5 10h14M5 15h9M5 20h5' },
     { n: 'Código', s: 'Próximamente', c: '#d3a1ff', on: '#2e1b47', p: '#1f1431', d: 'Buscaremos en un programa los patrones típicos de una IA.', i: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14' }
   ];
@@ -219,13 +224,14 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
     if (!f) return;
     const mio = ++turno;
     ocupado = true; $('elegir').disabled = true; $('elegir').textContent = 'Revisando…';
-    let r, video = false;
+    let r, video = false, visto = null;
     try {
       // Manda el contenido, no la pestaña: un vídeo soltado en «Imágenes» se revisa como vídeo.
       video = await EscudoVideo.esVideo(f) || /^video\//.test(f.type);
       if (video) r = await EscudoVideo.analizar(f);
       else if (f.size > 80 * 1024 * 1024) r = { veredicto: 'El archivo es demasiado grande', pruebas: [{ t: 'Máximo 80 MB', d: 'Prueba con una imagen más ligera.' }] };
       else r = await EscudoDetector.analizar(new Uint8Array(await f.arrayBuffer()), f.name);
+      if (r.tipo && r.tipo !== 'error') { visto = await EscudoPistas.mirar(f, video); r = EscudoPistas.sumar(r, visto, f.name); }
     } catch (e) {
       console.error(e);
       r = { veredicto: 'No hemos podido revisar este archivo', pruebas: [{ t: 'Archivo dañado o poco común', d: 'Prueba con otra copia.' }] };
@@ -243,6 +249,8 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
     vista.src = url;
     $('foto').replaceChildren(vista);
     $('nombre').textContent = f.name + (r.formato ? ' · ' + r.formato : '');
+    $('zonas').hidden = !visto;
+    $('recortes').replaceChildren(...(visto ? visto.esquinas : []).map(z => { const g = crea('figure'); g.append(z.lienzo, crea('figcaption', z.donde[0].toUpperCase() + z.donde.slice(1))); return g; }));
     pinta($('salida'), r);
     $('resultado').hidden = false;
     $('resultado').scrollIntoView({ behavior: 'instant' });
