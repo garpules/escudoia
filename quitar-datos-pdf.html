@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Quitar metadatos de un PDF gratis y sin subirlo | EscudoIA</title>
+<meta name="description" content="Quita el autor, las fechas, los programas y la versión anterior de un PDF antes de enviarlo. Gratis, sin perder calidad y sin subir el archivo.">
+<link rel="canonical" href="https://escudoiapp.com/quitar-datos-pdf.html">
+<meta property="og:title" content="Quitar los datos ocultos de un PDF">
+<meta property="og:description" content="Mira qué cuenta tu PDF sin que lo sepas y guarda una copia limpia. Gratis y sin subirlo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/quitar-datos-pdf.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.aviso{margin:16px 0;padding:14px 16px;border-radius:12px;background:#2a2008;color:#ffd97a}
+.datos{margin:0 0 20px}
+.datos dt{color:var(--v);font:700 18px/1.3 'Chakra Petch',sans-serif;padding-top:14px}
+.datos dd{margin:2px 0 0;padding-bottom:14px;border-bottom:1px solid var(--l);overflow-wrap:anywhere}
+#peso{margin:12px 0 0;font-size:14px;color:var(--s)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>Quitar los datos ocultos de un PDF</h1>
+<p class="intro">Un PDF puede llevar tu nombre, las fechas y hasta lo que borraste. Míralo y guarda una copia limpia antes de enviarlo.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir un PDF</button>
+<input type="file" id="archivo" accept="application/pdf,.pdf" hidden>
+<p>El PDF no sale de tu dispositivo. El original no se toca.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<p class="nota" id="nota"></p>
+<div id="avisos"></div>
+<dl class="datos" id="datos"></dl>
+<button type="button" class="boton" id="guardar" hidden>Guardar la copia limpia</button>
+<p id="peso"></p>
+</section>
+
+<section class="texto">
+<h2>Qué quitamos</h2>
+<p><b>Quién y cuándo.</b> Autor, título, empresa, fechas y programas.</p>
+<p><b>Lo que había antes.</b> Algunos programas dejan dentro la versión sin corregir. En la copia ya no está.</p>
+<p><b>Los nombres de las notas.</b> La nota se queda, pero sin decir quién la escribió.</p>
+<p><b>Los datos de las fotos JPG.</b> A veces guardan la cámara, el día o el lugar.</p>
+<p>Las páginas se ven igual y no pierden calidad.</p>
+</section>
+
+<section class="texto">
+<h2>Qué no quitamos</h2>
+<p><b>Lo que se lee.</b> Si tu nombre, tu dirección o tu firma aparecen en la página, ahí siguen.</p>
+<p><b>Lo tapado con un rectángulo negro.</b> Muchas veces el texto sigue debajo y se puede copiar. Bórralo en el documento original y haz el PDF otra vez.</p>
+<p><b>El nombre del archivo.</b> Cámbialo tú si dice algo que no quieres contar.</p>
+<p><b>Algunos nombres internos.</b> Por ejemplo, los de los enlaces entre páginas y los archivos adjuntos.</p>
+<p><b>La marca de IA.</b> Si el PDF dice que se hizo con IA, esa marca se queda.</p>
+</section>
+
+<section class="texto">
+<h2>Lo probamos con documentos oficiales</h2>
+<p>Miramos 13 PDF públicos de webs oficiales españolas. En cinco, el autor parecía el nombre o el código de un trabajador, no la institución. En seis seguía dentro una versión anterior.</p>
+<p>Le puede pasar a cualquiera. Por eso conviene mirar un PDF antes de enviarlo.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>¿Puedo limpiar un PDF firmado?</summary><p>No. Si cambias algo, la firma digital deja de valer. Límpialo primero y fírmalo después.</p></details>
+<details><summary>¿Y si tiene contraseña?</summary><p>Aquí no podemos abrirlo. Quítale la contraseña con el programa donde lo hiciste y vuelve a probar.</p></details>
+<details><summary>¿Cómo compruebo la copia?</summary><p>Ábrela y mira que esté todo. Después puedes pasarla por <a href="pdf-modificado.html">¿Este PDF fue modificado?</a>: no debería salir ninguna fecha, ningún programa ni una versión anterior.</p></details>
+<details><summary>¿Es legal quitar estos datos?</summary><p>En tus documentos, sí. Si un PDF es una prueba en un juicio o una reclamación, no lo toques: guarda y entrega el original.</p></details>
+<details><summary>Me piden un PDF/A. ¿Me sirve?</summary><p>No uses la copia para eso. Ese formato, que piden algunos registros y archivos, necesita una ficha que aquí quitamos.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="pdf-modificado.html">¿Este PDF fue modificado?</a>
+<a href="quitar-datos-foto.html">Quitar datos de una foto</a>
+<a href="demostrar-que-no-es-ia.html">Es mío y dicen que es IA</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="cambios-pdf.js?v=2"></script>
+<script src="limpia-pdf.js"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const crea = (tag, texto, clase) => { const e = document.createElement(tag); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; };
+  const MAXIMO = 60 * 1024 * 1024;
+  const DICE = {
+    ok: ['Esto cuenta tu PDF', 'La copia limpia no lleva nada de esta lista.'],
+    nada: ['No encontramos datos ocultos', 'Aun así, puedes guardar una copia rehecha desde cero.'],
+    firmado: ['Este PDF está firmado', 'Si quitamos algo, la firma deja de valer. Limpia el documento antes de firmarlo.'],
+    protegido: ['Este PDF está protegido', 'No podemos abrirlo para limpiarlo. Quítale la contraseña con el programa donde lo hiciste.'],
+    raro: ['No podemos limpiarlo con seguridad', 'Está hecho de una forma poco común o tiene algo dañado. Preferimos no darte una copia que pueda fallar. Prueba a imprimirlo como PDF nuevo.'],
+    no: ['Esto no parece un PDF', 'Si es una foto, usa la página para quitar datos de una foto.'],
+    grande: ['El archivo es demasiado grande', 'El máximo son 60 MB.']
+  };
+  let turno = 0, copia = null, nombre = '';
+  const mega = n => n < 1e6 ? Math.max(1, Math.round(n / 1000)) + ' KB' : (n / 1e6).toFixed(1).replace('.', ',') + ' MB';
+
+  async function mira(f) {
+    if (!f) return;
+    const mio = ++turno;
+    $('elegir').disabled = true; $('elegir').textContent = 'Mirando…';
+    let r;
+    try { r = f.size > MAXIMO ? { estado: 'grande', lleva: [], avisos: [] } : await EscudoLimpiaPDF.limpiar(new Uint8Array(await f.arrayBuffer())); }
+    catch (e) { console.error(e); r = { estado: 'raro', lleva: [], avisos: [] }; }
+    if (mio !== turno) return;
+    $('elegir').disabled = false; $('elegir').textContent = 'Elegir otro PDF';
+    copia = r.limpio || null; nombre = f.name.replace(/\.pdf$/i, '') + '-limpio.pdf';
+    $('titulo').textContent = DICE[r.estado][0]; $('nota').textContent = DICE[r.estado][1];
+    $('avisos').replaceChildren(...r.avisos.map(t => crea('p', t, 'aviso')));
+    $('datos').replaceChildren(...r.lleva.flatMap(x => [crea('dt', x.t), crea('dd', x.v)]));
+    $('guardar').hidden = !copia;
+    $('peso').textContent = copia ? 'Pesaba ' + mega(r.antes) + ' y la copia pesa ' + mega(r.despues) + '. Ábrela y compruébala antes de enviarla.' : '';
+    $('resultado').hidden = false;
+    $('resultado').scrollIntoView({ behavior: 'instant' });
+    $('resultado').focus({ preventScroll: true });
+    if (window.EscudoAnalitica) EscudoAnalitica.evento('limpiar_pdf', { resultado: r.estado });
+  }
+
+  $('guardar').onclick = () => {
+    if (!copia) return;
+    const a = crea('a'), u = URL.createObjectURL(copia);
+    a.href = u; a.download = nombre; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+  };
+  $('elegir').onclick = () => $('archivo').click();
+  $('archivo').onchange = e => { mira(e.target.files[0]); e.target.value = ''; };
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); mira(e.dataTransfer.files[0]); });
+})();
+</script>
+</body>
+</html>

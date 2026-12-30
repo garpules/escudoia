@@ -224,5 +224,5 @@
     return { nivel, titulo, nota, avisos, senales, datos, versiones };
   }
 
-  global.EscudoPDF = { mirar };
+  global.EscudoPDF = { mirar, util: { cadena, fecha, infla } };
 })(window);
