@@ -38,7 +38,7 @@
   const TABLA = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
   const suma = b => { let c = ~0; for (let i = 0; i < b.length; i++) c = TABLA[(c ^ b[i]) & 255] ^ (c >>> 8); return ~c >>> 0; };
   async function entrada(b) { return { modo: 8, crc: suma(b), tam: b.length, datos: await pasa(b, new CompressionStream('deflate-raw')) }; }
-  function cierraZip(z) { // sin fechas ni datos añadidos: también cuentan cosas
+  function cierraZip(z, tipo) { // sin fechas ni datos añadidos: también cuentan cosas
     const s = [], ind = []; let pos = 0, li = 0;
     for (const [nombre, e] of z) {
       const n = aBytes(nombre), c = new Uint8Array(30 + n.length), d = new Uint8Array(46 + n.length), a = new DataView(c.buffer), q = new DataView(d.buffer), marcas = n.length !== nombre.length ? 0x800 : 0;
@@ -48,7 +48,7 @@
     }
     const f = new Uint8Array(22), v = new DataView(f.buffer);
     v.setUint32(0, 0x06054b50, true); v.setUint16(8, z.size, true); v.setUint16(10, z.size, true); v.setUint32(12, li, true); v.setUint32(16, pos, true);
-    return new Blob([...s, ...ind, f], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    return new Blob([...s, ...ind, f], { type: tipo || 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
   }
 
   /* ---- XML ---- */
@@ -73,6 +73,21 @@
   function fecha(t) {
     const m = /^(\d{4})-(\d\d)-(\d\d)(?:T(\d\d):(\d\d))?/.exec(t || '');
     return m ? +m[3] + ' de ' + ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][m[2] - 1] + ' de ' + m[1] + (m[4] ? ', ' + m[4] + ':' + m[5] : '') : '';
+  }
+
+  // Autor, fechas y programa: igual en Word y en Excel
+  function deFicha(fichas, pon) {
+    const de = (f, k) => { const t = fichas.get(f); if (!t) return ''; const e = [...xml(t).documentElement.children].find(x => x.localName === k); return e ? e.textContent.trim() : ''; };
+    const C = 'docProps/core.xml', A = 'docProps/app.xml';
+    pon('Autor', de(C, 'creator')); pon('Última persona que lo guardó', de(C, 'lastModifiedBy')); pon('Empresa', de(A, 'Company')); pon('Responsable', de(A, 'Manager'));
+    [['title', 'Título'], ['subject', 'Asunto'], ['keywords', 'Palabras clave'], ['description', 'Descripción'], ['category', 'Categoría']].forEach(([k, t]) => pon(t, de(C, k)));
+    pon('Se hizo', fecha(de(C, 'created'))); pon('Último guardado', fecha(de(C, 'modified'))); pon('Última vez que se imprimió', fecha(de(C, 'lastPrinted')));
+    const min = +de(A, 'TotalTime'), rev = +de(C, 'revision');
+    if (min > 0) pon('Tiempo que estuvo abierto', min < 60 ? min + (min === 1 ? ' minuto' : ' minutos') : Math.floor(min / 60) + ' h ' + min % 60 + ' min');
+    if (rev > 1) pon('Veces que se guardó', rev);
+    const prog = de(A, 'Application'); if (prog) pon('Programa', prog + (de(A, 'AppVersion') ? ' ' + de(A, 'AppVersion') : ''));
+    const propias = fichas.has('docProps/custom.xml') ? [...xml(fichas.get('docProps/custom.xml')).documentElement.children] : [];
+    if (propias.length) pon('Datos de la empresa o del programa', propias.slice(0, 6).map(x => x.getAttribute('name') + ': ' + x.textContent.trim().slice(0, 80)).join(' · '));
   }
 
   /* Texto final: lo que se lee si se aceptan los cambios. Con `todo`, también lo borrado. */
@@ -130,17 +145,7 @@
       if ([...z.keys()].some(n => n.startsWith('_xmlsignatures/'))) return { estado: 'firmado' };
       for (const [n, e] of z) if (/\.(xml|rels)$/i.test(n)) { const x = await lee(e); if (suma(x) !== e.crc) falla('dañado'); let t = x[0] === 0xFF || x[0] === 0xFE ? new TextDecoder(x[0] === 0xFF ? 'utf-16le' : 'utf-16be').decode(x) : aTexto(x); fichas.set(n, t.replace(/^\uFEFF/, '').replace(/^<\?xml[^>]*encoding="utf-16"[^>]*\?>/i, CAB.trim())); }
       const lleva = [], avisos = [], pon = (t, v) => { v = String(v || '').replace(/\s+/g, ' ').trim(); if (v) lleva.push({ t, v: v.slice(0, 300) }); };
-      const de = (f, k) => { const t = fichas.get(f); if (!t) return ''; const e = [...xml(t).documentElement.children].find(x => x.localName === k); return e ? e.textContent.trim() : ''; };
-      const C = 'docProps/core.xml', A = 'docProps/app.xml';
-      pon('Autor', de(C, 'creator')); pon('Última persona que lo guardó', de(C, 'lastModifiedBy')); pon('Empresa', de(A, 'Company')); pon('Responsable', de(A, 'Manager'));
-      [['title', 'Título'], ['subject', 'Asunto'], ['keywords', 'Palabras clave'], ['description', 'Descripción'], ['category', 'Categoría']].forEach(([k, t]) => pon(t, de(C, k)));
-      pon('Se hizo', fecha(de(C, 'created'))); pon('Último guardado', fecha(de(C, 'modified'))); pon('Última vez que se imprimió', fecha(de(C, 'lastPrinted')));
-      const min = +de(A, 'TotalTime'), rev = +de(C, 'revision');
-      if (min > 0) pon('Tiempo que estuvo abierto', min < 60 ? min + (min === 1 ? ' minuto' : ' minutos') : Math.floor(min / 60) + ' h ' + min % 60 + ' min');
-      if (rev > 1) pon('Veces que se guardó', rev);
-      const prog = de(A, 'Application'); if (prog) pon('Programa', prog + (de(A, 'AppVersion') ? ' ' + de(A, 'AppVersion') : ''));
-      const propias = fichas.has('docProps/custom.xml') ? [...xml(fichas.get('docProps/custom.xml')).documentElement.children] : [];
-      if (propias.length) pon('Datos de la empresa o del programa', propias.slice(0, 6).map(x => x.getAttribute('name') + ': ' + x.textContent.trim().slice(0, 80)).join(' · '));
+      deFicha(fichas, pon);
 
       // Rutas del ordenador: suelen llevar el nombre de usuario
       const rutas = new Set();
@@ -252,5 +257,5 @@
     return blob;
   }
 
-  global.EscudoWord = { mirar };
+  global.EscudoWord = { mirar, util: { abreZip, lee, suma, entrada, cierraZip, xml, cierraXml, etiquetas, destino, fecha, deFicha, deEmpresa, RUTA, CAB } };
 })(window);
