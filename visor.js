@@ -189,7 +189,13 @@
     const mas = [];
     if (de('ficha').length) mas.push(['Ficha de origen (C2PA)', 'La lleva. Dice con qué se creó o se editó la imagen.']);
     if (x.e927c) mas.push(['Datos propios del fabricante', num((x.e927c.length || 0) / 1024, 1) + ' KB en un formato que solo entiende la marca de la cámara.']);
-    if (de('cola').length) mas.push(['Datos añadidos al final', 'Puede ser un vídeo corto u otra versión de la foto.']);
+    const cola = de('cola');
+    if (cola.length) {
+      // Samsung cierra con «SEFT» un apunte propio; solo si dentro hay un vídeo es una foto con movimiento.
+      const fin = cola[cola.length - 1].datos, dentro = cola.map(p => latin(p.datos)).join('');
+      const samsung = latin(fin.subarray(-4)) === 'SEFT';
+      mas.push(['Datos añadidos al final', /ftyp(mp4|isom|qt|MSNV|avc1|hvc1)/.test(dentro) ? 'Un vídeo corto: es una foto con movimiento.' : samsung ? 'Un apunte que añaden los móviles Samsung.' : 'Puede ser un vídeo corto u otra versión de la foto.']);
+    }
     pon('mas', 'Otras cosas que lleva', mas);
     return { formato: a.f, grupos, lugar: g.lugar, ubicada: !!g.lugar || grupos.some(k => k.id === 'xmp' && k.datos.some(d => d[0] === 'Latitud')), miniatura: x.miniatura || null };
   }
