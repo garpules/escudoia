@@ -69,6 +69,7 @@ h1{font-size:clamp(84px,23vw,170px);line-height:.94;letter-spacing:-.03em}
 .casos button[aria-pressed=true]{background:var(--v);color:#06130b}
 .scan{position:absolute;left:0;right:0;top:0;height:90px;border-bottom:2px solid var(--v);background:linear-gradient(rgba(57,255,136,0),rgba(57,255,136,.22));animation:scan 3.6s linear infinite}
 @keyframes scan{from{transform:translateY(-120px)}to{transform:translateY(560px)}}
+.mashe{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.mashe a{padding:16px;border:1.5px solid var(--v);border-radius:14px;background:var(--f);color:var(--t);text-decoration:none}.mashe b{display:block;font-size:17px;line-height:1.3}.mashe span{color:var(--s);font-size:15px}
 details{border-bottom:1px solid var(--l)}
 summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;font-weight:600;font-size:17px;cursor:pointer}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--v);font-size:24px}
@@ -128,6 +129,14 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 <div class="scan" aria-hidden="true"></div>
 </div></div>
 <div id="demo" aria-live="polite"></div>
+</div>
+</section>
+
+<section style="padding-top:72px">
+<h2 style="margin-bottom:16px">Más herramientas</h2>
+<div class="mashe">
+<a href="quitar-datos-foto.html"><b>Quitar la ubicación y los metadatos de una foto</b><span>Gratis y sin perder calidad.</span></a>
+<a href="reto.html"><b>Reto: ¿real o IA?</b><span>Mira si distingues la foto de verdad.</span></a>
 </div>
 </section>
 

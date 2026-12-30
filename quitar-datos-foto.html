@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Quitar metadatos y ubicación de una foto gratis | EscudoIA</title>
+<meta name="description" content="Quita la ubicación, la fecha y los demás metadatos de tus fotos JPG, PNG y WebP sin perder calidad. Gratis y sin subirlas a ningún servidor.">
+<link rel="canonical" href="https://escudoiapp.com/quitar-datos-foto.html">
+<meta property="og:title" content="Quita la ubicación y los datos ocultos de tu foto">
+<meta property="og:description" content="Gratis, sin perder calidad y sin que la foto salga de tu dispositivo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/quitar-datos-foto.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--v:#39FF88;--t:#eef2f9;--s:#b9c3d4;--l:#1c2334;--f:#0a0e17}
+*{box-sizing:border-box}
+body{margin:0;background:#070a11;color:var(--t);font:16px/1.55 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+a{color:var(--v)}a:hover{color:#8dffbc}
+button,a,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+h1,h2{font-family:'Chakra Petch',sans-serif;font-weight:700;margin:0}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--l)}
+header .w{padding-top:12px;padding-bottom:12px}
+.marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:700 20px 'Chakra Petch',sans-serif;color:var(--t);text-decoration:none}
+.marca:hover{color:var(--t)}.marca svg{filter:drop-shadow(0 0 5px #b066ff)}.marca b{color:var(--v)}
+h1{font-size:clamp(34px,9.6vw,58px);line-height:1.02;letter-spacing:-.02em;margin-top:28px}
+.intro{margin:14px 0 22px;color:var(--s);font-size:18px;line-height:1.45}
+.panel{padding:22px 20px;border-radius:18px;background:#0c2016}
+.panel.sobre{outline:2px dashed var(--v);outline-offset:-8px}
+.panel p{margin:12px 0 0;font-size:14px;color:var(--s)}
+.boton{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:10px 18px;border:0;border-radius:12px;background:var(--v);color:#06130b;font:700 17px/1.25 Inter,sans-serif;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 0 20px rgba(176,102,255,.75)}
+.boton:hover{color:#06130b}.boton:disabled{opacity:.6;cursor:wait}
+.boton.otro{margin-top:12px;background:var(--f);color:var(--t);border:1.5px solid var(--v);box-shadow:none}
+#resultado{padding-top:32px;outline:0;scroll-margin-top:8px}
+.res{display:flex;flex-wrap:wrap;gap:22px;margin-top:16px}
+.res>img{flex:0 1 200px;min-width:0;width:200px;max-height:260px;object-fit:contain;object-position:0 0;border-radius:12px;align-self:flex-start}
+.res>div{flex:1 1 300px;min-width:0}
+.res ul{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:12px}
+.res li b{display:block}.res li span{color:var(--s);overflow-wrap:anywhere}
+.nota{margin:0 0 18px;color:var(--s)}.nota b{color:var(--t)}
+section h2{font-size:28px;line-height:1.1;margin-bottom:12px}
+.texto{padding-top:56px}.texto p{color:var(--s);margin:0 0 12px;max-width:40em}.texto b{color:var(--t)}
+details{border-bottom:1px solid var(--l)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;font-weight:600;font-size:17px;cursor:pointer}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--v);font-size:24px}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px}
+footer{margin-top:56px;border-top:1px solid var(--l)}
+footer .w{padding-top:20px;padding-bottom:36px;display:flex;flex-wrap:wrap;gap:8px 28px}
+footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
+.enlace{border:0;padding:0;background:none;color:var(--v);font:inherit;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>Quita la ubicación y los metadatos de tu foto</h1>
+<p class="intro">Una foto puede llevar dentro el lugar y la hora en que la hiciste. Aquí se los quitas gratis y sin perder calidad.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir una foto</button>
+<input type="file" id="archivo" accept="image/*,.heic,.heif" hidden>
+<p>La foto no sale de tu dispositivo. Sirve para JPG, PNG y WebP.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<div class="res">
+<img id="vista" alt="Tu foto">
+<div>
+<p class="nota" id="nota"></p>
+<ul id="lista"></ul>
+<a class="boton" id="bajar">Descargar la foto limpia</a>
+<button type="button" class="boton otro" id="compartir">Guardar o compartir</button>
+</div>
+</div>
+</section>
+
+<section class="texto">
+<h2>Qué datos esconde una foto</h2>
+<p>Al hacer una foto, el teléfono guarda datos dentro del archivo. Se llaman metadatos y no se ven en la imagen: <b>el punto exacto del mapa, la fecha y la hora, el modelo del teléfono</b> y, a veces, tu nombre o una miniatura de la foto sin recortar.</p>
+<p>Si mandas o publicas el archivo original, cualquiera puede leerlos. Una foto hecha en casa puede decir dónde vives.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>¿La foto pierde calidad?</summary><p>No. En JPG, PNG y WebP copiamos la imagen tal cual y solo dejamos fuera los datos. Lo probamos con 35 imágenes y los píxeles salieron idénticos. Si la foto llevaba un vídeo corto o un efecto HDR, te queda la foto normal.</p></details>
+<details><summary>¿Y las fotos HEIC del iPhone?</summary><p>Si tu navegador sabe abrirlas, como Safari, te damos una copia en JPG sin los datos. En ese caso la foto se vuelve a guardar y puede cambiar un poco.</p></details>
+<details><summary>¿También quita la marca de «hecha con IA»?</summary><p>No, a propósito. Si el archivo declara que es de una IA, esa marca se queda y te avisamos. Quitamos lo que habla de ti, no lo que ayuda a los demás a saber qué están viendo.</p></details>
+<details><summary>¿Por qué no aparece la ubicación, si la tengo activada?</summary><p>Algunos teléfonos Android la esconden antes de pasarle la foto a una web. Tu foto original puede seguir llevándola: comparte siempre la copia que descargas aquí.</p></details>
+<details><summary>¿Cómo evito que se guarde la ubicación?</summary><p>En el iPhone, entra en Ajustes, Privacidad y seguridad, Localización, Cámara, y elige «Nunca». En Android, abre los ajustes de la cámara y apaga la opción de guardar la ubicación. El nombre cambia según la marca.</p></details>
+<details><summary>¿Quitar los datos me hace anónimo?</summary><p>No del todo. En la propia imagen se puede ver una calle, una matrícula o un número de portal. Míralo antes de publicarla.</p></details>
+</section>
+
+<section class="texto">
+<h2>¿Dudas de una foto que te han mandado?</h2>
+<p>EscudoIA busca en ella marcas de IA, programas de edición y rastro de cámara.</p>
+<a class="boton" href="./#laboratorio">Comprobar una foto</a>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="detector.js"></script>
+<script src="limpiador.js"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const crea = (tag, texto) => { const e = document.createElement(tag); if (texto) e.textContent = texto; return e; };
+  const EXT = { JPG: ['jpg', 'image/jpeg'], PNG: ['png', 'image/png'], WebP: ['webp', 'image/webp'] };
+  const MAXIMO = 80 * 1024 * 1024;
+  let url = null, turno = 0;
+
+  // HEIC no se puede limpiar por dentro: se abre y se guarda como JPG nuevo, que nace sin datos.
+  async function convierte(f, b) {
+    if ((await EscudoDetector.analizar(b, f.name)).tipo === 'ia') return { fallo: 'Esta imagen declara que está hecha con IA', detalle: 'En este formato no podemos quitar tus datos sin borrar también esa marca, así que la dejamos como está.' };
+    let img;
+    try { img = await createImageBitmap(f); } catch (e) { return { fallo: 'Tu navegador no abre este formato', detalle: 'Guarda la foto como JPG y vuelve a probar. Si es una foto HEIC de un iPhone, abre esta página con Safari.' }; }
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    c.getContext('2d').drawImage(img, 0, 0);
+    const jpg = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .95));
+    if (!jpg) return { fallo: 'La foto es demasiado grande para este dispositivo', detalle: 'Prueba con una copia más pequeña.' };
+    const r = await EscudoLimpiador.limpiar(new Uint8Array(await jpg.arrayBuffer()));
+    return Object.assign(r, { convertida: true });
+  }
+
+  async function limpia(f) {
+    if (!f) return;
+    const mio = ++turno;
+    $('elegir').disabled = true; $('elegir').textContent = 'Limpiando…';
+    let r;
+    try {
+      if (f.size > MAXIMO) r = { fallo: 'El archivo es demasiado grande', detalle: 'El máximo son 80 MB.' };
+      else {
+        const b = new Uint8Array(await f.arrayBuffer());
+        r = EscudoLimpiador.formato(b) ? await EscudoLimpiador.limpiar(b) : await convierte(f, b);
+        // Si no se ha quitado nada, lo único que había era la marca de IA.
+        if (r.ia && r.limpia.length === b.length) r.habia = [];
+      }
+    } catch (e) {
+      console.error(e);
+      r = { fallo: 'No hemos podido limpiar esta foto', detalle: 'Puede estar dañada o ser poco común. No la des por limpia.' };
+    }
+    if (mio !== turno) return;
+    $('elegir').disabled = false; $('elegir').textContent = 'Elegir otra foto';
+    pinta(f, r);
+    if (window.EscudoAnalitica) EscudoAnalitica.evento('quitar_datos', { resultado: r.fallo ? 'error' : r.habia.length || r.convertida ? 'limpia' : 'sin_datos' });
+  }
+
+  function pinta(f, r) {
+    if (url) URL.revokeObjectURL(url);
+    url = null;
+    const nada = !r.fallo && !r.convertida && !r.habia.length, sirve = !r.fallo && !nada;
+    $('titulo').textContent = r.fallo || (nada ? (r.ia ? 'No hay datos tuyos que quitar' : 'Esta foto ya venía limpia') : 'Tu foto ya está limpia');
+    $('nota').replaceChildren(r.detalle || (nada ? 'No lleva ubicación ni otros datos ocultos que hablen de ti.' : r.convertida ? 'La hemos convertido a JPG y la copia nueva no lleva la ubicación ni los demás datos.' : 'Esto es lo que llevaba dentro y ya no lleva:'));
+    if (r.ia) $('nota').prepend(crea('b', 'El archivo declara que está hecho con IA y esa marca se queda. '));
+    $('lista').replaceChildren(...(sirve ? r.habia : []).map(h => { const li = crea('li'); li.append(crea('b', h.t), crea('span', h.d)); return li; }));
+    $('lista').hidden = !$('lista').children.length;
+    $('vista').hidden = !!r.fallo;
+    $('bajar').hidden = !sirve; $('compartir').hidden = true;
+    if (!r.fallo) {
+      const [ext, tipo] = EXT[r.formato], limpio = new File([r.limpia], 'foto-limpia.' + ext, { type: tipo });
+      url = URL.createObjectURL(limpio);
+      $('vista').src = url; $('bajar').href = url; $('bajar').download = limpio.name;
+      // En el iPhone, compartir es la forma de guardarla en Fotos.
+      if (sirve && matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [limpio] })) {
+        $('compartir').hidden = false;
+        $('compartir').onclick = () => navigator.share({ files: [limpio] }).catch(() => {});
+      }
+    }
+    $('resultado').hidden = false;
+    $('resultado').scrollIntoView({ behavior: 'instant' });
+    $('resultado').focus({ preventScroll: true });
+  }
+
+  $('elegir').onclick = () => $('archivo').click();
+  $('archivo').onchange = e => { limpia(e.target.files[0]); e.target.value = ''; };
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); limpia(e.dataTransfer.files[0]); });
+})();
+</script>
+</body>
+</html>
