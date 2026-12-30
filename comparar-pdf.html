@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Comparar dos PDF gratis y ver qué cambió, sin subirlos | EscudoIA</title>
+<meta name="description" content="Compara dos versiones de un PDF, como un contrato, y mira qué palabras y números cambiaron. Gratis, sin registro y sin subir los archivos.">
+<link rel="canonical" href="https://escudoiapp.com/comparar-pdf.html">
+<meta property="og:title" content="Comparar dos PDF">
+<meta property="og:description" content="Antes de firmar, mira qué cambió entre las dos versiones. Gratis y sin subir los archivos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/comparar-pdf.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.aviso{margin:16px 0;padding:14px 16px;border-radius:12px;background:#2a2008;color:#ffd97a}
+.dos{display:grid;gap:12px}
+.dos .boton{overflow-wrap:anywhere}
+.dos .boton.falta{background:transparent;color:var(--v);border:1.5px solid var(--v);box-shadow:none}
+.cambios{margin:0 0 20px;padding:0;list-style:none}
+.cambios li{margin:12px 0;padding:14px 16px;border-radius:12px;background:var(--f);overflow-wrap:anywhere}
+.cambios small{display:block;margin-bottom:6px;font-size:14px;color:var(--s)}
+.cambios small b{color:#ffd97a}
+.cambios del{background:#3a1218;color:#ffb3bd;border-radius:4px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cambios ins{background:#0c3320;color:#8dffbd;text-decoration:none;border-radius:4px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cambios span{color:var(--s)}
+.leyenda{font-size:15px;color:var(--s)}
+.leyenda del{color:#ffb3bd}.leyenda ins{color:#8dffbd;text-decoration:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>Comparar dos PDF</h1>
+<p class="intro">¿Te han mandado otra versión de un contrato? Elige las dos y mira qué palabras y números cambiaron.</p>
+
+<div class="panel" id="panel">
+<div class="dos">
+<button type="button" class="boton" id="elegir1">1. Elegir el PDF de antes</button>
+<button type="button" class="boton falta" id="elegir2">2. Elegir el PDF de ahora</button>
+</div>
+<input type="file" id="archivo1" accept="application/pdf,.pdf" hidden>
+<input type="file" id="archivo2" accept="application/pdf,.pdf" hidden>
+<p id="estado" role="status">Los PDF no salen de tu dispositivo.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<p class="nota" id="nota"></p>
+<div id="avisos"></div>
+<p class="leyenda" id="leyenda" hidden><del>Tachado</del>: estaba antes. <ins>En verde</ins>: está ahora.</p>
+<ul class="cambios" id="cambios"></ul>
+</section>
+
+<section class="texto">
+<h2>Cómo leerlo</h2>
+<p>Comparamos las palabras, no el aspecto. Si solo cambian la letra o los márgenes, no lo contamos como un cambio.</p>
+<p><b>Fíjate primero en los números.</b> Un precio, un plazo o un porcentaje distinto se nota poco y puede cambiarlo todo. Los marcamos con un aviso.</p>
+<p><b>Y en las palabras cortas.</b> Un «no» de más o de menos le da la vuelta a una frase.</p>
+</section>
+
+<section class="texto">
+<h2>Qué no podemos ver</h2>
+<p><b>Las fotos y los escaneos.</b> Si un PDF es una foto del papel, no tiene palabras que leer. Te lo decimos y no lo damos por igual.</p>
+<p><b>Si un cambio es bueno o malo.</b> Te enseñamos qué cambió. Decidir si te conviene es cosa tuya o de alguien que sepa de leyes.</p>
+<p><b>Quién lo cambió.</b> Para buscar pistas dentro de un solo archivo, usa <a href="pdf-modificado.html">¿Este PDF fue modificado?</a></p>
+</section>
+
+<section class="texto">
+<h2>Antes de firmar</h2>
+<p>Guarda siempre la versión que leíste y aceptaste. Cuando te llegue la definitiva, compárala con esa.</p>
+<p>Si aparece un cambio que nadie te contó, no firmes todavía. Pregunta por escrito qué cambió y por qué.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>¿Se quedan con mis documentos?</summary><p>No. Los lee tu propio navegador, en tu teléfono o en tu ordenador. No se suben a ningún sitio.</p></details>
+<details><summary>¿Puedo comparar un PDF con un Word?</summary><p>Aquí no. Abre el Word, guárdalo como PDF y compara los dos.</p></details>
+<details><summary>Dice que no hay cambios. ¿Puedo fiarme?</summary><p>Quiere decir que no encontramos palabras distintas en el texto que lleva el PDF. Si hay avisos en amarillo, esa parte tienes que mirarla tú. En algo importante, lee la versión final entera antes de firmar.</p></details>
+<details><summary>¿Y si tiene contraseña?</summary><p>No podemos abrirlo. Guarda una copia sin contraseña y prueba con ella.</p></details>
+<details><summary>Salen muchos cambios. ¿Por qué?</summary><p>Puede que el texto esté en otro orden, por ejemplo en columnas o tablas, o que sean documentos distintos. Comprueba que elegiste bien los dos.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="pdf-modificado.html">¿Este PDF fue modificado?</a>
+<a href="quitar-datos-pdf.html">Quitar datos de un PDF</a>
+<a href="demostrar-que-no-es-ia.html">Es mío y dicen que es IA</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="compara-pdf.js"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const crea = (tag, texto, clase) => { const e = document.createElement(tag); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; };
+  const MAXIMO = 60 * 1024 * 1024, VACIO = 'Los PDF no salen de tu dispositivo.', cual = n => n === 1 ? 'primer' : 'segundo';
+  const f = [null, null]; let turno = 0;
+  const corta = t => t.length > 700 ? t.slice(0, 700) + '…' : t;
+
+  function tarjeta(arriba, antes, ahora, izq, der, numero) {
+    const li = crea('li'), s = crea('small', arriba); if (numero) s.append(' · ', crea('b', 'Cambia un número')); li.append(s);
+    if (izq) li.append(crea('span', '…' + izq + ' ')); if (antes) li.append(crea('del', corta(antes)), ' '); if (ahora) li.append(crea('ins', corta(ahora)), ' '); if (der) li.append(crea('span', der + '…'));
+    return li;
+  }
+  const paginas = l => (l.length === 1 ? 'en la página ' : 'en las páginas ') + l.slice(0, 15).join(', ') + (l.length > 15 ? '…' : '');
+
+  function pinta(r) {
+    const li = [], n = r.cambios.length + r.casillas.length + r.bordes.length, num = r.cambios.filter(c => c.numero).length + r.casillas.filter(c => /\d/.test(c.antes + c.ahora)).length;
+    let t, s = '';
+    if (r.estado === 'mismo') { t = 'Son el mismo archivo'; s = 'No cambia nada, ni siquiera por dentro.'; }
+    else if (r.estado === 'no') { t = 'No podemos leer el ' + cual(r.cual) + ' archivo'; s = 'No es un PDF o está dañado.'; }
+    else if (r.estado === 'protegido') { t = 'El ' + cual(r.cual) + ' PDF tiene contraseña'; s = 'Guarda una copia sin contraseña y prueba con ella.'; }
+    else if (r.estado === 'grande') { t = 'El ' + cual(r.cual) + ' archivo es demasiado grande'; s = 'El máximo son 60 MB.'; }
+    else if (r.estado === 'error') { t = 'No hemos podido compararlos'; s = 'Recarga la página y prueba otra vez.'; }
+    else if (r.estado === 'sintexto') { t = 'El ' + cual(r.cual) + ' PDF no tiene texto que leer'; s = 'Seguramente es una foto o un escaneo. No sabemos si cambió algo. Pide el PDF original, no una foto.'; }
+    else if (r.estado === 'distintos') { t = 'Parecen documentos distintos'; s = 'Casi no coinciden las palabras. Comprueba que elegiste bien los dos.'; }
+    else if (r.estado === 'igual') { t = 'No encontramos palabras distintas'; s = r.miradas && !r.avisos.length ? 'Tampoco vemos cambios en las fotos ni en los dibujos.' : ''; }
+    else {
+      t = n ? (n === 1 ? 'Encontramos 1 cambio' : 'Encontramos ' + n + ' cambios') : 'Las palabras coinciden, pero algo se ve distinto';
+      if (n) s = num ? (num === 1 ? 'En uno cambia un número. ' : num === n ? 'En todos cambian números. ' : 'En ' + num + ' cambian números. ') + 'Léelos con calma antes de firmar.' : 'Léelos con calma antes de firmar.';
+      if (r.vista.length) { const v = 'Mira ' + paginas(r.vista) + '. Puede ser una firma, una foto o un dibujo.'; s = n ? s + ' También se ve algo distinto ' + paginas(r.vista) + '.' : v; }
+      r.casillas.forEach(c => li.push(tarjeta('Casilla «' + c.n + '»', c.antes, c.ahora, '', '', /\d/.test(c.antes + c.ahora) && c.antes !== c.ahora)));
+      r.cambios.slice(0, 200).forEach(c => li.push(tarjeta(c.pa === c.pb ? 'Página ' + c.pb : 'Página ' + c.pa + ' antes, ' + c.pb + ' ahora', c.antes, c.ahora, c.izq, c.der, c.numero)));
+      if (r.cambios.length > 200) li.push(crea('li', 'Y ' + (r.cambios.length - 200) + ' más. Con tantos, puede que el texto esté en otro orden.'));
+      r.bordes.forEach(c => li.push(tarjeta('Encabezado o pie de página', c.antes, c.ahora, '', '', false)));
+    }
+    $('titulo').textContent = t; $('nota').textContent = s; $('nota').hidden = !s;
+    $('avisos').replaceChildren(...r.avisos.map(x => crea('p', x, 'aviso')));
+    $('cambios').replaceChildren(...li); $('leyenda').hidden = !li.length;
+    $('resultado').hidden = false; $('resultado').scrollIntoView({ behavior: 'instant' }); $('resultado').focus({ preventScroll: true });
+  }
+
+  async function compara() {
+    const mio = ++turno, nada = { cambios: [], casillas: [], bordes: [], vista: [], avisos: [] };
+    $('resultado').hidden = true;
+    if (!f[0] || !f[1]) return;
+    $('estado').textContent = 'Preparando el lector…'; let r;
+    const g = f.findIndex(x => x.size > MAXIMO);
+    if (g >= 0) r = { ...nada, estado: 'grande', cual: g + 1 };
+    else try {
+      const [a, b] = await Promise.all(f.map(async x => new Uint8Array(await x.arrayBuffer())));
+      r = await EscudoCompara.comparar(a, b, (p, dibujos) => { if (mio === turno) $('estado').textContent = (dibujos ? 'Mirando las fotos y los dibujos… ' : 'Leyendo… ') + p + ' %'; });
+    } catch (e) { console.error(e); r = { ...nada, estado: 'error' }; }
+    if (mio !== turno) return;
+    $('estado').textContent = VACIO; pinta(r);
+    if (window.EscudoAnalitica) EscudoAnalitica.evento('comparar_pdf', { resultado: r.estado });
+  }
+  function pon(i, x) {
+    if (!x) return; f[i] = x;
+    $('elegir' + (i + 1)).textContent = (i ? '2. Ahora: ' : '1. Antes: ') + x.name;
+    $('elegir2').classList.toggle('falta', !f[0] && !f[1]);
+    compara();
+  }
+  [0, 1].forEach(i => { $('elegir' + (i + 1)).onclick = () => $('archivo' + (i + 1)).click(); $('archivo' + (i + 1)).onchange = e => { pon(i, e.target.files[0]); e.target.value = ''; }; });
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); const l = [...e.dataTransfer.files]; if (l.length > 1) { f[0] = l[0]; pon(0, l[0]); pon(1, l[1]); } else pon(f[0] ? 1 : 0, l[0]); });
+})();
+</script>
+</body>
+</html>
