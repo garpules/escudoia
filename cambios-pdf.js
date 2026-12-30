@@ -221,7 +221,9 @@
       versiones.push({ t: 'Guardar la versión anterior', fin: v[v.length - 1].fin });
       if (v.length > 1) versiones.push({ t: 'Guardar la primera versión', fin: v[0].fin });
     }
-    return { nivel, titulo, nota, avisos, senales, datos, versiones };
+    // Para firma-pdf.js: qué trae cada guardado posterior, y si hay una casilla de firma
+    const guardados = partes.map((x, i) => ({ fin: x.fin, ...(i ? tipos[i - 1] : {}) })), casillaFirma = textos.some(t => t.some(y => /\/FT\s*\/Sig\b/.test(y)));
+    return { nivel, titulo, nota, avisos, senales, datos, versiones, guardados, casillaFirma };
   }
 
   global.EscudoPDF = { mirar, util: { cadena, fecha, infla } };

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Cómo saber si un PDF está firmado de verdad, gratis | EscudoIA</title>
+<meta name="description" content="Mira si un PDF lleva firma digital o solo un dibujo, a nombre de quién va y si cambió después de firmarlo. Gratis y sin subir el archivo.">
+<link rel="canonical" href="https://escudoiapp.com/pdf-firmado.html">
+<meta property="og:title" content="¿Este PDF está firmado de verdad?">
+<meta property="og:description" content="Una firma dibujada se puede copiar. Mira si lleva firma digital y si cambió después.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/pdf-firmado.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.aviso{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#2a2008;color:#ffd97a}
+.firmas{margin:20px 0;padding:0;list-style:none}
+.firmas li{margin:14px 0;padding:18px 16px;border-radius:12px;background:var(--f);overflow-wrap:anywhere}
+.firmas h3{margin:0 0 12px;font-size:19px}
+.firmas small{display:block;margin-top:10px;font-size:14px;color:var(--s)}
+.firmas .boton{margin-top:16px}
+.bien h3{color:#8dffbd}.mal h3{color:#ffb3bd}.duda h3{color:#ffd97a}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>¿Este PDF está firmado de verdad?</h1>
+<p class="intro">Una firma dibujada se puede copiar y pegar. Mira si tu PDF lleva una firma digital y si cambió después de firmarlo.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir un PDF</button>
+<input type="file" id="archivo" accept="application/pdf,.pdf" hidden>
+<p id="estado" role="status">El PDF no sale de tu dispositivo.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<p class="nota" id="nota"></p>
+<ul class="firmas" id="firmas"></ul>
+<p id="paso" hidden><b>Falta un paso:</b> saber si el certificado es de fiar. Eso no lo podemos mirar aquí. Abajo te contamos <a href="#fiar">cómo comprobarlo</a>.</p>
+</section>
+
+<section class="texto">
+<h2>Dibujo o firma digital</h2>
+<p><b>La firma dibujada</b> es la que ves en la página: un garabato, una foto o un sello. Cualquiera puede copiarla de otro documento. El archivo no dice quién la puso.</p>
+<p><b>La firma digital</b> va dentro del archivo. Lleva un certificado con un nombre y queda unida al documento. Si alguien cambia una letra, deja de cuadrar.</p>
+<p>Un PDF puede llevar una, las dos o ninguna. También puede tener firma digital y que no se vea nada en la página.</p>
+</section>
+
+<section class="texto" id="fiar">
+<h2>Cómo saber si el certificado es de fiar</h2>
+<p>Cualquiera puede crear un certificado con el nombre que quiera. Por eso hay que mirar quién lo respalda.</p>
+<p><b>En España:</b> usa <a href="https://valide.redsara.es/valide/" rel="noopener">VALIDe</a>, la web del Gobierno. Entra en «Validar Firma» y elige el PDF. Admite archivos de hasta 8 MB. Ahí el documento sí se sube a su web.</p>
+<p><b>En un ordenador:</b> ábrelo con Adobe Acrobat Reader y mira el panel de firmas. Te dice si confía en el certificado.</p>
+<p><b>Si es algo importante:</b> llama a quien firmó, con un teléfono que ya tuvieras. No uses el que viene en el documento.</p>
+</section>
+
+<section class="texto">
+<h2>¿Y si está impreso?</h2>
+<p>Al imprimir un PDF, la firma digital se pierde. Muchos papeles oficiales llevan un código para comprobarlos, llamado CSV o código seguro de verificación.</p>
+<p>Escribe tú la dirección de la web oficial y pon ahí el código. Si te fías del enlace o del QR del papel, puede llevarte a una web falsa.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>No lleva firma digital. ¿No vale?</summary><p>No quiere decir eso. En Europa, <a href="https://www.boe.es/buscar/doc.php?id=DOUE-L-2014-81822" rel="noopener">no se le puede negar valor a una firma electrónica</a> solo por ser electrónica. Pero solo la llamada «cualificada» equivale a firmar a mano. Con un dibujo cuesta más demostrar quién firmó.</p></details>
+<details><summary>Dice que se añadió algo después. ¿Es una trampa?</summary><p>No siempre. Puede ser otra firma, un sello de fecha o una casilla rellenada. Guarda la versión que se firmó y <a href="comparar-pdf.html">compárala con la de ahora</a>.</p></details>
+<details><summary>¿Se quedan con mi documento?</summary><p>No. Lo lee tu propio navegador, en tu teléfono o en tu ordenador. No se sube a ningún sitio.</p></details>
+<details><summary>¿Lo habéis probado?</summary><p>Sí. Con dos documentos firmados del Boletín Oficial del Estado y con otros inventados, algunos cambiados a propósito. Al tocar una sola letra del archivo, la firma dejó de cuadrar.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="pdf-modificado.html">¿Este PDF fue modificado?</a>
+<a href="comparar-pdf.html">Comparar dos PDF</a>
+<a href="demostrar-que-no-es-ia.html">Es mío y dicen que es IA</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="cambios-pdf.js?v=3"></script>
+<script src="firma-pdf.js"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const crea = (tag, texto, clase) => { const e = document.createElement(tag); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; };
+  const VACIO = 'El PDF no sale de tu dispositivo.', MAXIMO = 60 * 1024 * 1024; let turno = 0;
+
+  function guarda(b, nombre) {
+    const a = crea('a'); a.href = URL.createObjectURL(new Blob([b], { type: 'application/pdf' })); a.download = nombre.replace(/\.pdf$/i, '') + '-lo-que-se-firmo.pdf';
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+  function tarjeta(f, i, n, b, archivo) {
+    const li = crea('li', '', f.estado), que = f.sello ? 'Sello de fecha' : n > 1 ? 'Firma ' + (i + 1) : 'Firma digital';
+    li.append(crea('h3', que + ': ' + (f.estado === 'bien' ? 'cuadra' : f.estado === 'mal' ? 'no cuadra' : 'no podemos comprobarla')));
+    const da = (t, v) => { if (v) li.append(crea('small', t), crea('div', v)); }, avisa = t => li.append(crea('p', t, 'aviso'));
+    da('El certificado va a nombre de', f.nombre); da('Entidad', f.entidad); da('Lo emitió', f.propia ? '' : f.emisor); da(f.sello ? 'Fecha del sello' : 'Fecha que dice la firma', f.fecha);
+    if (f.motivo === 'cortado') avisa('Al archivo le falta un trozo. Pide que te lo manden otra vez.');
+    else if (f.motivo === 'fuera') avisa('La firma deja fuera partes del documento que debería cubrir. Eso no es normal.');
+    else if (f.estado === 'mal') avisa('Lo que hay en el archivo no es lo que se firmó. Alguien lo cambió o el archivo se dañó.');
+    else if (f.estado === 'duda') avisa('Usa un tipo de firma que no sabemos leer o está dañada. Compruébala con VALIDe o con Adobe Acrobat Reader.');
+    if (f.propia) avisa('Este certificado lo creó la misma persona o programa que firmó. Nadie más respalda ese nombre.');
+    if (f.caducado) avisa('Según sus fechas, el certificado no estaba en vigor al firmar.');
+    if (f.estado === 'bien' && f.antigua) avisa('Usa un método de firma antiguo, hoy menos seguro. En documentos de hace años es normal.');
+    if (f.estado === 'bien' && f.despues) {
+      li.append(crea('p', f.despues === 'firma' ? 'Después se añadió otra firma.' : f.despues === 'sello' ? 'Después se añadieron datos para comprobar la firma más adelante. Es normal.' : 'Después de esta firma se añadió algo que no es solo otra firma. Lo que ves ahora puede no ser lo que se firmó.', f.despues === 'algo' ? 'aviso' : ''));
+      if (f.despues !== 'sello') { const x = crea('button', 'Guardar lo que se firmó', 'boton'); x.type = 'button'; x.onclick = () => guarda(b.slice(0, f.fin), archivo); li.append(x); }
+    }
+    return li;
+  }
+
+  function pinta(r, b, archivo) {
+    let t, s, l = [], paso = false;
+    if (r === 'grande') { t = 'El archivo es demasiado grande'; s = 'El máximo son 60 MB.'; }
+    else if (r === 'error') { t = 'No hemos podido leerlo'; s = 'Recarga la página y prueba otra vez.'; }
+    else if (!r) { t = 'Esto no es un PDF'; s = 'O está dañado. Prueba con otro archivo.'; }
+    else if (!r.firmas.length) {
+      t = 'No encontramos ninguna firma digital';
+      s = (r.hueco ? 'Tiene una casilla para firmar, pero está vacía. ' : '') + 'Si ves una firma en la página, es un dibujo o una foto. El archivo no demuestra quién la puso.';
+    } else {
+      const f = r.firmas, hay = e => f.some(x => x.estado === e); l = f.map((x, i) => tarjeta(x, i, f.length, b, archivo));
+      if (hay('mal')) { t = f.length > 1 ? 'Hay una firma que no cuadra' : 'La firma no cuadra'; s = 'No te fíes de este documento hasta aclararlo con quien te lo mandó.'; }
+      else if (f.some(x => x.despues === 'algo')) { t = 'Se añadió algo después de firmar'; s = 'Puede ser normal, pero conviene mirarlo.'; paso = true; }
+      else if (hay('duda')) { t = 'Lleva firma digital, pero no podemos comprobarla'; s = 'No sabemos si el documento cambió después.'; paso = true; }
+      else { t = f.every(x => x.sello) ? 'Lleva un sello de fecha, pero no una firma' : 'Lleva firma digital y cuadra'; s = f.every(x => x.sello) ? 'El sello dice que el documento existía ese día. No dice quién lo firma.' : f.some(x => x.despues === 'firma') ? 'Cada firma cuadra con lo que se firmó en su momento.' : 'No vemos cambios desde que se firmó.'; if (f.some(x => x.propia)) s += ' Pero cuidado: nadie respalda el nombre de ' + (f.length > 1 ? 'una firma.' : 'la firma.'); else if (f.some(x => x.caducado)) s += ' Pero el certificado no estaba en vigor.'; paso = true; }
+    }
+    $('titulo').textContent = t; $('nota').textContent = s; $('firmas').replaceChildren(...l); $('paso').hidden = !paso;
+    $('resultado').hidden = false; $('resultado').scrollIntoView({ behavior: 'instant' }); $('resultado').focus({ preventScroll: true });
+    return t;
+  }
+
+  async function mira(f) {
+    if (!f) return; const mio = ++turno; let r, b;
+    $('resultado').hidden = true; $('estado').textContent = 'Mirando el PDF…';
+    if (f.size > MAXIMO) r = 'grande'; else try { b = new Uint8Array(await f.arrayBuffer()); r = await EscudoFirma.mirar(b); } catch (e) { console.error(e); r = 'error'; }
+    if (mio !== turno) return;
+    $('estado').textContent = VACIO; $('elegir').textContent = 'Elegir otro PDF'; pinta(r, b, f.name);
+    if (window.EscudoAnalitica) EscudoAnalitica.evento('firma_pdf', { resultado: !r || typeof r === 'string' ? 'no' : r.firmas.length ? r.firmas.some(x => x.estado === 'mal') ? 'mal' : 'con' : 'sin' });
+  }
+  $('elegir').onclick = () => $('archivo').click();
+  $('archivo').onchange = e => { mira(e.target.files[0]); e.target.value = ''; };
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); mira(e.dataTransfer.files[0]); });
+})();
+</script>
+</body>
+</html>
