@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>¿Cuál es la real? El reto de EscudoIA</title>
+<meta name="description" content="Dos fotos: una es de verdad y la otra la hizo una IA. Toca la que creas real, mira si acertaste y prueba con una foto tuya.">
+<link rel="canonical" href="https://escudoiapp.com/reto.html">
+<meta property="og:title" content="¿Cuál es la real?">
+<meta property="og:description" content="Dos fotos: una es de verdad y la otra la hizo una IA. ¿Las distingues?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/reto.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--v:#39FF88;--t:#eef2f9;--s:#b9c3d4;--l:#1c2334;--f:#0a0e17}
+*{box-sizing:border-box}
+body{margin:0;background:#070a11;color:var(--t);font:16px/1.55 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+a{color:var(--v)}a:hover{color:#8dffbc}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+h1,h2{font-family:'Chakra Petch',sans-serif;font-weight:700;margin:0}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--l)}
+header .w{padding-top:12px;padding-bottom:12px}
+.marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:700 20px 'Chakra Petch',sans-serif;color:var(--t);text-decoration:none}
+.marca:hover{color:var(--t)}.marca svg{filter:drop-shadow(0 0 5px #b066ff)}.marca b{color:var(--v)}
+h1{font-size:clamp(34px,9.6vw,60px);line-height:1;letter-spacing:-.02em;margin-top:20px}
+.intro{margin:10px 0 16px;color:var(--s);font-size:17px;line-height:1.45}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px}
+.foto{position:relative;display:block;width:100%;padding:0;border:2px solid var(--v);border-radius:16px;overflow:hidden;background:var(--f);cursor:pointer;color:var(--t);font:inherit;line-height:0;box-shadow:0 0 14px rgba(176,102,255,.6)}
+.foto img{display:block;width:100%;height:auto;aspect-ratio:3/5;max-height:62vh;object-fit:cover;object-position:50% 25%}
+.foto b{position:absolute;left:10px;top:10px;width:40px;height:40px;border-radius:20px;background:#070a11;color:var(--t);font:700 22px/40px 'Chakra Petch',sans-serif}
+.foto span{position:absolute;left:0;right:0;bottom:0;padding:9px 6px;background:rgba(7,10,17,.88);font:700 15px/1.25 Inter,sans-serif}
+.foto:disabled{cursor:default;border-color:var(--l);box-shadow:none;opacity:1}
+.foto.elegida:disabled{border-color:var(--t)}
+#respuesta{outline:0;padding-top:24px;scroll-margin-top:8px}
+#respuesta h2{font-size:32px;line-height:1.1}
+.exp{margin-top:18px}.exp b{display:block;font-size:17px}.exp p{margin:2px 0 0;color:var(--s)}
+.credito{font-size:14px}
+.probar{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:26px;padding:10px 18px;border-radius:12px;background:var(--v);color:#06130b;font:700 17px/1.25 Inter,sans-serif;text-align:center;text-decoration:none;box-shadow:0 0 20px rgba(176,102,255,.75)}
+.probar:hover{color:#06130b}
+footer{margin-top:56px;border-top:1px solid var(--l)}
+footer .w{padding-top:20px;padding-bottom:36px;display:flex;flex-wrap:wrap;gap:8px 28px}
+footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
+.enlace{border:0;padding:0;background:none;color:var(--v);font:inherit;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1 id="titulo">¿Cuál es la real?</h1>
+<p class="intro" id="intro"></p>
+<div class="fotos" id="fotos"></div>
+<noscript><p>Para jugar hace falta activar JavaScript en el navegador.</p></noscript>
+<section id="respuesta" hidden tabindex="-1">
+<h2 id="veredicto"></h2>
+<div id="explica"></div>
+<a class="probar" id="probar" href="./#laboratorio">Ahora prueba con una foto tuya</a>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="reto-datos.js"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id), R = window.RETO;
+  const crea = (tag, texto, clase) => { const e = document.createElement(tag); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; };
+  const enlace = (texto, url) => { const a = crea('a', texto); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  // Solo cuenta si la persona aceptó las cookies: lo decide analitica.js.
+  const cuenta = (nombre, datos) => { if (window.EscudoAnalitica) EscudoAnalitica.evento(nombre, Object.assign({ reto: R.id }, datos)); };
+
+  $('titulo').textContent = R.titulo; $('intro').textContent = R.texto;
+  R.fotos.forEach((f, i) => {
+    const b = crea('button', '', 'foto'), img = crea('img');
+    b.type = 'button'; img.src = f.src; img.alt = 'Foto ' + f.letra + ': ' + f.alt; img.width = 600; img.height = 1000;
+    const letra = crea('b', f.letra); letra.setAttribute('aria-hidden', 'true');
+    b.append(img, letra); b.onclick = () => responde(i);
+    $('fotos').append(b);
+  });
+
+  function responde(i) {
+    const acierto = R.fotos[i].real;
+    [...$('fotos').children].forEach((b, j) => {
+      b.disabled = true; b.classList.toggle('elegida', i === j);
+      b.append(crea('span', R.fotos[j].etiqueta));
+    });
+    $('veredicto').textContent = acierto ? '¡Acertaste!' : 'Esta vez te engañó la IA';
+    R.fotos.forEach(f => {
+      const d = crea('div', '', 'exp');
+      d.append(crea('b', 'Foto ' + f.letra + ': ' + f.etiqueta), crea('p', f.explica));
+      if (f.credito) {
+        const c = f.credito, p = crea('p', '', 'credito');
+        p.append('Foto de ' + c.autor + ', licencia ', enlace(c.licencia, c.licenciaUrl), ', ' + c.cambios + '. ', enlace('Ver la original', c.url));
+        d.append(p);
+      }
+      $('explica').append(d);
+    });
+    $('respuesta').hidden = false;
+    $('respuesta').focus({ preventScroll: true });
+    $('respuesta').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
+    cuenta('reto_elegir', { foto: R.fotos[i].letra, acierto: acierto ? 'si' : 'no' });
+  }
+  $('probar').onclick = () => cuenta('reto_probar');
+
+  cuenta('reto_abrir');
+  // Si acepta las cookies ya dentro de la página, la apertura se cuenta en ese momento.
+  document.addEventListener('click', e => { if (e.target.closest('#aviso [data-v=si]')) setTimeout(() => cuenta('reto_abrir'), 0); });
+})();
+</script>
+</body>
+</html>
