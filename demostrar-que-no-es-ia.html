@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Dicen que mi foto o dibujo es IA: cómo demostrar que no | EscudoIA</title>
+<meta name="description" content="¿Un falso positivo de un detector de IA o de Instagram? Mira qué archivos sirven para demostrar que tu foto o tu dibujo es tuyo. Gratis y sin subirlos.">
+<link rel="canonical" href="https://escudoiapp.com/demostrar-que-no-es-ia.html">
+<meta property="og:title" content="Es mío y dicen que es IA">
+<meta property="og:description" content="Elige tus archivos originales y mira qué prueba cada uno. Gratis y sin que salgan de tu dispositivo.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://escudoiapp.com/demostrar-que-no-es-ia.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.prueba{padding:18px 0;border-bottom:1px solid var(--l)}
+.prueba:first-child{border-top:1px solid var(--l)}
+.prueba h3{margin:2px 0 6px;font:600 18px/1.35 Inter,sans-serif;overflow-wrap:anywhere}
+.prueba p{margin:0 0 6px;color:var(--s)}
+.prueba .nivel{margin:0;font-weight:700;color:var(--t)}
+.nivel.fuerte{color:var(--v)}.nivel.ojo{color:#ffc857}
+.prueba .archivo{margin:0;font-size:14px;overflow-wrap:anywhere}
+.mensaje{margin-top:32px}
+textarea{display:block;width:100%;min-height:230px;margin:0 0 14px;padding:14px;border:1.5px solid var(--l);border-radius:12px;background:var(--f);color:var(--t);font:16px/1.5 Inter,sans-serif;resize:vertical}
+.huellas{margin-top:24px}
+.huellas code{display:block;margin:0 0 14px;color:var(--t);font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.huellas .boton{margin:0 0 20px}
+ol.orden{margin:0 0 28px;padding-left:24px;color:var(--s);max-width:40em}.orden li{margin:0 0 10px;padding-left:4px}.orden li::marker{color:var(--v);font-weight:700}
+.texto h3{margin:0 0 10px;font:600 19px/1.3 Inter,sans-serif}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>Es mío y dicen que es IA</h1>
+<p class="intro">Elige los archivos con los que hiciste tu foto o tu dibujo. Te decimos qué prueba cada uno y te preparamos la respuesta.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir mis archivos</button>
+<input type="file" id="archivo" multiple hidden>
+<p>No salen de tu dispositivo. Sirven fotos, archivos RAW, proyectos de Photoshop, Procreate, Krita o Clip Studio, y vídeos del proceso.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<p class="nota" id="nota"></p>
+<div id="lista"></div>
+<div class="mensaje" id="mensaje">
+<h2>Tu respuesta</h2>
+<label class="nota" for="texto" style="display:block">Cámbiala como quieras. Envíala solo si es verdad.</label>
+<textarea id="texto" spellcheck="true"></textarea>
+<button type="button" class="boton" id="copiar">Copiar la respuesta</button>
+</div>
+<details class="huellas" id="huellas"><summary>Guardar una prueba de que hoy tienes estos archivos</summary>
+<p>Esto es la huella de cada archivo: un código que cambia si se toca algo. Envíatela hoy por correo. Si un día discuten la fecha, el mismo archivo volverá a dar el mismo código. No demuestra quién lo hizo.</p>
+<code id="codigos"></code>
+<button type="button" class="boton otro" id="copiarHuellas">Copiar las huellas</button>
+</details>
+</section>
+
+<section class="texto">
+<h2>Qué enseñar, de más a menos fuerza</h2>
+<h3>Si es una foto</h3>
+<ol class="orden">
+<li><b>El archivo RAW</b>, si tu cámara o tu teléfono lo guardó.</li>
+<li><b>Las fotos de antes y de después.</b> Varias tomas de la misma escena son difíciles de inventar.</li>
+<li><b>La foto original</b>, con su tamaño completo y sus datos de cámara. Se pueden cambiar, así que solos no bastan.</li>
+</ol>
+<h3>Si es un dibujo o un diseño</h3>
+<ol class="orden">
+<li><b>El proyecto con sus capas</b>, abierto delante de quien duda.</li>
+<li><b>Los bocetos y las versiones descartadas</b>, también los de papel.</li>
+<li><b>El vídeo del proceso</b>, con sus errores. En diciembre de 2026 ya circulaban <a href="https://www.techradar.com/ai-platforms-assistants/a-real-artist-would-have-erased-and-redrawn-that-hand-at-least-six-times-chatgpt-can-now-fake-the-entire-process-of-drawing-a-picture-but-artists-arent-fooled" target="_blank" rel="noopener">vídeos de dibujo hechos con IA</a>, así que no lo enseñes solo.</li>
+</ol>
+</section>
+
+<section class="texto">
+<h2>Qué hacer según quién lo diga</h2>
+<p><b>Instagram.</b> Mira el estado de tu perfil. Si marcó la publicación por error, puedes <a href="https://culturageek.com.ar/instagram-contenido-generado-ia/" target="_blank" rel="noopener">pedir una revisión</a>. A veces la culpa es del archivo: programas como Canva pueden dejar <a href="https://www.que.es/2026/12/28/instagram-etiqueta-fotos-ia-falsa/" target="_blank" rel="noopener">datos que Instagram lee como IA</a>. Vuelve a exportar desde el original sin pasar por ese programa.</p>
+<p><b>Un concurso, un cliente o un profesor.</b> Pregunta en qué se basan y ofrece una videollamada para abrir el original. Es mejor que mandar una captura.</p>
+<p><b>Gente en los comentarios.</b> Responde una vez, con una prueba, y no discutas más.</p>
+<p><b>No regales el original.</b> Enséñalo en pantalla o manda una copia pequeña. Si es una foto, <a href="quitar-datos-foto.html">quítale antes la ubicación</a>.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>¿Un detector puede demostrar que es mío?</summary><p>No. Los detectores se equivocan en los dos sentidos: marcan obras reales como IA y dejan pasar imágenes de IA. El nuestro tampoco sirve para eso. Si no encuentra señales, solo significa que no las ha encontrado.</p></details>
+<details><summary>¿Por qué la gente confunde un dibujo con IA?</summary><p>En un <a href="https://arxiv.org/abs/2402.03214" target="_blank" rel="noopener">estudio con 280 obras humanas y 350 imágenes de IA</a>, hasta artistas con experiencia fallaron: a menudo tomaban los errores de una persona por señales de IA.</p></details>
+<details><summary>Usé IA para un retoque. ¿Qué digo?</summary><p>La verdad: qué parte y con qué programa. Enseña la imagen de antes y la de después. Negarlo todo y que luego aparezca la marca es mucho peor.</p></details>
+<details><summary>He perdido el original. ¿Qué me queda?</summary><p>Busca en la copia de seguridad del teléfono, en la nube, en la tarjeta de la cámara y en los correos donde lo mandaste. También ayudan otras fotos del mismo día y las publicaciones antiguas con fecha.</p></details>
+<details><summary>¿Sirve registrar la obra?</summary><p>Ayuda si llegas a un juicio. En España el <a href="https://www.cultura.gob.es/cultura/areas/propiedadintelectual/mc/rpi/pf/pf-rpi.html" target="_blank" rel="noopener">Registro de la Propiedad Intelectual</a> es voluntario y hay que pagar una tasa. Tus derechos existen aunque no registres nada. Para un caso serio, consulta con un profesional.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="ver-datos-foto.html">Ver datos de una foto</a>
+<a href="quitar-datos-foto.html">Quitar datos de una foto</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="detector.js"></script>
+<script src="limpiador.js?v=2"></script>
+<script src="visor.js?v=2"></script>
+<script src="pruebas.js"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const crea = (tag, texto, clase) => { const e = document.createElement(tag); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; };
+  const NIVEL = { fuerte: 'Prueba fuerte', ayuda: 'Ayuda', poco: 'Aporta poco', ojo: 'Ojo con este', error: 'No vale' };
+  const ORDEN = ['ojo', 'fuerte', 'ayuda', 'poco', 'error'];
+  let turno = 0;
+
+  async function mira(archivos) {
+    const fs = Array.from(archivos || []).slice(0, 20);
+    if (!fs.length) return;
+    const mio = ++turno, rs = [];
+    $('elegir').disabled = true;
+    for (const f of fs) {
+      $('elegir').textContent = fs.length > 1 ? 'Leyendo ' + (rs.length + 1) + ' de ' + fs.length + '…' : 'Leyendo…';
+      rs.push(await EscudoPruebas.mirar(f));
+      if (mio !== turno) return;
+    }
+    $('elegir').disabled = false; $('elegir').textContent = 'Elegir otros archivos';
+    pinta(rs, archivos.length > 20);
+    if (window.EscudoAnalitica) EscudoAnalitica.evento('mirar_pruebas', { resultado: ORDEN.find(n => rs.some(r => r.nivel === n)) });
+  }
+
+  function pinta(rs, demasiados) {
+    const hay = n => rs.filter(r => r.nivel === n).length, fuertes = hay('fuerte'), ayudan = hay('ayuda'), ojo = hay('ojo'), quiza = rs.some(r => r.etiqueta);
+    $('titulo').textContent = ojo ? 'Aclara esto antes de responder' : fuertes > 1 ? 'Tienes ' + fuertes + ' pruebas fuertes' : fuertes ? 'Tienes una prueba fuerte' : quiza ? 'Puede que tengas una prueba fuerte' : ayudan ? 'Tienes algo, pero falta una prueba fuerte' : 'Con esto no basta';
+    $('nota').textContent = (ojo ? 'Uno de tus archivos lleva una marca de IA.' : fuertes || quiza ? 'Ninguna prueba es perfecta. Cuantas más enseñes juntas, mejor.' : 'Busca un RAW, un proyecto con capas u otras fotos del mismo momento.') + (demasiados ? ' Solo hemos mirado los 20 primeros archivos.' : '');
+    rs.sort((a, b) => ORDEN.indexOf(a.nivel) - ORDEN.indexOf(b.nivel));
+    $('lista').replaceChildren(...rs.map(r => {
+      const d = crea('div', '', 'prueba');
+      d.append(crea('p', r.etiqueta || NIVEL[r.nivel], 'nivel ' + r.nivel), crea('h3', r.titulo), ...r.frases.map(t => crea('p', t)), crea('p', r.nombre, 'archivo'));
+      return d;
+    }));
+    const lineas = [...new Set(rs.map(r => r.resumen).filter(Boolean))];
+    $('mensaje').hidden = !!ojo || !lineas.length;
+    $('texto').value = 'Hola. Esta imagen es mía y no la ha hecho una IA. Puedo enseñarte:\n\n' + lineas.map(t => '- ' + t + '.').join('\n') + '\n\nLos detectores y las etiquetas automáticas se equivocan. Si tienes dudas, te abro los archivos en una videollamada.';
+    $('copiar').textContent = 'Copiar la respuesta'; $('copiarHuellas').textContent = 'Copiar las huellas';
+    const con = rs.filter(r => r.huella);
+    $('huellas').hidden = !con.length; $('huellas').open = false;
+    $('codigos').textContent = con.map(r => r.nombre + '\nSHA-256: ' + r.huella).join('\n\n');
+    $('resultado').hidden = false;
+    $('resultado').scrollIntoView({ behavior: 'instant' });
+    $('resultado').focus({ preventScroll: true });
+  }
+
+  const copia = (boton, de) => { $(boton).onclick = async () => { try { await navigator.clipboard.writeText(de()); $(boton).textContent = 'Copiado'; } catch (e) { $(boton).textContent = 'No se ha podido copiar'; } }; };
+  copia('copiar', () => $('texto').value);
+  copia('copiarHuellas', () => $('codigos').textContent);
+  $('elegir').onclick = () => $('archivo').click();
+  $('archivo').onchange = async e => { const fs = Array.from(e.target.files); e.target.value = ''; await mira(fs); };
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); mira(e.dataTransfer.files); });
+})();
+</script>
+</body>
+</html>

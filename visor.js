@@ -1,6 +1,6 @@
 /* EscudoIA: lee y traduce todos los datos ocultos de una foto. No envía nada a ningún sitio.
    Necesita limpiador.js, que separa el archivo en piezas.
-   Uso: const r = await EscudoVisor.leer(bytes)
+   Uso: const r = await EscudoVisor.leer(bytes)   (con { raw: true } lee tambien los RAW de camara)
    r = { formato, grupos: [{ id, t, datos: [[nombre, valor]] }], lugar, miniatura } o null si no es una foto que sepamos leer. */
 (function (global) {
   'use strict';
@@ -148,10 +148,11 @@
   }
 
   /* ---------- Todo junto ---------- */
-  function trocea(b) {
+  function trocea(b, raw) {
     const f = EscudoLimpiador.formato(b);
     if (f) return { f, piezas: EscudoLimpiador.piezas(b) };
     const t = latin(b.subarray(0, 32));
+    if (raw && /^(II\*\0|MM\0\*)/.test(t)) return { f: 'RAW', piezas: [{ clase: 'exif', datos: b }] };
     const otro = t.startsWith('GIF8') ? 'GIF' : t.slice(4, 8) === 'ftyp' ? (/avif|avis/.test(t) ? 'AVIF' : /heic|heix|hevc|mif1|msf1|heim|heis/.test(t) ? 'HEIC' : '') : '';
     if (!otro) return null;
     // En estos formatos los bloques se buscan dentro del archivo.
@@ -162,8 +163,8 @@
     return { f: otro, piezas };
   }
 
-  async function leer(b) {
-    const a = trocea(b);
+  async function leer(b, op) {
+    const a = trocea(b, op && op.raw);
     if (!a) return null;
     const de = c => a.piezas.filter(p => p.clase === c), x = {};
     de('exif').forEach(p => { const e = leeExif(p.datos); for (const k in e) if (!(k in x)) x[k] = e[k]; });
