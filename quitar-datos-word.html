@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Ver y quitar metadatos de un Word gratis, sin subirlo | EscudoIA</title>
+<meta name="description" content="Mira el autor, los comentarios y el texto borrado que guarda un Word, y descarga una copia limpia antes de enviarlo. Gratis y sin subir el archivo.">
+<link rel="canonical" href="https://escudoiapp.com/quitar-datos-word.html">
+<meta property="og:title" content="Ver y quitar los datos ocultos de un Word">
+<meta property="og:description" content="Un Word puede guardar comentarios y frases que creías borradas. Míralo y guarda una copia limpia. Gratis y sin subirlo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/quitar-datos-word.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.aviso{margin:16px 0;padding:14px 16px;border-radius:12px;background:#2a2008;color:#ffd97a}
+.datos{margin:0 0 20px}
+.datos dt{color:var(--v);font:700 18px/1.3 'Chakra Petch',sans-serif;padding-top:14px}
+.datos dd{margin:2px 0 0;padding-bottom:14px;border-bottom:1px solid var(--l);overflow-wrap:anywhere}
+.frases{margin:0 0 20px;padding:0;list-style:none}
+.frases li{margin:8px 0;padding:12px 14px;border-radius:12px;background:var(--f);overflow-wrap:anywhere}
+.frases b{display:block;font-size:14px;color:var(--s)}
+.opcion{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px;cursor:pointer}
+.opcion input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--v)}
+[hidden]{display:none!important}
+#peso{margin:12px 0 0;font-size:14px;color:var(--s)}
+h3{margin:22px 0 10px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>Ver y quitar los datos ocultos de un Word</h1>
+<p class="intro">Un Word puede guardar tu nombre, los comentarios y frases que creías borradas. Míralo y guarda una copia limpia antes de enviarlo.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir un Word</button>
+<input type="file" id="archivo" accept=".docx,.docm,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+<p>El Word no sale de tu dispositivo. El original no se toca.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<p class="nota" id="nota"></p>
+<div id="avisos"></div>
+<div id="cajaBorrado" hidden><h3>Texto borrado que sigue dentro</h3><ul class="frases" id="borrado"></ul></div>
+<div id="cajaComentarios" hidden><h3>Comentarios</h3><ul class="frases" id="comentarios"></ul></div>
+<dl class="datos" id="datos"></dl>
+<label class="opcion" id="opcion" hidden><input type="checkbox" id="quitar" checked><span>Quitar también los comentarios y dejar el texto final, con todos los cambios aceptados</span></label>
+<button type="button" class="boton" id="guardar" hidden>Guardar la copia limpia</button>
+<p id="peso" role="status"></p>
+</section>
+
+<section class="texto">
+<h2>Por qué sigue ahí lo que borraste</h2>
+<p>Word tiene una función que se llama «Control de cambios». Si está activada, lo que borras no desaparece: se guarda por si alguien quiere recuperarlo.</p>
+<p>En la vista «Revisiones simples» casi no se nota. Quien reciba el archivo puede elegir «Todas las revisiones» y leerlo.</p>
+</section>
+
+<section class="texto">
+<h2>Qué quitamos</h2>
+<p><b>Quién y cuándo.</b> Autor, última persona que lo guardó, empresa, fechas, minutos de trabajo y programa.</p>
+<p><b>Lo borrado y los comentarios.</b> Si lo prefieres, puedes dejarlos. En ese caso solo quitamos los nombres y las fechas.</p>
+<p><b>Las carpetas de tu ordenador.</b> A veces una foto o un enlace guarda la carpeta de donde salió, y ahí suele estar tu nombre de usuario.</p>
+<p><b>Los datos de las fotos JPG, PNG y WebP.</b> Pueden guardar la cámara, el día o el lugar.</p>
+</section>
+
+<section class="texto">
+<h2>Qué no quitamos</h2>
+<p><b>Lo que se lee.</b> Si tu nombre aparece en la página, en un comentario que decides dejar o en la cabecera, ahí sigue.</p>
+<p><b>El texto oculto.</b> Word permite esconder palabras. Si las hay, te avisamos para que las busques.</p>
+<p><b>Los archivos que lleve dentro.</b> Una tabla de Excel, por ejemplo, tiene sus propios datos.</p>
+<p><b>El nombre del archivo.</b> Cámbialo tú si dice algo que no quieres contar.</p>
+<p><b>La marca de IA.</b> Si una imagen de dentro dice que se hizo con IA, esa marca se queda.</p>
+</section>
+
+<section class="texto">
+<h2>Lo probamos con documentos públicos</h2>
+<p>Miramos 12 Word publicados en webs de administraciones y universidades públicas españolas. En siete salía el nombre de una persona como autora o como la última que lo guardó. En tres aparecía una carpeta de un ordenador.</p>
+<p>Le puede pasar a cualquiera. Por eso conviene mirar un Word antes de enviarlo.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>¿Se puede hacer en el propio Word?</summary><p>Sí, en Word para Windows: Archivo, Información, «Comprobar si hay problemas» e «Inspeccionar documento». Hazlo sobre una copia, porque algunas cosas no se pueden recuperar. Esta página sirve si no tienes Word o si quieres ver antes qué hay dentro.</p></details>
+<details><summary>Mi archivo acaba en .doc. ¿Sirve?</summary><p>No. Es el formato antiguo. Ábrelo con Word, elige «Guardar como», guarda un .docx y prueba con ese.</p></details>
+<details><summary>¿Y si lo convierto en PDF?</summary><p>El PDF también puede llevar tu nombre y las fechas. Además, si las revisiones están a la vista, pueden salir en las páginas. Limpia primero el Word y después <a href="quitar-datos-pdf.html">mira el PDF</a>.</p></details>
+<details><summary>¿Puedo limpiar un Word firmado?</summary><p>No. Si cambias algo, la firma digital deja de valer. Límpialo primero y fírmalo después.</p></details>
+<details><summary>¿Es legal quitar estos datos?</summary><p>En tus documentos, sí. Si un Word es una prueba en un juicio, una reclamación o un trabajo de clase en revisión, no lo toques: guarda y entrega el original.</p></details>
+</section>
+</main>
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="quitar-datos-pdf.html">Quitar datos de un PDF</a>
+<a href="quitar-datos-foto.html">Quitar datos de una foto</a>
+<a href="demostrar-que-no-es-ia.html">Es mío y dicen que es IA</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="detector.js?v=2"></script>
+<script src="limpiador.js?v=2"></script>
+<script src="limpia-word.js"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const crea = (tag, texto, clase) => { const e = document.createElement(tag); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; };
+  const MAXIMO = 60 * 1024 * 1024;
+  const DICE = {
+    ok: ['Esto cuenta tu Word', 'La copia limpia no lleva nada de esta lista.'],
+    nada: ['No encontramos datos ocultos', 'Aun así, puedes guardar una copia.'],
+    firmado: ['Este Word está firmado', 'Si quitamos algo, la firma deja de valer. Limpia el documento antes de firmarlo.'],
+    viejo: ['No podemos abrir este Word', 'Puede ser del formato antiguo (.doc) o tener contraseña. Ábrelo con Word, quítale la contraseña si tiene y guárdalo como .docx.'],
+    otro: ['Esto es un Excel o un PowerPoint', 'Esta página solo limpia documentos de Word.'],
+    raro: ['No podemos limpiarlo con seguridad', 'Está hecho de una forma poco común o tiene algo dañado. Preferimos no darte una copia que pueda fallar.'],
+    no: ['Esto no parece un Word', 'Elige un archivo que acabe en .docx.'],
+    grande: ['El archivo es demasiado grande', 'El máximo son 60 MB.']
+  };
+  let turno = 0, actual = null, copia = null, nombre = '', antes = 0;
+  const mega = n => n < 1e6 ? Math.max(1, Math.round(n / 1000)) + ' KB' : (n / 1e6).toFixed(1).replace('.', ',') + ' MB';
+  const corta = t => t.length > 400 ? t.slice(0, 400) + '…' : t;
+  function lista(caja, ul, filas) {
+    const v = filas.slice(0, 30); if (filas.length > 30) v.push(crea('li', 'Y ' + (filas.length - 30) + ' más.'));
+    $(ul).replaceChildren(...v); $(caja).hidden = !filas.length;
+  }
+
+  // La copia se hace y se comprueba antes de ofrecer el botón
+  async function prepara() {
+    const mio = turno, q = !$('opcion').hidden && $('quitar').checked;
+    copia = null; $('guardar').hidden = false; $('guardar').disabled = true; $('peso').textContent = 'Preparando la copia…';
+    let b = null; try { b = await actual.limpia(q); } catch (e) { console.warn(e); }
+    if (mio !== turno || q !== (!$('opcion').hidden && $('quitar').checked)) return;
+    if (!b && q) {
+      $('quitar').checked = false; $('quitar').disabled = true;
+      $('avisos').append(crea('p', 'No podemos quitar los cambios guardados de este documento con seguridad. En Word, acepta todos los cambios, borra los comentarios y vuelve a probar.', 'aviso'));
+      return prepara();
+    }
+    copia = b; $('guardar').hidden = !b; $('guardar').disabled = false;
+    const quedan = !$('opcion').hidden && !q;
+    $('nota').textContent = !b ? '' : quedan ? 'La copia no lleva estos datos, pero los comentarios y los cambios guardados siguen dentro, sin nombres.' : DICE[actual.estado][1];
+    if (!b) { $('titulo').textContent = 'Lo hemos mirado, pero no podemos limpiarlo'; $('peso').textContent = 'La copia no ha pasado nuestra comprobación y preferimos no dártela.'; return; }
+    $('peso').textContent = 'Pesaba ' + mega(antes) + ' y la copia pesa ' + mega(b.size) + '. Ábrela y compruébala antes de enviarla.';
+  }
+
+  async function mira(f) {
+    if (!f) return;
+    const mio = ++turno;
+    $('elegir').disabled = true; $('elegir').textContent = 'Mirando…';
+    let r;
+    try { r = f.size > MAXIMO ? { estado: 'grande' } : await EscudoWord.mirar(new Uint8Array(await f.arrayBuffer())); }
+    catch (e) { console.error(e); r = { estado: 'raro' }; }
+    if (mio !== turno) return;
+    $('elegir').disabled = false; $('elegir').textContent = 'Elegir otro Word';
+    actual = r; antes = f.size; copia = null;
+    const p = /^(.*)(\.doc[xm])$/i.exec(f.name) || [0, f.name, '.docx']; nombre = p[1] + '-limpio' + p[2];
+    $('titulo').textContent = DICE[r.estado][0]; $('nota').textContent = DICE[r.estado][1];
+    $('avisos').replaceChildren(...(r.avisos || []).map(t => crea('p', t, 'aviso')));
+    $('datos').replaceChildren(...(r.lleva || []).flatMap(x => [crea('dt', x.t), crea('dd', x.v)]));
+    lista('cajaBorrado', 'borrado', (r.borrado || []).map(t => crea('li', corta(t))));
+    lista('cajaComentarios', 'comentarios', (r.comentarios || []).map(c => { const li = crea('li'); if (c.q) li.append(crea('b', c.q)); li.append(corta(c.t || '(sin texto)')); return li; }));
+    $('opcion').hidden = !r.revision; $('quitar').checked = true; $('quitar').disabled = false;
+    $('guardar').hidden = true; $('peso').textContent = '';
+    $('resultado').hidden = false;
+    $('resultado').scrollIntoView({ behavior: 'instant' });
+    $('resultado').focus({ preventScroll: true });
+    if (window.EscudoAnalitica) EscudoAnalitica.evento('limpiar_word', { resultado: r.estado });
+    if (r.limpia) await prepara();
+  }
+
+  $('quitar').onchange = prepara;
+  $('guardar').onclick = () => {
+    if (!copia) return;
+    const a = crea('a'), u = URL.createObjectURL(copia);
+    a.href = u; a.download = nombre; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+  };
+  $('elegir').onclick = () => $('archivo').click();
+  $('archivo').onchange = e => { mira(e.target.files[0]); e.target.value = ''; };
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); mira(e.dataTransfer.files[0]); });
+})();
+</script>
+</body>
+</html>
