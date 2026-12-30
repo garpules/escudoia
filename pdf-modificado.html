@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Cómo saber si un PDF está editado o modificado | EscudoIA</title>
+<meta name="description" content="Elige un PDF y mira si se cambió después de hacerlo, cuándo y con qué programa. A veces puedes recuperar la versión anterior. Gratis y sin subirlo.">
+<link rel="canonical" href="https://escudoiapp.com/pdf-modificado.html">
+<meta property="og:title" content="¿Este PDF fue modificado?">
+<meta property="og:description" content="Mira si se cambió, cuándo y con qué programa. Gratis y sin que el archivo salga de tu dispositivo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/pdf-modificado.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.aviso{margin:16px 0;padding:14px 16px;border-radius:12px;background:#2a2008;color:#ffd97a}
+.pista{padding:16px 0;border-bottom:1px solid var(--l)}
+.pista h3{margin:0 0 4px;font:700 20px/1.2 'Chakra Petch',sans-serif;color:var(--v)}
+.pista p{margin:0;color:var(--s)}
+.datos{margin:18px 0 0}
+.datos dt{color:var(--s);font-size:14px}
+.datos dd{margin:0 0 12px;font-weight:600;overflow-wrap:anywhere}
+#antes{margin-top:20px;padding:20px;border-radius:18px;background:#0c2016}
+#antes p{margin:0;color:var(--s)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>¿Este PDF fue modificado?</h1>
+<p class="intro">Elige un PDF y mira si alguien lo cambió después de hacerlo. A veces la versión anterior sigue dentro y puedes recuperarla.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir un PDF</button>
+<input type="file" id="archivo" accept="application/pdf,.pdf" hidden>
+<p>El PDF no sale de tu dispositivo.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<p class="nota" id="nota"></p>
+<div id="avisos"></div>
+<div id="antes" hidden>
+<h2>Recupera lo que había antes</h2>
+<p>Este archivo guarda dentro una versión anterior. Guárdala, ábrela al lado de la tuya y compara.</p>
+<div id="versiones"></div>
+</div>
+<div id="senales"></div>
+<dl class="datos" id="datos"></dl>
+</section>
+
+<section class="texto">
+<h2>Lo que miramos</h2>
+<p><b>Si se guardó encima.</b> Algunos programas dejan el PDF original dentro y ponen los cambios al final. Es la señal más clara.</p>
+<p><b>Las fechas.</b> El día que se hizo y el último día que se guardó. Dependen del reloj del ordenador y se pueden cambiar.</p>
+<p><b>Los programas.</b> Word es normal, también en papeles oficiales. En una nómina o un recibo del banco, Canva o Photoshop son más raros.</p>
+</section>
+
+<section class="texto">
+<h2>Lo que se nos puede escapar</h2>
+<p>Si alguien cambia un PDF y luego lo imprime a otro PDF, hace una captura o lo pasa por ciertas webs, las señales desaparecen.</p>
+<p>Tampoco decimos si un documento es falso. Para algo importante, <b>pídelo a quien lo hizo</b>: el banco, la empresa o la administración. Muchos documentos oficiales llevan un código para comprobarlos en su web. Entra escribiendo tú la dirección, no desde el enlace del PDF.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>Se guardó después de hacerlo. ¿Está manipulado?</summary><p>No tiene por qué. Firmarlo, rellenarlo, juntarlo con otro o hacerlo más ligero también cuenta como guardarlo otra vez. Lo probamos con 15 documentos oficiales, y varios se habían cambiado o guardado de nuevo sin nada raro.</p></details>
+<details><summary>¿Podéis decirme qué cambió?</summary><p>A veces sabemos si cambió una página, una nota o un formulario. La frase exacta no la señalamos: para verla, compara las dos versiones.</p></details>
+<details><summary>¿Y si no aparece la versión anterior?</summary><p>El programa hizo un archivo nuevo y no la dejó dentro. Pide el original a quien te lo mandó.</p></details>
+<details><summary>Voy a enviar un PDF que he corregido. ¿Verán lo de antes?</summary><p>Puede que sí. Pruébalo aquí primero. Si aparece la versión anterior, imprímelo como PDF nuevo y envía ese.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="foto-retocada.html">¿Esta foto está retocada?</a>
+<a href="video-ia.html">¿Este vídeo es IA?</a>
+<a href="demostrar-que-no-es-ia.html">Es mío y dicen que es IA</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="cambios-pdf.js"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const crea = (tag, texto, clase) => { const e = document.createElement(tag); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; };
+  const MAXIMO = 60 * 1024 * 1024;
+  let turno = 0;
+
+  async function mira(f) {
+    if (!f) return;
+    const mio = ++turno;
+    $('elegir').disabled = true; $('elegir').textContent = 'Mirando…';
+    let r = null, fallo = 'Esto no parece un PDF. Si es un Word o una foto, aquí no podemos mirarlo.';
+    try {
+      if (f.size > MAXIMO) fallo = 'El archivo es demasiado grande: el máximo son 60 MB.';
+      else r = await EscudoPDF.mirar(new Uint8Array(await f.arrayBuffer()));
+    } catch (e) { console.error(e); r = null; fallo = 'Puede estar dañado. Prueba con otra copia.'; }
+    if (mio !== turno) return;
+    $('elegir').disabled = false; $('elegir').textContent = 'Elegir otro PDF';
+    pinta(f, r, fallo);
+    if (window.EscudoAnalitica) EscudoAnalitica.evento('pdf', { resultado: r ? r.nivel : 'error' });
+  }
+
+  function guarda(f, v, i) {
+    const a = crea('a'), u = URL.createObjectURL(new Blob([f.slice(0, v.fin)], { type: 'application/pdf' }));
+    a.href = u; a.download = f.name.replace(/\.pdf$/i, '') + (i ? '-primera-version' : '-version-anterior') + '.pdf';
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+  }
+
+  function pinta(f, r, fallo) {
+    $('titulo').textContent = r ? r.titulo : 'No hemos podido leer este archivo';
+    $('nota').textContent = r ? r.nota : fallo;
+    $('avisos').replaceChildren(...(r ? r.avisos : []).map(t => crea('p', t, 'aviso')));
+    $('antes').hidden = !(r && r.versiones.length);
+    $('versiones').replaceChildren(...(r ? r.versiones : []).map((v, i) => { const b = crea('button', v.t, 'boton otro'); b.type = 'button'; b.onclick = () => guarda(f, v, i); return b; }));
+    $('senales').replaceChildren(...(r ? r.senales : []).map(x => { const d = crea('div', '', 'pista'); d.append(crea('h3', x.t), crea('p', x.d)); return d; }));
+    $('datos').replaceChildren(...(r ? r.datos : []).flatMap(x => [crea('dt', x.t), crea('dd', x.v)]));
+    $('resultado').hidden = false;
+    $('resultado').scrollIntoView({ behavior: 'instant' });
+    $('resultado').focus({ preventScroll: true });
+  }
+
+  $('elegir').onclick = () => $('archivo').click();
+  $('archivo').onchange = e => { mira(e.target.files[0]); e.target.value = ''; };
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); mira(e.dataTransfer.files[0]); });
+})();
+</script>
+</body>
+</html>
