@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Cómo saber si una foto es de internet o de un perfil falso | EscudoIA</title>
+<meta name="description" content="¿Te han mandado una foto sacada de internet? Dale la vuelta o recórtala aquí y búscala en Google y TinEye. Gratis, desde el móvil o el ordenador.">
+<link rel="canonical" href="https://escudoiapp.com/foto-de-internet.html">
+<meta property="og:title" content="¿Esta foto es de internet?">
+<meta property="og:description" content="Un truco fácil esconde una foto robada: darle la vuelta. Aquí la pones del derecho y la buscas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/foto-de-internet.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+#lienzo{display:block;max-width:100%;max-height:62vh;border-radius:12px;margin:0 0 16px}
+#lienzo.marcando{touch-action:none;cursor:crosshair;outline:2px dashed var(--v);outline-offset:3px}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fila .boton.otro{margin-top:0}
+.boton[aria-pressed=true]{background:#0c2016}
+.aviso{margin:14px 0;color:var(--s);min-height:1.55em}
+.paso{margin:28px 0 12px;font:700 20px/1.2 'Chakra Petch',sans-serif;color:var(--v)}
+.fila+.nota,.boton+.nota{margin:14px 0 0;font-size:14px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 10px}
+.tres figure{margin:0;min-width:0}
+.tres .marco{aspect-ratio:3/2;border-radius:10px;overflow:hidden}
+.tres img{display:block;width:100%;height:100%;object-fit:cover}
+.tres .reves img{transform:scaleX(-1)}
+.tres .corte img{transform:scale(1.85);transform-origin:44% 14%}
+.tres figcaption{margin-top:8px;font-size:14px;line-height:1.45;color:var(--s)}
+.tres figcaption b{display:block;color:var(--t);font-size:16px}
+.credito{font-size:13px!important}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>¿Esta foto es de internet?</h1>
+<p class="intro">Mira si la foto que te han mandado ya estaba publicada con otro nombre. Si le han dado la vuelta para esconderla, aquí la pones del derecho.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir la foto</button>
+<input type="file" id="archivo" accept="image/*,.heic,.heif,.avif" hidden>
+<p>¿Es de un perfil? Hazle una captura de pantalla y elige la captura.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo">Prepárala</h2>
+<div id="taller">
+<canvas id="lienzo" role="img" aria-label="La foto que has elegido"></canvas>
+<div class="fila">
+<button type="button" class="boton otro" id="girar" aria-pressed="false">Darle la vuelta</button>
+<button type="button" class="boton otro" id="recortar">Recortar</button>
+</div>
+<p class="aviso" id="aviso" aria-live="polite"></p>
+<div id="copia" hidden>
+<button type="button" class="boton" id="guardar">Guardar esta copia</button>
+</div>
+<h3 class="paso">Ahora búscala</h3>
+<div class="fila">
+<a class="boton otro" href="https://www.google.com/imghp?hl=es" target="_blank" rel="noopener">Abrir Google</a>
+<a class="boton otro" href="https://tineye.com/" target="_blank" rel="noopener">Abrir TinEye</a>
+</div>
+<p class="nota">Hasta aquí, la foto no ha salido de tu dispositivo. Si la subes a Google o a TinEye, la reciben ellos.</p>
+</div>
+<p class="nota" id="fallo" hidden></p>
+</section>
+
+<section class="texto">
+<h2>Cómo buscarla</h2>
+<p><b>En Google, desde el móvil:</b> abre la app de Google, toca el icono de la cámara y elige la foto.</p>
+<p><b>En Google, desde el ordenador:</b> toca el icono de la cámara y sube la foto. Después abre «Coincidencias exactas»: ahí salen las webs donde está.</p>
+<p><b>En TinEye:</b> toca «Upload». Está en inglés, pero te dice cuándo vio la foto por primera vez.</p>
+</section>
+
+<section class="texto">
+<h2>Por qué darle la vuelta</h2>
+<p>Buscamos la misma foto de tres maneras. Google encontró las tres. TinEye casi no vio la que estaba al revés:</p>
+<div class="tres">
+<figure><div class="marco"><img src="busqueda-ave.jpg" width="600" height="398" alt="Un picozapato mirando de frente" loading="lazy"></div><figcaption><b>Normal</b>105 resultados</figcaption></figure>
+<figure class="reves"><div class="marco"><img src="busqueda-ave.jpg" width="600" height="398" alt="La misma foto al revés, como en un espejo" loading="lazy"></div><figcaption><b>Al revés</b>2 resultados</figcaption></figure>
+<figure class="corte"><div class="marco"><img src="busqueda-ave.jpg" width="600" height="398" alt="La misma foto recortada, solo con la cara" loading="lazy"></div><figcaption><b>Recortada</b>79 resultados</figcaption></figure>
+</div>
+<p class="credito">Resultados de TinEye el 30 de diciembre de 2026. Foto de <a href="https://commons.wikimedia.org/wiki/File:Balaeniceps_rex_(Schuhschnabel_-_Shoebill)_-_Weltvogelpark_Walsrode_2010-10.jpg" target="_blank" rel="noopener">Olaf Oliviero Riemer</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>, reducida, girada y recortada.</p>
+</section>
+
+<section class="texto">
+<h2>Qué significa lo que salga</h2>
+<p><b>Sale con otro nombre.</b> Desconfía: puede que hayan cogido la foto de otra persona. No mandes dinero ni datos.</p>
+<p><b>Sale en un banco de imágenes o en muchas webs.</b> Es una foto pública. Quien te escribe no tiene por qué ser quien aparece.</p>
+<p><b>No sale nada.</b> No demuestra que sea de verdad. Puede venir de una cuenta privada o estar hecha con IA. Pásala por <a href="./#laboratorio">el detector</a> y prueba con otra foto del mismo perfil.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>¿Cómo sé si le han dado la vuelta?</summary><p>Busca letras, matrículas o relojes que se lean al revés. Si no hay ninguna pista, busca la foto dos veces: una normal y otra girada.</p></details>
+<details><summary>¿Cuándo conviene recortar?</summary><p>Si es una captura de pantalla o lleva marcos, letras o emojis encima. Deja solo la foto.</p></details>
+<details><summary>¿Google y TinEye guardan la foto?</summary><p>TinEye dice que <a href="https://help.tineye.com/article/244-does-tineye-keep-images-i-upload-during-a-search" target="_blank" rel="noopener">la borra al terminar</a>. Google puede guardarla en el historial de tu cuenta, según tus ajustes. No subas fotos íntimas ni de menores.</p></details>
+<details><summary>Creo que es una estafa. ¿Qué hago?</summary><p>Guarda capturas del perfil y de los mensajes, deja de contestar y denuncia el perfil en la app. En España puedes llamar gratis al 017, la <a href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad" target="_blank" rel="noopener">línea de ayuda de INCIBE</a>.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="ver-datos-foto.html">Ver datos de una foto</a>
+<a href="quitar-datos-foto.html">Quitar datos de una foto</a>
+<a href="foto-whatsapp-metadatos.html">Fotos por WhatsApp</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const LADO = 2000, lienzo = $('lienzo'), g = lienzo.getContext('2d');
+  // «base» es la foto tal como llegó; «zona» es la parte elegida, siempre en las medidas de la base sin girar.
+  let base = null, zona = null, vuelta = false, marcando = false, desde = null, hasta = null, turno = 0;
+
+  async function abre(f) {
+    if (!f) return;
+    const mio = ++turno, u = URL.createObjectURL(f), i = new Image();
+    let bien = true;
+    try { i.src = u; await i.decode(); } catch (e) { bien = false; }
+    if (mio !== turno) { URL.revokeObjectURL(u); return; }
+    if (bien) {
+      const k = Math.min(1, LADO / Math.max(i.naturalWidth, i.naturalHeight));
+      base = document.createElement('canvas');
+      base.width = Math.max(1, Math.round(i.naturalWidth * k)); base.height = Math.max(1, Math.round(i.naturalHeight * k));
+      const c = base.getContext('2d');
+      c.fillStyle = '#fff'; c.fillRect(0, 0, base.width, base.height);
+      c.drawImage(i, 0, 0, base.width, base.height);
+      reinicia();
+    }
+    URL.revokeObjectURL(u);
+    $('taller').hidden = !bien; $('fallo').hidden = bien;
+    $('titulo').textContent = bien ? 'Prepárala' : 'No hemos podido abrir esta foto';
+    $('fallo').textContent = 'Hazle una captura de pantalla y elige la captura.';
+    $('elegir').textContent = 'Elegir otra foto';
+    $('resultado').hidden = false;
+    $('resultado').scrollIntoView({ behavior: 'instant' });
+    $('resultado').focus({ preventScroll: true });
+    if (window.EscudoAnalitica) EscudoAnalitica.evento('foto_internet', { resultado: bien ? 'abierta' : 'error' });
+  }
+
+  function reinicia() {
+    zona = { x: 0, y: 0, w: base.width, h: base.height };
+    vuelta = marcando = false; desde = hasta = null;
+    pinta('Si no hace falta tocarla, búscala tal cual.');
+  }
+
+  const cortada = () => zona.w < base.width || zona.h < base.height;
+
+  function pinta(aviso) {
+    lienzo.width = zona.w; lienzo.height = zona.h;
+    g.save();
+    if (vuelta) { g.translate(zona.w, 0); g.scale(-1, 1); }
+    g.drawImage(base, zona.x, zona.y, zona.w, zona.h, 0, 0, zona.w, zona.h);
+    g.restore();
+    if (marcando && desde && hasta) {
+      const r = marco();
+      g.fillStyle = 'rgba(7,10,17,.65)';
+      g.beginPath(); g.rect(0, 0, zona.w, zona.h); g.rect(r.x, r.y, r.w, r.h); g.fill('evenodd');
+      g.strokeStyle = '#39FF88'; g.lineWidth = Math.max(2, zona.w / 200); g.strokeRect(r.x, r.y, r.w, r.h);
+    }
+    lienzo.classList.toggle('marcando', marcando);
+    $('girar').setAttribute('aria-pressed', vuelta); $('girar').disabled = marcando;
+    $('recortar').textContent = marcando ? 'Cancelar' : cortada() ? 'Deshacer el recorte' : 'Recortar';
+    $('copia').hidden = marcando || !(vuelta || cortada());
+    if (aviso !== undefined) $('aviso').textContent = aviso;
+  }
+
+  function punto(e) {
+    const c = lienzo.getBoundingClientRect();
+    const en = (v, m) => Math.max(0, Math.min(m, v));
+    return { x: en((e.clientX - c.left) / c.width * zona.w, zona.w), y: en((e.clientY - c.top) / c.height * zona.h, zona.h) };
+  }
+  const marco = () => ({ x: Math.min(desde.x, hasta.x), y: Math.min(desde.y, hasta.y), w: Math.abs(desde.x - hasta.x), h: Math.abs(desde.y - hasta.y) });
+
+  lienzo.addEventListener('pointerdown', e => {
+    if (!marcando || !e.isPrimary) return;
+    e.preventDefault();
+    try { lienzo.setPointerCapture(e.pointerId); } catch (x) {}
+    desde = hasta = punto(e);
+  });
+  lienzo.addEventListener('pointermove', e => { if (marcando && desde && e.isPrimary) { hasta = punto(e); pinta(); } });
+  lienzo.addEventListener('pointercancel', () => { desde = hasta = null; if (marcando) pinta(); });
+  lienzo.addEventListener('pointerup', e => {
+    if (!marcando || !desde || !e.isPrimary) return;
+    hasta = punto(e);
+    const r = marco();
+    desde = hasta = null;
+    if (r.w < zona.w * .05 || r.h < zona.h * .05) { pinta('Esa parte es muy pequeña. Arrastra de una esquina a la otra.'); return; }
+    // Si la foto está girada, lo que se ve a la izquierda está a la derecha en la base.
+    zona = { x: Math.round(zona.x + (vuelta ? zona.w - r.x - r.w : r.x)), y: Math.round(zona.y + r.y), w: Math.round(r.w), h: Math.round(r.h) };
+    marcando = false;
+    pinta('Recortada. Guarda la copia y búscala.');
+  });
+
+  $('girar').onclick = () => { vuelta = !vuelta; pinta(vuelta ? 'Le hemos dado la vuelta. Guarda la copia y búscala.' : 'Vuelve a estar como llegó.'); };
+  $('recortar').onclick = () => {
+    if (marcando) { marcando = false; desde = hasta = null; pinta(''); }
+    else if (cortada()) { zona = { x: 0, y: 0, w: base.width, h: base.height }; pinta('Has vuelto a la foto entera.'); }
+    else { marcando = true; pinta('Arrastra sobre la foto para marcar la parte que quieres.'); }
+  };
+  $('guardar').onclick = () => lienzo.toBlob(b => {
+    if (!b) { $('aviso').textContent = 'No se ha podido guardar. Prueba otra vez.'; return; }
+    const a = document.createElement('a'), u = URL.createObjectURL(b);
+    a.href = u; a.download = 'foto-para-buscar.jpg'; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 60000);
+    $('aviso').textContent = 'Guardada en tus descargas como «foto-para-buscar».';
+  }, 'image/jpeg', .92);
+
+  $('elegir').onclick = () => $('archivo').click();
+  $('archivo').onchange = e => { abre(e.target.files[0]); e.target.value = ''; };
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); abre(e.dataTransfer.files[0]); });
+  addEventListener('paste', e => { const f = [...(e.clipboardData || {}).files || []].find(x => x.type.startsWith('image/')); if (f) abre(f); });
+})();
+</script>
+</body>
+</html>
