@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Cómo saber si un vídeo está hecho con IA | EscudoIA</title>
+<meta name="description" content="Elige un vídeo y mira si guarda señales de IA. Después míralo despacio, imagen a imagen, con una guía de en qué fijarte. Gratis y sin subirlo.">
+<link rel="canonical" href="https://escudoiapp.com/video-ia.html">
+<meta property="og:title" content="¿Este vídeo es IA?">
+<meta property="og:description" content="Busca señales de IA y míralo despacio, imagen a imagen. Gratis y sin que el vídeo salga de tu dispositivo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/video-ia.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.pista{padding:16px 0;border-bottom:1px solid var(--l)}
+.pista h3{margin:0 0 4px;font:700 20px/1.2 'Chakra Petch',sans-serif;color:var(--v)}
+.pista p{margin:0;color:var(--s)}
+#limite{margin:16px 0 0;color:var(--s)}#limite b{color:var(--t)}
+#mas p{margin:10px 0 0;font-size:14px;color:var(--s)}
+#despacio{padding-top:40px}
+#despacio>p{margin:0 0 14px;color:var(--s)}
+#video{display:block;width:100%;max-height:70vh;border-radius:12px;background:#000}
+.mandos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.mandos button{min-height:50px;border:1.5px solid var(--l);border-radius:12px;background:var(--f);color:var(--t);font:600 16px Inter,sans-serif;cursor:pointer}
+.mandos button[aria-pressed=true]{border-color:var(--v);color:var(--v)}
+.tira{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tira button{padding:0;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer;overflow:hidden}
+.tira button[aria-pressed=true]{border-color:var(--v)}
+.tira canvas{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+<main class="w">
+<h1>¿Este vídeo es IA?</h1>
+<p class="intro">Elige un vídeo. Buscamos señales en el archivo y te ayudamos a mirarlo despacio, que es donde se notan los fallos.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir un vídeo</button>
+<input type="file" id="archivo" accept="video/*,.mkv" hidden>
+<p>El vídeo no sale de tu dispositivo. Usa el archivo original si lo tienes.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<div id="pistas"></div>
+<p id="limite"></p>
+<div id="mas" hidden>
+<button type="button" class="boton otro" id="mirar">Analizar también la imagen</button>
+<p id="mirarnota" role="status"></p>
+</div>
+<div id="despacio" hidden>
+<h2>Míralo despacio</h2>
+<p>Toca una imagen para ir a ese momento. Después avanza poco a poco y fíjate en las manos, las caras y el fondo.</p>
+<video id="video" controls muted playsinline preload="auto" aria-label="El vídeo que has elegido"></video>
+<div class="mandos">
+<button type="button" id="atras">◀ Un poco atrás</button>
+<button type="button" id="adelante">Un poco adelante ▶</button>
+<button type="button" id="lento" aria-pressed="false">Cámara lenta</button>
+<button type="button" id="guardar">Guardar esta imagen</button>
+</div>
+<div class="tira" id="tira"></div>
+<a class="boton otro" href="foto-de-internet.html">Buscar en internet una imagen guardada</a>
+</div>
+</section>
+
+<section class="texto">
+<h2>En qué fijarte</h2>
+<p><b>Cosas que aparecen o desaparecen.</b> Mira a alguien que pasa por detrás de otro. ¿Sale igual por el otro lado?</p>
+<p><b>Manos y objetos.</b> Dedos que se juntan, un vaso que se pega a la mano o comida que no baja al comerla.</p>
+<p><b>Letras.</b> Carteles, matrículas y camisetas con letras que cambian de una imagen a otra.</p>
+<p><b>El peso.</b> Pasos que resbalan, agua que no salpica o golpes que no mueven nada.</p>
+<p><b>La gente del fondo.</b> Suele ser lo peor hecho: caras borrosas, piernas que se cruzan mal o personas que se funden.</p>
+<p><b>Los cortes.</b> Muchas IA hacen trozos de pocos segundos. Desconfía si todo son planos muy cortos y la ropa o la habitación cambian entre ellos.</p>
+</section>
+
+<section class="texto">
+<h2>Lo que más ayuda</h2>
+<p><b>Busca quién lo subió primero.</b> Guarda una imagen del vídeo y búscala. Si pasó algo importante de verdad, suele haber más vídeos desde otros sitios.</p>
+<p><b>Pide el original.</b> Un vídeo reenviado por un chat o descargado de una red social suele perder los datos que nos ayudan.</p>
+<p><b>Si alguien te pide dinero o datos en el vídeo,</b> no contestes ahí. Llama a esa persona al número que ya tenías.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>Si no encontráis nada, ¿es real?</summary><p>No tiene por qué. Significa que el archivo no guarda señales, y se pueden borrar. Cada vez hay vídeos de IA más difíciles de distinguir.</p></details>
+<details><summary>¿Qué hace «Analizar también la imagen»?</summary><p>Un programa mira varias imágenes del vídeo y dice si parecen de IA. Se descarga y funciona en tu dispositivo. Puede equivocarse, sobre todo con dibujos, videojuegos y vídeos muy comprimidos.</p></details>
+<details><summary>¿Sabéis si la voz es de IA?</summary><p>Todavía no. Un vídeo real puede llevar una voz hecha con IA, así que ten cuidado con lo que se dice en él.</p></details>
+<details><summary>Si lleva efectos o filtros, ¿es IA?</summary><p>No siempre. Mucha gente edita vídeos reales. Por eso «editado» y «hecho con IA» son resultados distintos.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="foto-de-internet.html">¿Esta foto es de internet?</a>
+<a href="foto-retocada.html">¿Esta foto está retocada?</a>
+<a href="demostrar-que-no-es-ia.html">Es mío y dicen que es IA</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="detector.js?v=2"></script>
+<script src="detector-video.js"></script>
+<script src="marcas-datos.js"></script>
+<script src="marcas.js"></script>
+<script src="pistas.js"></script>
+<script src="imagen-ia.js"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id), v = $('video');
+  const crea = (tag, texto, clase) => { const e = document.createElement(tag); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; };
+  const AVISO = 'La primera vez descarga unos 56 MB: mejor con wifi. Puede tardar un poco. El vídeo no sale de tu dispositivo.';
+  let url = null, turno = 0, nombre = 'video';
+  const evento = (n, r) => { if (window.EscudoAnalitica) EscudoAnalitica.evento(n, { resultado: r }); };
+
+  async function mira(f) {
+    if (!f) return;
+    const mio = ++turno;
+    $('elegir').disabled = true; $('elegir').textContent = 'Mirando…';
+    let r, visto = null;
+    try {
+      if (await EscudoVideo.esVideo(f) || /^video\//.test(f.type)) {
+        r = await EscudoVideo.analizar(f);
+        if (r.tipo !== 'error') { visto = await EscudoPistas.mirar(f, true); r = EscudoPistas.sumar(r, visto, f.name); }
+      } else {
+        const foto = /^image\//.test(f.type);
+        r = { tipo: 'error', veredicto: foto ? 'Eso es una foto' : 'No podemos leer este archivo', pruebas: [{ t: 'Aquí miramos vídeos', d: foto ? 'Para una foto, usa el detector de la portada.' : 'Prueba con un vídeo MP4, MOV, 3GP, WebM o MKV.' }] };
+      }
+    } catch (e) { console.error(e); r = { tipo: 'error', veredicto: 'No hemos podido leer este vídeo', pruebas: [{ t: 'Archivo dañado o poco común', d: 'Prueba con otra copia.' }] }; }
+    if (mio !== turno) return;
+    evento('video', r.tipo);
+    $('elegir').disabled = false; $('elegir').textContent = 'Elegir otro vídeo';
+    pinta(r);
+    ofrece(f, r, !!visto && r.tipo !== 'error' && EscudoImagen.posible, mio);
+    despacio(f, r.tipo !== 'error', mio);
+    $('resultado').hidden = false;
+    $('resultado').scrollIntoView({ behavior: 'instant' });
+    $('resultado').focus({ preventScroll: true });
+  }
+
+  function pinta(r) {
+    $('titulo').textContent = r.veredicto;
+    $('pistas').replaceChildren(...r.pruebas.map(p => { const d = crea('div', '', 'pista'); d.append(crea('h3', p.t), crea('p', p.d)); return d; }));
+    $('limite').replaceChildren(...(r.limite ? [crea('b', 'Límite: '), r.limite] : []));
+  }
+
+  // Segundo paso, solo si lo piden: descarga el programa que mira la imagen.
+  function ofrece(f, r, si, mio) {
+    $('mas').hidden = !si; $('mirar').hidden = false; $('mirarnota').textContent = AVISO;
+    $('mirar').onclick = async () => {
+      $('mirar').hidden = true; $('elegir').disabled = true;
+      try {
+        const q = await EscudoImagen.analizar(f, m => { if (mio === turno) $('mirarnota').textContent = m; });
+        if (mio !== turno) return;
+        pinta(EscudoImagen.sumar(r, q)); $('mas').hidden = true; evento('analizar_imagen', q.estado);
+        $('resultado').scrollIntoView({ behavior: 'instant' }); $('resultado').focus({ preventScroll: true });
+      } catch (e) {
+        console.error(e);
+        if (mio === turno) { $('mirar').hidden = false; $('mirarnota').textContent = 'No se ha podido analizar la imagen. Comprueba tu conexión y vuelve a probar.'; }
+      } finally { if (mio === turno) $('elegir').disabled = false; }
+    };
+  }
+
+  const espera = (el, ev, ms) => new Promise((ok, mal) => {
+    const t = setTimeout(() => mal(new Error(ev)), ms);
+    el.addEventListener(ev, () => { clearTimeout(t); ok(); }, { once: true });
+    el.addEventListener('error', () => { clearTimeout(t); mal(new Error('no se puede mostrar')); }, { once: true });
+  });
+  const marca = b => [...$('tira').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+
+  async function despacio(f, si, mio) {
+    v.pause(); v.removeAttribute('src'); v.load();
+    if (url) URL.revokeObjectURL(url);
+    url = null; $('tira').replaceChildren(); $('despacio').hidden = true;
+    if (!si) return;
+    nombre = f.name.replace(/\.[^.]+$/, '');
+    url = URL.createObjectURL(f);
+    const lector = document.createElement('video');
+    lector.muted = true; lector.playsInline = true; lector.preload = 'auto';
+    try {
+      const listo = espera(lector, 'loadeddata', 10000); lector.src = url; await listo;
+      if (mio !== turno || !lector.videoWidth) return;
+      v.src = url; ponLento(false); $('despacio').hidden = false;
+      const d = isFinite(lector.duration) ? lector.duration : 0, k = Math.min(1, 320 / lector.videoWidth);
+      for (let i = 0; i < 8 && d > .3; i++) {
+        const cuando = d * (.04 + .92 * i / 7), salto = espera(lector, 'seeked', 4000);
+        lector.currentTime = cuando; await salto;
+        if (mio !== turno) return;
+        const c = crea('canvas'), b = crea('button');
+        c.width = Math.round(lector.videoWidth * k); c.height = Math.round(lector.videoHeight * k);
+        c.getContext('2d').drawImage(lector, 0, 0, c.width, c.height);
+        b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Ir al segundo ' + cuando.toFixed(1).replace('.', ','));
+        b.onclick = () => { v.pause(); v.currentTime = cuando; marca(b); v.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+        b.append(c); $('tira').append(b);
+      }
+    } catch (e) { /* formato que este navegador no enseña: queda el resultado de los datos */ }
+    finally { lector.removeAttribute('src'); lector.load(); }
+  }
+
+  const salta = s => { v.pause(); marca(null); v.currentTime = Math.max(0, Math.min((v.duration || 0) - .01, v.currentTime + s)); };
+  $('atras').onclick = () => salta(-.1);
+  $('adelante').onclick = () => salta(.1);
+  const ponLento = si => { v.defaultPlaybackRate = v.playbackRate = si ? .25 : 1; $('lento').setAttribute('aria-pressed', si); };
+  $('lento').onclick = () => { const si = $('lento').getAttribute('aria-pressed') !== 'true'; ponLento(si); if (si) { if (v.ended) v.currentTime = 0; v.play().catch(() => {}); } };
+  $('guardar').onclick = () => {
+    if (!v.videoWidth) return;
+    v.pause();
+    const c = crea('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
+    c.getContext('2d').drawImage(v, 0, 0);
+    c.toBlob(b => {
+      if (!b) return;
+      const a = crea('a'), u = URL.createObjectURL(b);
+      a.href = u; a.download = nombre + '-' + v.currentTime.toFixed(1).replace('.', '-') + 's.jpg';
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+    }, 'image/jpeg', .92);
+  };
+
+  $('elegir').onclick = () => $('archivo').click();
+  $('archivo').onchange = e => { mira(e.target.files[0]); e.target.value = ''; };
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); mira(e.dataTransfer.files[0]); });
+})();
+</script>
+</body>
+</html>
