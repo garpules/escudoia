@@ -20,7 +20,7 @@
     [/black forest labs|flux\.1/i, 'FLUX'], [/bing image creator/i, 'Bing Image Creator']
   ];
   const EDITORES = [
-    [/photoshop/i, 'Adobe Photoshop'], [/lightroom/i, 'Adobe Lightroom'], [/\bgimp\b/i, 'GIMP'],
+    [/photoshop(?! lightroom)/i, 'Adobe Photoshop'], [/lightroom/i, 'Adobe Lightroom'], [/\bgimp\b/i, 'GIMP'],
     [/snapseed/i, 'Snapseed'], [/picsart/i, 'Picsart'], [/canva\b/i, 'Canva'],
     [/affinity/i, 'Affinity'], [/pixelmator/i, 'Pixelmator'], [/paint\.net/i, 'Paint.NET'],
     [/capcut/i, 'CapCut'], [/vsco/i, 'VSCO'], [/facetune/i, 'Facetune'],

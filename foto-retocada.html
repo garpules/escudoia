@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Cómo saber si una foto está retocada con Photoshop | EscudoIA</title>
+<meta name="description" content="Elige una foto y mira si su archivo guarda señales de retoque: qué programa se usó, qué cambió y cómo era la miniatura original. Gratis y sin subirla.">
+<link rel="canonical" href="https://escudoiapp.com/foto-retocada.html">
+<meta property="og:title" content="¿Esta foto está retocada?">
+<meta property="og:description" content="Mira qué programa se usó y qué cambió. Gratis y sin que la foto salga de tu dispositivo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/foto-retocada.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.pista{padding:16px 0;border-bottom:1px solid var(--l)}
+.pista h3{margin:0 0 4px;font:700 20px/1.2 'Chakra Petch',sans-serif;color:var(--v)}
+.pista p{margin:0;color:var(--s)}
+.pista ul{margin:8px 0 0;padding-left:20px}
+.pista li{margin:4px 0;overflow-wrap:anywhere}
+.fotos{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+.fotos figure{margin:0;flex:0 1 auto;min-width:0}
+.fotos img{display:block;max-width:100%;max-height:260px;border-radius:12px}
+.fotos .mini img{min-width:160px}
+.fotos figcaption{font-size:14px;color:var(--s);margin-top:6px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>¿Esta foto está retocada?</h1>
+<p class="intro">Muchos programas dejan su nombre en la foto, y algunos apuntan hasta lo que cambiaron. Elige una y lo buscamos.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir una foto</button>
+<input type="file" id="archivo" accept="image/*,.heic,.heif,.avif" hidden>
+<p>La foto no sale de tu dispositivo. Usa el archivo original si lo tienes: una captura no sirve.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<p class="nota" id="nota"></p>
+<div id="pistas"></div>
+<div class="fotos" id="fotos"></div>
+<a class="boton otro" id="buscar" href="foto-de-internet.html">Buscar si hay otra versión en internet</a>
+</section>
+
+<section class="texto">
+<h2>Qué buscamos</h2>
+<p><b>El nombre del programa.</b> Photoshop, Lightroom, Snapseed, GIMP y otros suelen firmar el archivo.</p>
+<p><b>Lo que cambió.</b> Lightroom y Photoshop pueden dejar apuntado si tocaron la luz, el color o el encuadre, y si borraron algo.</p>
+<p><b>La miniatura escondida.</b> Muchas cámaras guardan una copia pequeña de la foto. Si alguien cambió la grande y no la pequeña, se nota.</p>
+</section>
+
+<section class="texto">
+<h2>Qué no podemos saber</h2>
+<p>Si no encontramos nada, la foto puede estar retocada igual. El rastro se pierde al mandarla como foto por <a href="foto-whatsapp-metadatos.html">WhatsApp</a>, al hacerle una captura o si alguien lo borra.</p>
+<p>Tampoco miramos si la imagen «parece» retocada. Hay webs que pintan la foto de colores para señalar los cambios, pero esos mapas fallan con fotos normales y es fácil leerlos mal.</p>
+</section>
+
+<section class="texto">
+<h2>Míralo tú también</h2>
+<p><b>Líneas rectas.</b> Puertas, azulejos o barandillas que se doblan al lado de una cintura o un brazo.</p>
+<p><b>Sombras.</b> Al sol, todas caen hacia el mismo lado. Busca a quien no tenga.</p>
+<p><b>Partes repetidas.</b> La misma nube, hierba o cara dos veces suele ser un trozo copiado para tapar algo.</p>
+<p><b>Reflejos.</b> Espejos, gafas y cristales deben enseñar lo mismo que la foto.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>Si pasó por Photoshop, ¿es falsa?</summary><p>No. Puede ser un recorte o un poco más de luz. Mira qué cambió, si el programa lo dejó apuntado, y busca otra versión de la foto.</p></details>
+<details><summary>La edité en mi móvil y no sale nada. ¿Por qué?</summary><p>La galería del teléfono no siempre apunta los cambios. Por eso nunca decimos que una foto «no está retocada».</p></details>
+<details><summary>¿Y si la cambiaron con IA?</summary><p>Si el archivo lo declara, te lo decimos aquí. Para mirarlo mejor, usa <a href="./#laboratorio">el detector de EscudoIA</a>.</p></details>
+<details><summary>¿Sirve como prueba en una denuncia?</summary><p>No por sí sola: estos datos se pueden cambiar. Guarda el archivo original y consulta a un perito.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="foto-de-internet.html">¿Esta foto es de internet?</a>
+<a href="ver-datos-foto.html">Ver datos de una foto</a>
+<a href="demostrar-que-no-es-ia.html">Es mío y dicen que es IA</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="detector.js?v=2"></script>
+<script src="limpiador.js?v=2"></script>
+<script src="visor.js?v=3"></script>
+<script src="retoque.js"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const crea = (tag, texto) => { const e = document.createElement(tag); if (texto) e.textContent = texto; return e; };
+  const MAXIMO = 80 * 1024 * 1024;
+  let urls = [], turno = 0;
+
+  async function mira(f) {
+    if (!f) return;
+    const mio = ++turno;
+    $('elegir').disabled = true; $('elegir').textContent = 'Mirando…';
+    let r = null, fallo = 'Prueba con una foto JPG, HEIC, PNG, WebP o AVIF.';
+    try {
+      if (f.size > MAXIMO) fallo = 'El archivo es demasiado grande: el máximo son 80 MB.';
+      else r = await EscudoRetoque.mirar(new Uint8Array(await f.arrayBuffer()), f.name);
+    } catch (e) { console.error(e); r = null; fallo = 'Puede estar dañada. Prueba con otra copia.'; }
+    if (mio !== turno) return;
+    $('elegir').disabled = false; $('elegir').textContent = 'Elegir otra foto';
+    pinta(f, r, fallo);
+    if (window.EscudoAnalitica) EscudoAnalitica.evento('retoque', { resultado: r ? r.nivel : 'error' });
+  }
+
+  function figura(blob, pie, alt, clase) {
+    const u = URL.createObjectURL(blob), g = crea('figure'), i = crea('img');
+    urls.push(u); i.src = u; i.alt = alt; i.onerror = () => g.remove();
+    if (clase) g.className = clase;
+    g.append(i, crea('figcaption', pie)); return g;
+  }
+
+  function pinta(f, r, fallo) {
+    urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
+    $('titulo').textContent = r ? r.titulo : 'No hemos podido leer esta foto';
+    $('nota').textContent = r ? r.nota : fallo;
+    $('pistas').replaceChildren(...(r ? r.pistas : []).map(p => {
+      const d = crea('div'); d.className = 'pista';
+      d.append(crea('h3', p.t), crea('p', p.d));
+      if (p.lista && p.lista.length) { const u = crea('ul'); p.lista.forEach(t => u.append(crea('li', t))); d.append(u); }
+      return d;
+    }));
+    $('fotos').replaceChildren(...(r ? [figura(f, r.miniatura ? 'La foto' : '', 'Tu foto')] : []));
+    if (r && r.miniatura) $('fotos').append(figura(new Blob([r.miniatura], { type: 'image/jpeg' }), r.distinta ? 'Su miniatura: no coincide' : 'Su miniatura. Busca diferencias', 'Miniatura guardada dentro de la foto', 'mini'));
+    $('buscar').hidden = !r;
+    $('resultado').hidden = false;
+    $('resultado').scrollIntoView({ behavior: 'instant' });
+    $('resultado').focus({ preventScroll: true });
+  }
+
+  $('elegir').onclick = () => $('archivo').click();
+  $('archivo').onchange = e => { mira(e.target.files[0]); e.target.value = ''; };
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); mira(e.dataTransfer.files[0]); });
+})();
+</script>
+</body>
+</html>
