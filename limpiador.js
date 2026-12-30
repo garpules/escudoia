@@ -38,7 +38,7 @@
         const valor = () => {
           if (tipo === 2) return new TextDecoder().decode(b.subarray(p, p + largo)).replace(/\0[\s\S]*$/, '').trim();
           if (tipo === 3) return v.getUint16(p, le);
-          if (tipo === 5) return Array.from({ length: Math.min(cuenta, 3) }, (_, k) => v.getUint32(p + k * 8, le) / (v.getUint32(p + k * 8 + 4, le) || 1));
+          if (tipo === 5 || tipo === 10) return Array.from({ length: Math.min(cuenta, 3) }, (_, k) => v.getUint32(p + k * 8, le) / (v.getUint32(p + k * 8 + 4, le) || 1));
           return true;
         };
         x[zona + tag.toString(16)] = valor();
@@ -216,5 +216,5 @@
     return { formato: f, limpia, habia: antes.lista, ia, giro: antes.giro };
   }
 
-  global.EscudoLimpiador = { limpiar, formato };
+  global.EscudoLimpiador = { limpiar, formato, piezas: b => ABRE[formato(b)](b) };
 })(window);
