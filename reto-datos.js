@@ -1,6 +1,35 @@
-/* El reto de la semana. Para cambiarlo, solo hay que tocar este archivo y subir las fotos nuevas.
-   Las fotos van en vertical (3 de ancho por 5 de alto) y su nombre no debe delatar la respuesta. */
-window.RETO = {
+/* Los retos, el más nuevo arriba. Para añadir uno, solo hay que tocar este archivo y subir sus fotos o vídeos.
+   Fotos en vertical (3 de ancho por 5 de alto); vídeos en horizontal (16:9), sin sonido y con su portada .jpg.
+   El nombre del archivo no debe delatar la respuesta. Con «desde», el reto aparece solo a partir de esa hora. */
+window.RETOS = [{
+  id: 'lugares',
+  desde: '2026-12-31T17:00:00+01:00',
+  video: true,
+  titulo: '¿Qué lugar es real?',
+  texto: 'Uno de estos lugares no existe. Toca el vídeo que creas que es de verdad.',
+  fotos: [
+    {
+      letra: 'A', src: 'reto-lugares-a.mp4', portada: 'reto-lugares-a.jpg', real: true,
+      alt: 'Fachadas traseras de casas de ladrillo mientras anochece',
+      etiqueta: 'Real',
+      explica: 'Son casas de Woluwe-Saint-Lambert, en Bruselas, grabadas a cámara rápida mientras anochecía. EscudoIA miró la imagen y no encontró señales claras de IA. Eso no demuestra que sea real: aquí lo sabemos porque sabemos quién lo grabó y dónde.',
+      credito: {
+        que: 'Vídeo',
+        autor: 'Trougnouf',
+        licencia: 'CC BY 4.0',
+        licenciaUrl: 'https://creativecommons.org/licenses/by/4.0/deed.es',
+        url: 'https://commons.wikimedia.org/wiki/File:Sunset_on_Avenue_Marie-Jos%C3%A9,_Woluwe-Saint-Lambert_(DSC_1895_-_DSC_1926).webm',
+        cambios: 'recortado y reducido'
+      }
+    },
+    {
+      letra: 'B', src: 'reto-lugares-b.mp4', portada: 'reto-lugares-b.jpg', real: false,
+      alt: 'Mercado callejero lleno de gente mientras anochece',
+      etiqueta: 'Hecho con IA',
+      explica: 'Esta calle no existe. La creó Veo 2, un programa de IA de Google. Sus datos ocultos no lo dicen, pero al pulsar «Analizar también la imagen» EscudoIA respondió que parece hecha con IA.'
+    }
+  ]
+}, {
   id: 'pajaros',
   titulo: '¿Cuál es la real?',
   texto: 'Uno de estos pájaros no existe. Toca la foto que creas que es de verdad.',
@@ -25,4 +54,4 @@ window.RETO = {
       }
     }
   ]
-};
+}];

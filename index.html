@@ -188,7 +188,8 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
     actual = i; $('archivo').accept = m.acepta; $('nota').textContent = m.nota;
     if (!ocupado) $('elegir').textContent = m.elegir;
   }
-  ponTab(0);
+  ponTab(location.hash === '#video' ? 1 : 0);
+  if (location.hash === '#video') $('laboratorio').scrollIntoView();
 
   function pinta(caja, r) {
     const ol = crea('ol');

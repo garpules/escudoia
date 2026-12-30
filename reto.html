@@ -26,17 +26,20 @@ header{border-bottom:1px solid var(--l)}
 header .w{padding-top:12px;padding-bottom:12px}
 .marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:700 20px 'Chakra Petch',sans-serif;color:var(--t);text-decoration:none}
 .marca:hover{color:var(--t)}.marca svg{filter:drop-shadow(0 0 5px #b066ff)}.marca b{color:var(--v)}
-h1{font-size:clamp(34px,9.6vw,60px);line-height:1;letter-spacing:-.02em;margin-top:20px}
+h1,.otro>h2{font-size:clamp(32px,9vw,60px);line-height:1;letter-spacing:-.02em;margin-top:20px}
+.otro{margin-top:56px;padding-top:14px;border-top:1px solid var(--l)}
 .intro{margin:10px 0 16px;color:var(--s);font-size:17px;line-height:1.45}
 .fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px}
 .foto{position:relative;display:block;width:100%;padding:0;border:2px solid var(--v);border-radius:16px;overflow:hidden;background:var(--f);cursor:pointer;color:var(--t);font:inherit;line-height:0;box-shadow:0 0 14px rgba(176,102,255,.6)}
 .foto img{display:block;width:100%;height:auto;aspect-ratio:3/5;max-height:62vh;object-fit:cover;object-position:50% 25%}
+.videos{grid-template-columns:1fr;max-width:520px}
+.foto video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;pointer-events:none}
 .foto b{position:absolute;left:10px;top:10px;width:40px;height:40px;border-radius:20px;background:#070a11;color:var(--t);font:700 22px/40px 'Chakra Petch',sans-serif}
 .foto span{position:absolute;left:0;right:0;bottom:0;padding:9px 6px;background:rgba(7,10,17,.88);font:700 15px/1.25 Inter,sans-serif}
 .foto:disabled{cursor:default;border-color:var(--l);box-shadow:none;opacity:1}
 .foto.elegida:disabled{border-color:var(--t)}
-#respuesta{outline:0;padding-top:24px;scroll-margin-top:8px}
-#respuesta h2{font-size:32px;line-height:1.1}
+.respuesta{outline:0;padding-top:24px;scroll-margin-top:8px}
+.respuesta h3{font:700 32px/1.1 'Chakra Petch',sans-serif;margin:0}
 .exp{margin-top:18px}.exp b{display:block;font-size:17px}.exp p{margin:2px 0 0;color:var(--s)}
 .credito{font-size:14px}
 .probar{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:26px;padding:10px 18px;border-radius:12px;background:var(--v);color:#06130b;font:700 17px/1.25 Inter,sans-serif;text-align:center;text-decoration:none;box-shadow:0 0 20px rgba(176,102,255,.75)}
@@ -53,15 +56,8 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 </div></header>
 
 <main class="w">
-<h1 id="titulo">¿Cuál es la real?</h1>
-<p class="intro" id="intro"></p>
-<div class="fotos" id="fotos"></div>
-<noscript><p>Para jugar hace falta activar JavaScript en el navegador.</p></noscript>
-<section id="respuesta" hidden tabindex="-1">
-<h2 id="veredicto"></h2>
-<div id="explica"></div>
-<a class="probar" id="probar" href="./#laboratorio">Ahora prueba con una foto tuya</a>
-</section>
+<div id="retos"></div>
+<noscript><h1>¿Cuál es la real?</h1><p>Para jugar hace falta activar JavaScript en el navegador.</p></noscript>
 </main>
 
 <footer><div class="w">
@@ -70,52 +66,70 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 <button type="button" class="enlace" data-cookies>Cookies</button>
 </div></footer>
 
-<script src="reto-datos.js"></script>
+<script src="reto-datos.js?v=2"></script>
 <script src="analitica.js"></script>
 <script>
 (function () {
-  const $ = id => document.getElementById(id), R = window.RETO;
   const crea = (tag, texto, clase) => { const e = document.createElement(tag); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; };
   const enlace = (texto, url) => { const a = crea('a', texto); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
   // Solo cuenta si la persona aceptó las cookies: lo decide analitica.js.
-  const cuenta = (nombre, datos) => { if (window.EscudoAnalitica) EscudoAnalitica.evento(nombre, Object.assign({ reto: R.id }, datos)); };
+  const cuenta = (nombre, datos) => { if (window.EscudoAnalitica) EscudoAnalitica.evento(nombre, datos); };
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // En las pruebas del portátil, reto.html?todos enseña también los que aún no han salido.
+  const todos = location.hostname === 'localhost' && location.search === '?todos';
+  const RETOS = window.RETOS.filter(R => todos || !R.desde || Date.now() >= Date.parse(R.desde));
 
-  $('titulo').textContent = R.titulo; $('intro').textContent = R.texto;
-  R.fotos.forEach((f, i) => {
-    const b = crea('button', '', 'foto'), img = crea('img');
-    b.type = 'button'; img.src = f.src; img.alt = 'Foto ' + f.letra + ': ' + f.alt; img.width = 600; img.height = 1000;
-    const letra = crea('b', f.letra); letra.setAttribute('aria-hidden', 'true');
-    b.append(img, letra); b.onclick = () => responde(i);
-    $('fotos').append(b);
+  RETOS.forEach((R, n) => {
+    const caja = crea('section', '', n ? 'otro' : ''), fotos = crea('div', '', R.video ? 'fotos videos' : 'fotos');
+    const respuesta = crea('div', '', 'respuesta'), veredicto = crea('h3'), explica = crea('div');
+    const probar = crea('a', R.video ? 'Ahora prueba con un vídeo tuyo' : 'Ahora prueba con una foto tuya', 'probar');
+    probar.href = R.video ? './#video' : './#laboratorio';
+    probar.onclick = () => cuenta('reto_probar', { reto: R.id });
+    respuesta.hidden = true; respuesta.tabIndex = -1;
+    respuesta.append(veredicto, explica, probar);
+    caja.append(crea(n ? 'h2' : 'h1', R.titulo), crea('p', R.texto, 'intro'), fotos, respuesta);
+    document.getElementById('retos').append(caja);
+    const nombre = f => (R.video ? 'Vídeo ' : 'Foto ') + f.letra;
+
+    R.fotos.forEach((f, i) => {
+      const b = crea('button', '', 'foto'), m = crea(R.video ? 'video' : 'img');
+      b.type = 'button'; b.setAttribute('aria-label', nombre(f) + ': ' + f.alt);
+      if (R.video) { m.muted = true; m.playsInline = true; m.loop = !quieto; m.autoplay = !quieto; m.poster = f.portada; m.preload = quieto ? 'none' : 'auto'; }
+      else { m.alt = ''; m.width = 600; m.height = 1000; if (n) m.loading = 'lazy'; }
+      m.src = f.src;
+      const letra = crea('b', f.letra); letra.setAttribute('aria-hidden', 'true');
+      b.append(m, letra); b.onclick = () => responde(i);
+      fotos.append(b);
+    });
+
+    function responde(i) {
+      const acierto = R.fotos[i].real;
+      [...fotos.children].forEach((b, j) => {
+        b.disabled = true; b.classList.toggle('elegida', i === j);
+        b.append(crea('span', R.fotos[j].etiqueta));
+      });
+      veredicto.textContent = acierto ? '¡Acertaste!' : 'Esta vez te engañó la IA';
+      R.fotos.forEach(f => {
+        const d = crea('div', '', 'exp');
+        d.append(crea('b', nombre(f) + ': ' + f.etiqueta), crea('p', f.explica));
+        if (f.credito) {
+          const c = f.credito, p = crea('p', '', 'credito');
+          p.append((c.que || 'Foto') + ' de ' + c.autor + ', licencia ', enlace(c.licencia, c.licenciaUrl), ', ' + c.cambios + '. ', enlace('Ver el archivo original', c.url));
+          d.append(p);
+        }
+        explica.append(d);
+      });
+      respuesta.hidden = false;
+      respuesta.focus({ preventScroll: true });
+      respuesta.scrollIntoView({ behavior: quieto ? 'instant' : 'smooth', block: 'nearest' });
+      cuenta('reto_elegir', { reto: R.id, foto: R.fotos[i].letra, acierto: acierto ? 'si' : 'no' });
+    }
   });
 
-  function responde(i) {
-    const acierto = R.fotos[i].real;
-    [...$('fotos').children].forEach((b, j) => {
-      b.disabled = true; b.classList.toggle('elegida', i === j);
-      b.append(crea('span', R.fotos[j].etiqueta));
-    });
-    $('veredicto').textContent = acierto ? '¡Acertaste!' : 'Esta vez te engañó la IA';
-    R.fotos.forEach(f => {
-      const d = crea('div', '', 'exp');
-      d.append(crea('b', 'Foto ' + f.letra + ': ' + f.etiqueta), crea('p', f.explica));
-      if (f.credito) {
-        const c = f.credito, p = crea('p', '', 'credito');
-        p.append('Foto de ' + c.autor + ', licencia ', enlace(c.licencia, c.licenciaUrl), ', ' + c.cambios + '. ', enlace('Ver la original', c.url));
-        d.append(p);
-      }
-      $('explica').append(d);
-    });
-    $('respuesta').hidden = false;
-    $('respuesta').focus({ preventScroll: true });
-    $('respuesta').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
-    cuenta('reto_elegir', { foto: R.fotos[i].letra, acierto: acierto ? 'si' : 'no' });
-  }
-  $('probar').onclick = () => cuenta('reto_probar');
-
-  cuenta('reto_abrir');
+  const abre = () => cuenta('reto_abrir', { reto: RETOS[0].id });
+  abre();
   // Si acepta las cookies ya dentro de la página, la apertura se cuenta en ese momento.
-  document.addEventListener('click', e => { if (e.target.closest('#aviso [data-v=si]')) setTimeout(() => cuenta('reto_abrir'), 0); });
+  document.addEventListener('click', e => { if (e.target.closest('#aviso [data-v=si]')) setTimeout(abre, 0); });
 })();
 </script>
 </body>
