@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Cómo saber si una transferencia es falsa | EscudoIA</title>
+<meta name="description" content="Te enseñan un justificante, pero el dinero no está. Calcula cuándo tendría que llegar y qué mirar antes de entregar nada.">
+<link rel="canonical" href="https://escudoiapp.com/transferencia-falsa.html">
+<meta property="og:title" content="¿Esta transferencia es falsa?">
+<meta property="og:description" content="Te enseñan un justificante, pero el dinero no está. Calcula cuándo tendría que llegar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/transferencia-falsa.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.panel h2{font-size:26px;line-height:1.1}
+.panel p{font-size:16px;color:#d5dce8}
+.campos{display:grid;gap:14px;margin:16px 0}
+.campos label{display:block;font-weight:600;color:var(--t);font-size:16px}
+.campos input,.campos select{display:block;box-sizing:border-box;width:100%;min-height:54px;margin-top:6px;padding:10px 12px;border:1.5px solid var(--l);border-radius:12px;background:var(--f);color:var(--t);font:500 17px/1.2 Inter,sans-serif;color-scheme:dark}
+.campos input:focus,.campos select:focus{outline:2px solid var(--v);outline-offset:2px}
+#respuesta:not(:empty){margin-top:22px}
+#respuesta h3{margin:0 0 6px;font:700 23px/1.2 'Chakra Petch',sans-serif;color:var(--t)}
+#respuesta p{margin:0 0 8px}
+.pasos{margin:0;padding-left:22px;color:var(--s)}.pasos li{margin:12px 0}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>¿Esta transferencia es falsa?</h1>
+<p class="intro">Un justificante no es dinero. Hasta que no lo veas en tu cuenta, no has cobrado.</p>
+
+<div class="panel">
+<h2>¿Ya tendría que haber llegado?</h2>
+<p>Mira el justificante y pon cuándo dice que se hizo.</p>
+<form id="cuando" novalidate>
+<div class="campos">
+<label>Tipo de pago<select id="tipo"><option value="">Elige una opción</option><option value="ya">Transferencia inmediata</option><option value="ya">Bizum</option><option value="normal">Transferencia normal</option><option value="duda">No lo sé</option></select></label>
+<label>Día y hora<input id="fecha" type="datetime-local"></label>
+</div>
+<button class="boton">Calcular</button>
+</form>
+<div id="respuesta" aria-live="polite"></div>
+</div>
+
+<section class="texto">
+<h2>Antes de entregar nada</h2>
+<ol class="pasos">
+<li><b>Abre tú la aplicación de tu banco.</b> No mires el teléfono de la otra persona ni un enlace que te mande.</li>
+<li><b>Busca el ingreso en tus movimientos.</b> Un aviso por SMS o por correo también se puede imitar.</li>
+<li><b>Si no está, espera.</b> Quien ha pagado de verdad no pierde nada por esperar.</li>
+<li><b>Pide una transferencia inmediata.</b> Llega en segundos y el banco no puede cobrar por ella más que por una normal.</li>
+</ol>
+</section>
+
+<section class="texto">
+<h2>Qué mirar en el justificante</h2>
+<p><b>La cuenta.</b> Compara todos los números con los de la tuya. Un solo cambio basta para que no te llegue.</p>
+<p><b>La fecha.</b> Si pone que está programada para otro día, todavía no se ha enviado.</p>
+<p><b>El tipo.</b> Si dice que es inmediata y no está en tu cuenta en unos minutos, no entregues nada.</p>
+<p><b>La letra y los huecos.</b> Mira si el importe o el nombre tienen otra letra o están mal colocados.</p>
+<p>Aunque todo parezca bien, <b>puede ser falso</b>. Y uno verdadero tampoco basta: algunos bancos dejan anular una transferencia normal antes de que salga.</p>
+</section>
+
+<section class="texto">
+<h2>Un caso real</h2>
+<p>En octubre de 2026 la Policía Nacional detuvo en Algeciras a seis personas. Según la Policía, el principal sospechoso compraba cosas caras en comercios, fingía hacer una transferencia inmediata y <b>mandaba una captura cambiada</b>.</p>
+<p>Los comercios entregaban la compra y el dinero nunca llegaba. <a href="https://www.infobae.com/america/agencias/2026/10/14/desarticulada-una-trama-dedicada-a-estafar-a-comercios-con-justificantes-bancarios-falsificados/" rel="noopener">Leer la noticia</a>.</p>
+</section>
+
+<section class="texto">
+<h2>Si ya lo has entregado</h2>
+<ol class="pasos">
+<li><b>Llama a tu banco</b> y pregunta si hay algún ingreso en camino.</li>
+<li><b>Guarda todo:</b> el justificante, los mensajes, el teléfono y el perfil.</li>
+<li><b>Avisa a la web</b> donde lo vendiste, si fue por una web.</li>
+<li><b>Denuncia</b> en la Policía o en la Guardia Civil. También puedes llamar gratis al 017, la ayuda de INCIBE.</li>
+</ol>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>¿Cuánto tarda una transferencia?</summary><p>Una inmediata, segundos, también en festivo. Una normal en euros llega como tarde al día hábil siguiente. Si se hizo por la tarde, puede contar desde el día después.</p></details>
+<details><summary>Ha pasado el plazo y no está. ¿Es una estafa?</summary><p>No seguro. Puede haber un número mal puesto o un control del banco. Pide que la otra persona lo aclare con su banco, y no entregues nada mientras tanto.</p></details>
+<details><summary>Me piden aceptar un Bizum para cobrar. ¿Es normal?</summary><p>No. Para recibir un Bizum no hay que aceptar nada. Si te piden aceptar, puede ser una petición de dinero y pagarías tú. Mira <a href="estafa-wallapop.html">este caso real</a>.</p></details>
+<details><summary>Me han pagado de más y quieren que devuelva la diferencia</summary><p>Para. Comprueba en tu cuenta que el dinero ha entrado y pregunta a tu banco antes de devolver nada.</p></details>
+</section>
+
+<section class="texto">
+<p>De dónde sale: los plazos los explican el <a href="https://clientebancario.bde.es/pcb/es/blog/cuando-llegara-una-transferencia-a-destino--puedo-anularla--conoces-las-horas-de-corte-.html" rel="noopener">Banco de España</a> y la <a href="https://www.ocu.org/dinero/cuenta-bancaria/noticias/transferencias-inmediatas-importes" rel="noopener">OCU</a>. El consejo de mirar en tu banco es también <a href="https://www.cronista.com/espana/actualidad-es/la-guardia-civil-advierte-de-estafas-a-la-hora-de-vender-un-producto-un-justificante-no-siempre-significa-que-hayas-cobrado/" rel="noopener">de la Guardia Civil</a>. El cálculo es para transferencias en euros en España.</p>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="factura-falsa.html">Cómo detectar una factura falsa</a>
+<a href="captura-whatsapp-falsa.html">¿Esta captura de WhatsApp es falsa?</a>
+<a href="estafa-wallapop.html">¿Este anuncio de Wallapop es una estafa?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id), caja = $('respuesta');
+  const p = (t, x) => { const e = document.createElement(t); e.textContent = x; return e; };
+  const CORTE = 17; // hora de corte habitual, según el Banco de España
+  // Festivos nacionales y días en que no funciona el sistema de pagos europeo.
+  const FIJOS = ['1-1', '6-1', '1-5', '15-8', '12-10', '1-11', '6-12', '8-12', '25-12', '26-12'];
+  function pascua(a) { // domingo de Pascua
+    const b = a % 19, c = Math.floor(a / 100), d = a % 100, e = (19 * b + c - Math.floor(c / 4) - Math.floor((c - Math.floor((c + 8) / 25) + 1) / 3) + 15) % 30;
+    const f = (32 + 2 * (c % 4) + 2 * Math.floor(d / 4) - e - d % 4) % 7, g = Math.floor((b + 11 * e + 22 * f) / 451), h = e + f - 7 * g + 114;
+    return new Date(a, Math.floor(h / 31) - 1, h % 31 + 1);
+  }
+  function habil(d) {
+    if (d.getDay() % 6 === 0 || FIJOS.includes(d.getDate() + '-' + (d.getMonth() + 1))) return false;
+    const n = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - pascua(d.getFullYear())) / 864e5);
+    return n !== -2 && n !== 1; // Viernes Santo y Lunes de Pascua
+  }
+  const siguiente = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); do x.setDate(x.getDate() + 1); while (!habil(x)); return x; };
+  const limite = d => siguiente(habil(d) && d.getHours() < CORTE ? d : siguiente(d)); // último día para llegar
+  const dia = d => d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  function calcula(tipo, hecha, ahora) {
+    if (hecha - ahora > 6e4) return ['Esa fecha aún no ha llegado', 'Si el justificante pone un día futuro, el dinero todavía no se ha enviado. No entregues nada.'];
+    if (tipo === 'ya') return ahora - hecha < 3e5
+      ? ['Debería llegar en segundos', 'Abre tu banco y mira si está. Hasta que lo veas, no entregues nada.']
+      : ['Ya tendría que estar en tu cuenta', 'Este pago llega en segundos. Si no lo ves en tu banco, no has cobrado: no entregues nada.'];
+    const fin = limite(hecha), tarde = ahora >= new Date(fin.getFullYear(), fin.getMonth(), fin.getDate() + 1);
+    const extra = tipo === 'duda' ? ' Si era inmediata, ya tendría que estar.' : '';
+    return tarde
+      ? ['Ya tendría que haber llegado', 'El plazo normal acabó el ' + dia(fin) + '. Si no está en tu cuenta, no entregues nada y pide que lo aclaren con su banco.']
+      : ['Todavía puede llegar', 'Una transferencia normal tiene hasta el ' + dia(fin) + '. Eso no demuestra que sea verdad: espera a verla en tu cuenta.' + extra];
+  }
+  window.EscudoTransferencia = { calcula, limite };
+
+  $('cuando').onsubmit = e => {
+    e.preventDefault();
+    const tipo = $('tipo').value, f = new Date($('fecha').value);
+    if (!tipo) { caja.replaceChildren(p('p', 'Elige primero el tipo de pago.')); return $('tipo').focus(); }
+    if (isNaN(f) || f.getFullYear() < 2000) { caja.replaceChildren(p('p', 'Pon el día y la hora que salen en el justificante.')); return $('fecha').focus(); }
+    const [t, x] = calcula(tipo, f, new Date());
+    caja.replaceChildren(p('h3', t), p('p', x));
+    if (tipo !== 'ya' && f <= new Date()) caja.append(p('p', 'Contamos fines de semana y festivos nacionales. Un festivo de tu ciudad o un banco que cierre antes puede sumar un día.'));
+    caja.scrollIntoView({ block: 'nearest' });
+  };
+  $('cuando').oninput = () => caja.replaceChildren();
+})();
+</script>
+</body>
+</html>
