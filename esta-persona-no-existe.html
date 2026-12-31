@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>¿Esta persona no existe? Cómo saber si una cara es de IA | EscudoIA</title>
+<meta name="description" content="Pon la foto de perfil y haz la prueba de los ojos. La web más conocida de personas que no existen los pone siempre en el mismo sitio.">
+<link rel="canonical" href="https://escudoiapp.com/esta-persona-no-existe.html">
+<meta property="og:title" content="¿Esta persona existe?">
+<meta property="og:description" content="Haz la prueba de los ojos con una foto de perfil.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/esta-persona-no-existe.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.panel h2{font-size:26px;line-height:1.1}
+.panel p{font-size:16px;color:#d5dce8}
+#lienzo{display:block;width:100%;max-width:420px;height:auto;margin:16px auto;border-radius:12px}
+#foto{position:absolute;opacity:0;width:1px;height:1px}
+#foto:focus-visible+label{outline:3px solid var(--t);outline-offset:3px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dos button{min-height:54px;border:1.5px solid var(--l);border-radius:12px;background:var(--f);color:var(--t);font:600 17px/1.25 Inter,sans-serif;cursor:pointer}
+.dos button[aria-pressed=true]{border-color:var(--v);color:var(--v)}
+.pregunta{font-weight:700}#elegir{margin-top:18px}
+#respuesta h3{margin:20px 0 6px;font:700 23px/1.2 'Chakra Petch',sans-serif;color:var(--t)}
+#respuesta p{margin:0 0 8px}
+.cuenta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.cuenta div{padding:16px;border:1px solid var(--l);border-radius:12px;color:var(--s)}
+.cuenta b{display:block;font:700 27px/1.1 'Chakra Petch',sans-serif;color:var(--v);margin-bottom:6px}
+.pasos{margin:0;padding-left:22px;color:var(--s)}.pasos li{margin:12px 0}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>¿Esta persona existe?</h1>
+<p class="intro">Hay webs que inventan caras de personas que no existen. Algunas acaban en perfiles falsos. Las de la web más conocida tienen un fallo: los ojos están siempre en el mismo sitio.</p>
+
+<div class="panel">
+<h2>La prueba de los ojos</h2>
+<p>Usa la foto de perfil entera y cuadrada. No sale de tu dispositivo.</p>
+<canvas id="lienzo" width="840" height="840" role="img" aria-label="Ejemplo dibujado: una cara con los dos ojos dentro de los círculos"></canvas>
+<p id="pie">Es un ejemplo dibujado. Los círculos marcan dónde pone los ojos esa web.</p>
+<div id="pregunta" hidden>
+<p class="pregunta">¿Los dos ojos caen dentro de los círculos?</p>
+<div class="dos"><button type="button" data-r="si" aria-pressed="false">Sí, los dos</button><button type="button" data-r="no" aria-pressed="false">No</button></div>
+</div>
+<div id="respuesta" aria-live="polite"></div>
+<input type="file" id="foto" accept="image/*"><label for="foto" class="boton" id="elegir">Elegir una foto</label>
+</div>
+
+<section class="texto">
+<h2>Lo probamos</h2>
+<div class="cuenta">
+<div><b>24 de 24</b>caras inventadas tenían los dos ojos en los círculos.</div>
+<div><b>2 de 36</b>retratos de personas los tenían ahí por casualidad.</div>
+</div>
+<p>Las inventadas son de <a href="https://thispersondoesnotexist.com/" rel="noopener">This Person Does Not Exist</a>, la web más conocida. Lo miramos a ojo el 31 de diciembre de 2026.</p>
+<p><b>Lo que no ve:</b> las caras hechas con ChatGPT, Gemini y otras IA que crean la foto que les pidas. Ahí los ojos pueden estar en cualquier sitio. Tampoco vale si han recortado la foto.</p>
+</section>
+
+<section class="texto">
+<h2>Qué más mirar en la cara</h2>
+<p><b>Los dientes.</b> A veces hay uno justo en el centro, o se juntan entre ellos.</p>
+<p><b>El nacimiento del pelo.</b> Mechones que salen de la nada o se mezclan con la piel.</p>
+<p><b>Pendientes y gafas.</b> Un pendiente distinto en cada oreja, o una patilla que no llega.</p>
+<p><b>Quien está al lado.</b> En esas caras inventadas, la persona de al lado suele salir deformada.</p>
+<p><b>El fondo.</b> Manchas que no son nada, o letras que no se pueden leer.</p>
+</section>
+
+<section class="texto">
+<h2>A simple vista no basta</h2>
+<p>En un estudio de varias universidades británicas, la gente sin entrenar reconoció solo <b>3 de cada 10</b> caras hechas con IA. Con cinco minutos de práctica, otro grupo llegó a la mitad.</p>
+<p>Fallar es lo normal. <a href="https://www.reading.ac.uk/news/2025/Research-News/Five-minutes-of-training-could-help-you-spot-fake-AI-faces" rel="noopener">Leer sobre el estudio</a> (en inglés).</p>
+</section>
+
+<section class="texto">
+<h2>Cómo salir de dudas</h2>
+<ol class="pasos">
+<li><b>Pasa la foto por el detector.</b> <a href="./#laboratorio">Mira si lleva marcas de IA</a>.</li>
+<li><b>Búscala en internet.</b> Si es robada, <a href="foto-de-internet.html">puede salir con otro nombre</a>. Si no sale nada, puede ser privada o inventada.</li>
+<li><b>Pide otra foto,</b> con otra ropa y en otro sitio. A quien usa una cara inventada le cuesta repetirla.</li>
+<li><b>Pide una videollamada</b> y <a href="videollamada-falsa.html">un gesto al azar</a>.</li>
+</ol>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>¿Para qué usan caras que no existen?</summary><p>Para perfiles falsos, opiniones inventadas o empleados de empresas que no son reales. Como la cara no es de nadie, no aparece al buscarla. También tienen usos buenos, como los ejemplos de una web.</p></details>
+<details><summary>¿Y si solo tengo una captura?</summary><p>Recórtala justo por los bordes de la foto de perfil, para que quede cuadrada. Si la foto se ve en un círculo, ábrela primero en grande.</p></details>
+<details><summary>Los ojos coinciden. ¿Es falsa seguro?</summary><p>No. Un retrato centrado puede coincidir por casualidad. Es una señal para seguir mirando, no una sentencia.</p></details>
+<details><summary>¿Guardáis la foto?</summary><p>No. Se abre en tu dispositivo y no se envía a ningún sitio.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="foto-de-internet.html">¿Esta foto es de internet?</a>
+<a href="perfil-instagram-falso.html">¿Este perfil de Instagram es falso?</a>
+<a href="perfil-tinder-falso.html">¿Este perfil de Tinder es falso?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const L = 840, X = [.38, .62], Y = .475, R = .05;
+  const lienzo = document.getElementById('lienzo'), c = lienzo.getContext('2d');
+  const pie = document.getElementById('pie'), pregunta = document.getElementById('pregunta'), caja = document.getElementById('respuesta');
+  const botones = [...document.querySelectorAll('[data-r]')];
+  const crea = (t, x) => { const e = document.createElement(t); e.textContent = x; return e; };
+  const circulo = (x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, 7); };
+
+  function guias() {
+    X.forEach(x => {
+      circulo(x * L, Y * L, R * L); c.lineWidth = 9; c.strokeStyle = 'rgba(0,0,0,.55)'; c.stroke();
+      circulo(x * L, Y * L, R * L); c.lineWidth = 5; c.strokeStyle = '#39ff88'; c.stroke();
+    });
+  }
+  function ejemplo() {
+    c.fillStyle = '#26324a'; c.fillRect(0, 0, L, L);
+    c.fillStyle = '#5b4bb0'; c.beginPath(); c.ellipse(420, 850, 330, 170, 0, 0, 7); c.fill();
+    c.fillStyle = '#c98f6b'; c.fillRect(345, 610, 150, 130);
+    c.fillStyle = '#3a2418'; c.beginPath(); c.ellipse(420, 340, 262, 285, 0, 0, 7); c.fill();
+    c.fillStyle = '#e0a881'; c.beginPath(); c.ellipse(420, 435, 208, 265, 0, 0, 7); c.fill();
+    c.fillStyle = '#3a2418'; c.beginPath(); c.ellipse(420, 205, 200, 82, 0, 0, 7); c.fill();
+    X.forEach(x => {
+      c.fillStyle = '#fff'; c.beginPath(); c.ellipse(x * L, Y * L, 36, 19, 0, 0, 7); c.fill();
+      c.fillStyle = '#3b2a1e'; circulo(x * L, Y * L, 15); c.fill();
+      c.strokeStyle = '#3a2418'; c.lineWidth = 11; c.lineCap = 'round'; c.beginPath(); c.moveTo(x * L - 42, 335); c.quadraticCurveTo(x * L, 318, x * L + 42, 335); c.stroke();
+    });
+    c.strokeStyle = '#b97b57'; c.lineWidth = 9; c.beginPath(); c.moveTo(420, 430); c.quadraticCurveTo(398, 505, 430, 512); c.stroke();
+    c.strokeStyle = '#a5483f'; c.lineWidth = 13; c.beginPath(); c.moveTo(348, 584); c.quadraticCurveTo(420, 640, 492, 584); c.stroke();
+    guias();
+  }
+  function limpia() { caja.replaceChildren(); botones.forEach(b => b.setAttribute('aria-pressed', 'false')); }
+
+  document.getElementById('foto').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    limpia(); pregunta.hidden = true;
+    let im;
+    try { im = await createImageBitmap(f); }
+    catch { ejemplo(); pie.textContent = 'No podemos abrir esa foto. Prueba con un JPG, un PNG o una captura de pantalla.'; return; }
+    const { width: a, height: b } = im, lado = Math.min(a, b);
+    c.fillStyle = '#0b101b'; c.fillRect(0, 0, L, L);
+    c.drawImage(im, (a - lado) / 2, (b - lado) / 2, lado, lado, 0, 0, L, L);
+    im.close();
+    lienzo.setAttribute('aria-label', 'Tu foto con dos círculos donde esa web pone los ojos');
+    document.getElementById('elegir').textContent = 'Elegir otra foto';
+    if (Math.max(a, b) / lado > 1.03) {
+      pie.textContent = 'Esta foto no es cuadrada, así que la prueba no vale. Recórtala justo por los bordes de la foto de perfil y vuelve a elegirla.';
+      return;
+    }
+    guias(); pie.textContent = 'Mira el centro de cada ojo.'; pregunta.hidden = false;
+  };
+  botones.forEach(b => b.onclick = () => {
+    limpia(); b.setAttribute('aria-pressed', 'true');
+    caja.replaceChildren(...(b.dataset.r === 'si'
+      ? [crea('h3', 'Encontramos una señal'), crea('p', 'Los ojos están justo donde los pone la web de caras inventadas. Un retrato real también puede coincidir, así que mira los dientes, el pelo y el fondo.')]
+      : [crea('h3', 'No encontramos esta señal'), crea('p', 'No parece salir de esa web. Pero otras IA ponen los ojos en cualquier sitio, así que no demuestra que sea real. Sigue los pasos de abajo.')]));
+  });
+  ejemplo();
+})();
+</script>
+</body>
+</html>
