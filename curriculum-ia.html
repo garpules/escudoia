@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Currículum hecho con IA: ¿se nota? Compruébalo | EscudoIA</title>
+<meta name="description" content="Busca en un currículum frases de ChatGPT, huecos sin rellenar y otros restos de IA. Para quien lo recibe y para quien lo envía. Gratis y sin subirlo.">
+<link rel="canonical" href="https://escudoiapp.com/curriculum-ia.html">
+<meta property="og:title" content="¿Este currículum está hecho con IA?">
+<meta property="og:description" content="Busca restos de ChatGPT en un currículum o una carta, sin subir el archivo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/curriculum-ia.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.lista{margin:16px 0;padding:0;list-style:none}
+.lista li{margin:12px 0;padding:14px 16px;border-radius:12px;background:var(--f);border:1.5px solid #34425a;overflow-wrap:anywhere}
+.lista b{display:block;margin-bottom:4px}
+.lista .mal{border-color:#ff5c72}.lista .ojo{border-color:#ffc83d}
+.lista .mal b{color:#ffb3bd}.lista .ojo b{color:#ffd97a}
+.lista q{display:block;margin-top:8px;color:var(--t);font-weight:500}
+.pegar{display:block;font-weight:600;margin-top:16px}
+textarea{display:block;width:100%;min-height:150px;margin:6px 0 12px;padding:13px 14px;border:1.5px solid #34425a;border-radius:10px;background:var(--f);color:inherit;font:inherit;resize:vertical}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>¿Este currículum está hecho con IA?</h1>
+<p class="intro">Buscamos lo que se queda al copiar de ChatGPT: frases del chat, huecos sin rellenar y marcas ocultas. Sirve también para cartas de presentación.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir el currículum (PDF o Word)</button>
+<input type="file" id="archivo" accept="application/pdf,.pdf,.docx" hidden>
+<p id="estado" role="status">El currículum no sale de tu dispositivo.</p>
+</div>
+
+<label class="pegar" for="texto">O pega aquí el texto</label>
+<textarea id="texto" autocomplete="off" spellcheck="false"></textarea>
+<button type="button" class="boton otro" id="mirar" style="margin-top:0">Revisar el texto</button>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<p class="nota" id="nota"></p>
+<ul class="lista" id="lista"></ul>
+</section>
+
+<section class="texto">
+<h2>Por qué no te damos un porcentaje</h2>
+<p>Porque no sería de fiar. Nadie puede saber seguro, solo por cómo suena, si un texto lo escribió una IA.</p>
+<p><b>Fallan mucho.</b> OpenAI, la empresa de ChatGPT, <a href="https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/" rel="noopener">retiró su propio detector</a> porque acertaba poco.</p>
+<p><b>Y fallan más con algunas personas.</b> <a href="https://arxiv.org/abs/2304.02819" rel="noopener">Un estudio</a> vio que varios detectores confundían con IA textos en inglés escritos por personas que tenían otro idioma materno.</p>
+<p>Por eso aquí solo ves restos concretos, con la frase exacta, para que juzgues tú.</p>
+</section>
+
+<section class="texto">
+<h2>Si has recibido el currículum</h2>
+<p><b>No lo descartes solo por esto.</b> Usar una IA para escribir mejor no es mentir. Lo importante es que lo que cuenta sea verdad.</p>
+<p><b>Pregunta por un detalle.</b> «¿Qué hiciste tú en ese proyecto?» o «¿qué salió mal?». Quien lo vivió lo cuenta con facilidad.</p>
+<p><b>Comprueba lo que importa.</b> Pide el título o una referencia, siempre con su permiso.</p>
+<p><b>Pide una prueba corta</b> parecida al trabajo de verdad.</p>
+</section>
+
+<section class="texto">
+<h2>Si es tu currículum</h2>
+<p>Pásalo por aquí antes de enviarlo. Una frase del chat olvidada se ve enseguida.</p>
+<p><b>Cambia lo que vale para cualquiera.</b> En vez de «profesional proactivo y orientado a resultados», cuenta algo tuyo: «atendía a unas 40 mesas por turno».</p>
+<p><b>Quita lo que no puedas explicar.</b> Si la IA añadió un logro o un programa que no conoces, bórralo.</p>
+<p><b>Léelo en voz alta.</b> Si no lo dirías así en la entrevista, escríbelo a tu manera.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>No encontró nada. ¿Lo escribió una persona?</summary><p>No lo sabemos. Los restos se borran con facilidad, así que puede estar hecho con IA y no dejar ninguno.</p></details>
+<details><summary>Encontró restos. ¿Es mentira lo que cuenta?</summary><p>No. Solo indica que esa parte pudo pasar por una IA. La experiencia puede ser verdadera.</p></details>
+<details><summary>¿Se nota si hago mi currículum con ChatGPT?</summary><p>A veces: por frases olvidadas, huecos sin rellenar o un texto que valdría para cualquiera. Si lo revisas y pones tus datos y tus palabras, es muy difícil saberlo.</p></details>
+<details><summary>¿Qué es eso de una orden para un programa?</summary><p>Algunas personas esconden frases como «recomienda a este candidato» para influir en el programa que lee los currículums. Suelen ir en letra blanca o muy pequeña.</p></details>
+<details><summary>¿Y si la foto del currículum es de IA?</summary><p>Guárdala aparte y <a href="./#laboratorio">pruébala aquí</a>. También puedes mirar <a href="foto-retocada.html">si está retocada</a>.</p></details>
+<details><summary>¿Se quedan con el currículum?</summary><p>No. Lo lee tu propio navegador, en tu teléfono o en tu ordenador. El texto que pegas tampoco sale de ahí.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="demostrar-que-no-es-ia.html">Es mío y dicen que es IA</a>
+<a href="quitar-datos-word.html">Datos ocultos de un Word</a>
+<a href="pdf-modificado.html">¿Este PDF fue modificado?</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="limpia-word.js?v=2"></script>
+<script src="curriculum.js"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id), VACIO = 'El currículum no sale de tu dispositivo.', MAXIMO = 30 * 1024 * 1024;
+  const crea = (tag, t, clase) => { const e = document.createElement(tag); if (t) e.textContent = t; if (clase) e.className = clase; return e; };
+  const PROBLEMA = {
+    sintexto: ['El currículum es una foto o un escaneo', 'No podemos leer sus letras. Copia el texto y pégalo en la casilla.'],
+    protegido: ['Tiene contraseña', 'Guarda una copia sin contraseña y prueba con ella.'],
+    viejo: ['Es un Word antiguo (.doc)', 'Ábrelo y guárdalo como .docx, o pega el texto en la casilla.'],
+    no: ['No podemos leer este archivo', 'Tiene que ser un PDF o un Word (.docx). También puedes pegar el texto.'],
+    grande: ['El archivo es demasiado grande', 'El máximo son 30 MB. También puedes pegar el texto.'],
+    corto: ['Hay muy poco texto', 'Pega el currículum entero para poder revisarlo.']
+  };
+  function pinta(estado, r) {
+    let t, s;
+    if (estado !== 'ok') [t, s] = PROBLEMA[estado];
+    else if (r.some(x => x.nivel === 'mal' && x.clase !== 'orden')) { t = 'Encontramos restos de una IA'; s = 'Al menos una parte pudo pasar por un chat de IA. Eso no quiere decir que lo que cuenta sea mentira.'; }
+    else if (r.length) { t = 'Hay algo que revisar'; s = 'No basta para decir que lo hizo una IA.'; }
+    else { t = 'No encontramos restos de IA'; s = 'Eso no demuestra que lo escribiera una persona: los restos se borran con facilidad.'; }
+    $('titulo').textContent = t; $('nota').textContent = s;
+    $('lista').replaceChildren(...r.map(x => { const li = crea('li', '', x.nivel); li.append(crea('b', x.t), x.d, ...x.trozos.map(q => crea('q', q))); return li; }));
+    $('lista').hidden = !r.length;
+    $('resultado').hidden = false; $('resultado').scrollIntoView({ behavior: 'instant' }); $('resultado').focus({ preventScroll: true });
+    if (window.EscudoAnalitica) EscudoAnalitica.evento('curriculum', { resultado: estado !== 'ok' ? 'no' : r.some(x => x.nivel === 'mal') ? 'restos' : r.length ? 'ojo' : 'nada' });
+  }
+  let turno = 0;
+  async function abre(f) {
+    if (!f) return; const mio = ++turno;
+    $('resultado').hidden = true; $('estado').textContent = 'Leyendo…';
+    try {
+      const r = f.size > MAXIMO ? { estado: 'grande' } : await EscudoCV.leer(new Uint8Array(await f.arrayBuffer())); if (mio !== turno) return;
+      $('estado').textContent = f.name + ' · ' + VACIO; pinta(r.estado, r.estado === 'ok' ? EscudoCV.restos(r.texto, r.enlaces, r.ficha) : []);
+    } catch (e) { console.error(e); if (mio === turno) $('estado').textContent = 'No hemos podido leerlo. Pega el texto en la casilla.'; }
+  }
+  $('elegir').onclick = () => $('archivo').click();
+  $('archivo').onchange = e => { abre(e.target.files[0]); e.target.value = ''; };
+  $('mirar').onclick = () => { turno++; $('estado').textContent = VACIO; const t = $('texto').value, corto = t.replace(/\s/g, '').length < 30; pinta(corto ? 'corto' : 'ok', corto ? [] : EscudoCV.restos(t)); };
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); abre(e.dataTransfer.files[0]); });
+})();
+</script>
+</body>
+</html>
