@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Qué es un deepfake, explicado fácil | EscudoIA</title>
+<meta name="description" content="Qué es un deepfake, qué se puede cambiar en un vídeo o un audio, para qué se usa y qué hacer si alguien usa tu cara o tu voz.">
+<link rel="canonical" href="https://escudoiapp.com/que-es-un-deepfake.html">
+<meta property="og:title" content="¿Qué es un deepfake?">
+<meta property="og:description" content="Tócalo y míralo: qué se puede cambiar en un vídeo, para qué se usa y qué hacer si te pasa.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://escudoiapp.com/que-es-un-deepfake.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.panel h2{font-size:26px;line-height:1.1}
+.panel p{font-size:16px;color:#d5dce8}
+.dibujo{display:block;width:100%;max-width:420px;margin:16px auto 0;border-radius:12px}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.opciones button{min-height:54px;padding:10px 12px;border:1.5px solid var(--l);border-radius:12px;background:var(--f);color:var(--t);font:600 16px/1.25 Inter,sans-serif;cursor:pointer}
+.opciones button:first-child{grid-column:1/-1}
+.opciones button[aria-pressed=true]{border-color:var(--v);color:var(--v)}
+#respuesta{min-height:132px}
+#respuesta h3{margin:0 0 6px;font:700 22px/1.2 'Chakra Petch',sans-serif;color:var(--t)}
+#respuesta p{margin:0}
+@media(min-width:700px){#respuesta{min-height:84px}}
+.pasos{margin:0;padding-left:22px;color:var(--s)}.pasos li{margin:12px 0}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>¿Qué es un deepfake?</h1>
+<p class="intro">Es un vídeo, una foto o un audio cambiado con IA para que parezca que alguien hizo o dijo algo que nunca pasó.</p>
+
+<div class="panel">
+<h2>Tócalo y mira qué cambia</h2>
+<svg class="dibujo" viewBox="0 0 400 260" role="img" aria-labelledby="alt"><title id="alt">Dibujo de una persona hablando en un vídeo</title>
+<g id="fondo"><path fill="#27405e" d="M0 0h400v260H0z"/><path fill="#35557a" d="M26 34h92v78H26z"/><path fill="#27405e" d="M69 34h6v78h-6zM26 70h92v6H26z"/><path fill="#1c2f47" d="M300 60h76v8h-76zM300 112h76v8h-76z"/><path fill="#b9734f" d="M308 34h10v26h-10zM322 40h9v20h-9zM340 86h10v26h-10z"/></g>
+<path id="ropa" fill="#c8553d" d="M96 260c4-52 44-70 104-70s100 18 104 70z"/>
+<path id="cuello" fill="#c98f6b" d="M180 160h40v42c-12 12-28 12-40 0z"/>
+<g id="cabeza"></g>
+<g id="boca"></g>
+<g id="voz" fill="none" stroke-width="5" stroke-linecap="round"></g>
+<path fill="#070a11" opacity=".75" d="M0 236h400v24H0z"/><path fill="#fff" d="M14 241l11 7-11 7z"/><path fill="#5a6780" d="M38 246h346v4H38z"/><path fill="#39FF88" d="M38 246h120v4H38z"/>
+</svg>
+<div class="opciones">
+<button type="button" data-r="nada" aria-pressed="true">El vídeo original</button>
+<button type="button" data-r="cara" aria-pressed="false">Cambiar la cara</button>
+<button type="button" data-r="boca" aria-pressed="false">Cambiar la boca</button>
+<button type="button" data-r="voz" aria-pressed="false">Cambiar la voz</button>
+<button type="button" data-r="todo" aria-pressed="false">Inventarlo todo</button>
+</div>
+<div id="respuesta" aria-live="polite"></div>
+</div>
+
+<section class="texto">
+<h2>Para qué se usa</h2>
+<p><b>Para estafar.</b> Un famoso que recomienda una inversión, un jefe que pide un pago o un familiar que necesita dinero ya.</p>
+<p><b>Para hacer daño.</b> Fotos o vídeos sexuales falsos con la cara de una persona real. Es de lo más grave, y puede ser delito.</p>
+<p><b>Para mentir.</b> Un político que dice algo que nunca dijo, justo antes de unas elecciones.</p>
+<p><b>También para cosas buenas.</b> Películas, doblajes, bromas claras o devolver la voz a quien la perdió. El problema no es la IA: es engañar, o usar a alguien sin permiso.</p>
+</section>
+
+<section class="texto">
+<h2>Cómo sospechar</h2>
+<ol class="pasos">
+<li><b>Pregúntate qué quiere de ti.</b> Si pide dinero, datos o que lo compartas rápido, para.</li>
+<li><b>Busca la noticia en otro sitio.</b> Si fuera verdad, lo contaría más gente.</li>
+<li><b>Mira la boca y el borde de la cara.</b> Busca labios que no van con la voz y bordes borrosos al girar la cabeza.</li>
+<li><b>Compruébalo por otro lado.</b> Llama tú a esa persona, al número que ya tenías.</li>
+</ol>
+<p>Los fallos se ven cada vez menos. Que no notes nada raro no demuestra que sea real.</p>
+<p>Según lo que tengas delante: <a href="video-ia.html">un vídeo</a>, <a href="videollamada-falsa.html">una videollamada</a>, <a href="audio-whatsapp-falso.html">un audio de WhatsApp</a> o <a href="./#laboratorio">una foto</a>.</p>
+</section>
+
+<section class="texto">
+<h2>Si han usado tu cara o tu voz</h2>
+<ol class="pasos">
+<li><b>Guarda pruebas.</b> Haz capturas y apunta la dirección, la fecha y quién lo publicó. No lo reenvíes.</li>
+<li><b>Pide que lo quiten</b> con el botón de denunciar de la red social o de la web.</li>
+<li><b>Si es sexual o violento, usa el Canal Prioritario.</b> Es de la Agencia Española de Protección de Datos y sirve para pedir que se retire con urgencia: <a href="https://www.aepd.es/canalprioritario" rel="noopener">aepd.es/canalprioritario</a>. No vale para lo que circula solo por WhatsApp, Telegram o correo.</li>
+<li><b>Denúncialo</b> a la Policía o a la Guardia Civil. Puedes hacer las dos cosas.</li>
+<li><b>Llama al 017</b> si tienes dudas. Es gratis y es de INCIBE.</li>
+</ol>
+<p><b>Si eres menor,</b> cuéntaselo a un adulto de confianza. No es culpa tuya. El Canal Prioritario tiene un contacto propio para menores.</p>
+<p>Estos pasos son para España. En otro país, empieza por la red social y por la policía.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>¿Qué significa la palabra?</summary><p>Junta dos palabras inglesas: «deep», por el aprendizaje profundo de la IA, y «fake», falso. En español también se dice «ultrafalso».</p></details>
+<details><summary>¿Todo lo hecho con IA es un deepfake?</summary><p>No. Un paisaje inventado o una canción hecha con IA no lo son. Se llama así cuando parece de verdad y puede hacerte creer algo falso, sobre todo de una persona.</p></details>
+<details><summary>¿Es ilegal?</summary><p>Depende de para qué se use. Estafar, acosar o difundir imágenes sexuales falsas de alguien puede ser delito. Para tu caso, habla con un abogado.</p></details>
+<details><summary>¿Es obligatorio avisar?</summary><p>En la Unión Europea hay normas desde agosto de 2026 que obligan a avisar de los deepfakes en muchos casos, sobre todo a empresas y profesionales. Un estafador no va a avisar. Más información en <a href="https://digital-strategy.ec.europa.eu/es/policies/regulatory-framework-ai" rel="noopener">la Comisión Europea</a>.</p></details>
+<details><summary>¿Y un filtro de broma?</summary><p>Usa una técnica parecida. Si se nota que es una broma y nadie sale perjudicado, no suele ser un problema.</p></details>
+</section>
+
+<section class="texto">
+<p>Fuentes: <a href="https://www.incibe.es/aprendeciberseguridad/deepfakes" rel="noopener">INCIBE</a> y <a href="https://www.aepd.es/preguntas-frecuentes/15-canal-prioritario-para-contenidos-sensibles-en-internet" rel="noopener">Agencia Española de Protección de Datos</a>. Las miramos el 31 de diciembre de 2026. La persona del dibujo no existe.</p>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="video-ia.html">¿Este vídeo es IA?</a>
+<a href="videollamada-falsa.html">¿Esta videollamada es falsa?</a>
+<a href="audio-whatsapp-falso.html">¿Este audio de WhatsApp es falso?</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const ana = '<path fill="#4a2c1d" d="M136 176c-14-92 14-138 64-138s78 46 64 138z"/><path fill="#d9a07a" d="M152 100c0-30 20-48 48-48s48 18 48 48c0 44-20 76-48 76s-48-32-48-76z"/><path fill="#4a2c1d" d="M150 98c4-34 30-50 52-50 24 0 46 16 48 50-22-6-34-18-40-30-10 16-34 28-60 30z"/><g fill="#2a1a12"><circle cx="181" cy="112" r="5"/><circle cx="219" cy="112" r="5"/></g><path d="M171 101q10-6 19 0M210 101q10-6 19 0" stroke="#4a2c1d" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M200 116l-4 16h8" stroke="#b67c58" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  const otra = '<path fill="#4a2c1d" d="M136 176c-14-92 14-138 64-138s78 46 64 138z"/><path fill="#f0c9ac" d="M152 100c0-30 20-48 48-48s48 18 48 48c0 44-20 76-48 76s-48-32-48-76z"/><path fill="#4a2c1d" d="M150 98c4-34 30-50 52-50 24 0 46 16 48 50-22-6-34-18-40-30-10 16-34 28-60 30z"/><path fill="#c9a36b" d="M157 128c10 8 22 6 43 6s33 2 43-6c-4 30-20 48-43 48s-39-18-43-48z"/><g fill="none" stroke="#1b2333" stroke-width="4"><circle cx="180" cy="112" r="13"/><circle cx="220" cy="112" r="13"/><path d="M193 111h14"/></g><g fill="#2f6fb0"><circle cx="180" cy="112" r="5"/><circle cx="220" cy="112" r="5"/></g><path d="M168 94h22M210 94h22" stroke="#c9a36b" stroke-width="5" stroke-linecap="round"/><path d="M200 118l-4 12h8" stroke="#cf9f80" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M152 100c0-30 20-48 48-48s48 18 48 48c0 44-20 76-48 76s-48-32-48-76z" fill="none" stroke="#39FF88" stroke-width="3" stroke-dasharray="7 6"/>';
+  const robot = '<path fill="#d8dce6" d="M144 176c-10-82 12-132 56-132s66 50 56 132z"/><path fill="#8d5b3f" d="M154 102c0-30 20-46 46-46s46 16 46 46c0 44-18 74-46 74s-46-30-46-74z"/><path fill="#d8dce6" d="M152 96c10-36 86-36 96 0-30-14-66-14-96 0z"/><g fill="#1b120c"><circle cx="182" cy="114" r="5"/><circle cx="218" cy="114" r="5"/></g><path d="M172 103h19M209 103h19" stroke="#d8dce6" stroke-width="4" stroke-linecap="round"/><path d="M200 118l-4 14h8" stroke="#6d432c" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  const seria = '<path d="M186 150q14 5 28 0" stroke="#9c3f3a" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  const abierta = '<ellipse cx="200" cy="151" rx="16" ry="11" fill="#6b1f24"/><path fill="#fff" d="M188 145q12-5 24 0v3h-24z"/>';
+  const marca = '<rect x="174" y="134" width="52" height="34" rx="12" fill="none" stroke="#39FF88" stroke-width="3" stroke-dasharray="7 6"/>';
+  const ondas = c => '<g stroke="' + c + '"><path d="M276 138q10 12 0 24"/><path d="M291 128q18 22 0 44"/><path d="M306 118q26 32 0 64"/></g>';
+  const R = {
+    nada: ['Una persona hablando', 'Así se grabó. Todo es suyo: la cara, la boca y la voz. Toca los otros botones.', ana, seria, ondas('#dfe6f2')],
+    cara: ['La cara es de otra persona', 'El cuerpo, la ropa y la habitación son reales. La IA ha puesto encima la cara de otra persona. Parece que estuvo allí, pero no.', otra, seria, ondas('#dfe6f2')],
+    boca: ['Solo cambia la boca', 'El vídeo es real, pero la IA cambia los labios para que encajen con otra frase. Es difícil de ver, porque casi todo es verdadero.', ana, abierta + marca, ondas('#39FF88')],
+    voz: ['La voz es una copia', 'La imagen no cambia. La IA imita la voz a partir de grabaciones y le hace decir lo que quiera. También se hace sin vídeo, en audios y llamadas.', ana, seria, ondas('#39FF88')],
+    todo: ['Nada de esto pasó', 'La persona, la voz y el sitio salen de la IA. No hay ningún vídeo real detrás. A veces usa la cara de alguien que sí existe.', robot, abierta, ondas('#39FF88')]
+  };
+  const $ = i => document.getElementById(i), botones = document.querySelectorAll('.opciones button');
+  function pon(b) {
+    const r = R[b.dataset.r], todo = b.dataset.r === 'todo';
+    botones.forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('cabeza').innerHTML = r[2]; $('boca').innerHTML = r[3]; $('voz').innerHTML = r[4];
+    $('fondo').style.filter = todo ? 'hue-rotate(95deg) saturate(1.3)' : ''; $('ropa').setAttribute('fill', todo ? '#6b4fc2' : '#c8553d'); $('cuello').setAttribute('fill', todo ? '#7d4f36' : '#c98f6b');
+    const h = document.createElement('h3'), p = document.createElement('p'); h.textContent = r[0]; p.textContent = r[1];
+    $('respuesta').replaceChildren(h, p);
+  }
+  botones.forEach(b => b.onclick = () => pon(b));
+  pon(botones[0]);
+})();
+</script>
+</body>
+</html>
