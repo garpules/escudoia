@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Cómo saber si un vídeo está editado | EscudoIA</title>
+<meta name="description" content="Elige un vídeo y busca sus cortes: te enseñamos la imagen de antes y la de después de cada salto. Gratis y sin subirlo.">
+<link rel="canonical" href="https://escudoiapp.com/video-editado.html">
+<meta property="og:title" content="¿Este vídeo está editado?">
+<meta property="og:description" content="Busca los cortes de un vídeo y mira la imagen de antes y la de después. El vídeo no sale de tu dispositivo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/video-editado.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+#resultado p{margin:0 0 14px;color:var(--s)}
+video{display:block;width:100%;max-height:60vh;margin:0 0 14px;border-radius:12px;background:#000}
+.saltos{list-style:none;margin:0 0 14px;padding:0}
+.saltos button{display:block;width:100%;margin:0 0 12px;padding:10px;border:1.5px solid var(--l);border-radius:12px;background:var(--f);color:var(--t);font:600 15px Inter,sans-serif;text-align:left;cursor:pointer}
+.saltos button:hover{border-color:var(--v)}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.par canvas{display:block;width:100%;border-radius:6px;background:#000}
+.par small{display:block;margin-top:4px;color:var(--s);font-size:13px;font-weight:400}
+.pasos{margin:0;padding-left:22px;color:var(--s)}.pasos li{margin:12px 0}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>¿Este vídeo está editado?</h1>
+<p class="intro">Buscamos los saltos de imagen y te enseñamos el antes y el después de cada uno. Tú decides si falta algo.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir un vídeo</button>
+<input type="file" id="archivo" accept="video/*,.mkv" hidden>
+<p id="nota" role="status">El vídeo no sale de tu dispositivo. Usa el original si lo tienes.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<p id="explica"></p>
+<video id="video" controls playsinline muted preload="auto"></video>
+<ol class="saltos" id="saltos"></ol>
+<button type="button" class="boton otro" id="mas" hidden>Mirar el minuto siguiente</button>
+</section>
+
+<section class="texto">
+<h2>Un corte no es un engaño</h2>
+<p>Casi todos los vídeos de internet llevan cortes. La pregunta importante es otra: <b>¿qué falta entre una imagen y la siguiente?</b></p>
+<p><b>Mira el reloj, la luz y las sombras.</b> Si cambian de golpe, ha pasado tiempo.</p>
+<p><b>Mira las manos y los objetos.</b> Un vaso que se mueve solo o una persona que salta de sitio marcan un trozo quitado.</p>
+<p><b>Escucha la frase entera.</b> Si el salto cae en mitad de una frase, puede faltar una palabra que lo cambia todo.</p>
+<p><b>Busca los planos que tapan.</b> A veces se pone otra imagen encima para esconder un corte en lo que alguien dice.</p>
+</section>
+
+<section class="texto">
+<h2>Lo que no vemos</h2>
+<p><b>Lo hemos probado.</b> En 20 vídeos cortos sin cortes no dio ningún aviso falso. En otros 20 quitamos un trozo a propósito: encontró 15 y se le escaparon 5. Es una prueba pequeña, así que con otros vídeos puede fallar más.</p>
+<p><b>Cortes suaves.</b> Si una imagen se funde poco a poco con la siguiente, se nos puede escapar. También un corte pequeño, si casi nada se mueve.</p>
+<p><b>Cambios dentro de la imagen.</b> Un objeto borrado, otra velocidad o un color distinto no son saltos.</p>
+<p><b>El sonido.</b> Aquí solo miramos la imagen. Para la voz, prueba <a href="audio-editado.html">¿Este audio está editado?</a></p>
+<p>Un flash o un golpe de la cámara también pueden parecer un corte.</p>
+</section>
+
+<section class="texto">
+<h2>Lo que más ayuda</h2>
+<ol class="pasos">
+<li><b>Busca el vídeo completo.</b> Muchas veces el engaño no está en lo que se ve, sino en lo que se quitó.</li>
+<li><b>Mira quién lo subió primero</b> y qué fecha tiene. Un vídeo real, pero viejo, también engaña.</li>
+<li><b>Pide el original</b> a quien lo grabó.</li>
+<li><b>Si es para un juicio,</b> no lo cortes ni lo conviertas. Guarda el archivo y habla con un abogado.</li>
+</ol>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>No hay saltos. ¿Está sin editar?</summary><p>No lo sabemos. Solo significa que no encontramos cambios bruscos en la parte que miramos.</p></details>
+<details><summary>¿Editado es lo mismo que hecho con IA?</summary><p>No. Un vídeo real puede tener muchos cortes, y uno de IA puede no tener ninguno. Para eso está <a href="video-ia.html">¿Este vídeo es IA?</a></p></details>
+<details><summary>¿Por qué va minuto a minuto?</summary><p>Porque tu dispositivo mira muchas imágenes por segundo. Así no se queda parado con vídeos largos.</p></details>
+<details><summary>No se abre mi vídeo</summary><p>Algunos navegadores no leen todos los formatos. Prueba con otro navegador o desde un ordenador.</p></details>
+<details><summary>¿Se guarda mi vídeo?</summary><p>No. Se abre en tu dispositivo y desaparece al cerrar la página.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="video-ia.html">¿Este vídeo es IA?</a>
+<a href="audio-editado.html">¿Este audio está editado?</a>
+<a href="foto-retocada.html">¿Esta foto está retocada?</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="video-editado.js"></script>
+<script src="analitica.js"></script>
+</body>
+</html>
