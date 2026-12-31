@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Cómo saber si un canal de YouTube es IA | EscudoIA</title>
+<meta name="description" content="Abre tres vídeos del canal, mira qué aviso llevan y descubre qué significa. Con la página oficial de YouTube para comprobar un enlace.">
+<link rel="canonical" href="https://escudoiapp.com/canal-youtube-ia.html">
+<meta property="og:title" content="¿Este canal de YouTube está hecho con IA?">
+<meta property="og:description" content="Abre tres vídeos del canal, mira qué aviso llevan y descubre qué significa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/canal-youtube-ia.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.panel h2{font-size:26px;line-height:1.1}
+.panel p{font-size:16px;color:#d5dce8}
+.video{margin:18px 0 0;padding:0;border:0;min-width:0}
+.video legend{padding:0;margin:0 0 8px;font-weight:700;color:var(--t)}
+.opciones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opciones button{min-height:60px;padding:8px;border:1.5px solid var(--l);border-radius:12px;background:var(--f);color:var(--t);font:600 15px/1.25 Inter,sans-serif;cursor:pointer}
+.opciones button[aria-pressed=true]{border-color:var(--v);color:var(--v)}
+#respuesta{margin-top:20px}
+#respuesta h3{margin:0 0 6px;font:700 23px/1.2 'Chakra Petch',sans-serif;color:var(--t)}
+.pasos{margin:0;padding-left:22px;color:var(--s)}.pasos li{margin:12px 0}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>¿Este canal de YouTube está hecho con IA?</h1>
+<p class="intro">Un solo vídeo no basta. Abre tres del mismo canal y mira qué aviso lleva cada uno.</p>
+
+<div class="panel">
+<h2>Mira tres vídeos</h2>
+<p>Abre la descripción entera y busca «Cómo se ha hecho este contenido». El aviso también puede salir sobre el vídeo o justo debajo.</p>
+<div id="videos"></div>
+<div id="respuesta" aria-live="polite"><p>Toca lo que veas en cada vídeo.</p></div>
+</div>
+
+<section class="texto">
+<h2>Comprueba el enlace en YouTube</h2>
+<p>YouTube tiene una página que busca marcas de IA en un vídeo. No es un detector general, pero ayuda.</p>
+<ol class="pasos">
+<li>Copia el enlace del vídeo o del Short.</li>
+<li>Abre <a href="https://www.youtube.com/verify-ai" rel="noopener">youtube.com/verify-ai</a> en el navegador, no en la aplicación. Está en inglés y pide entrar con tu cuenta de Google.</li>
+<li>Pega el enlace y pulsa Intro.</li>
+</ol>
+<p><b>Si encuentra algo,</b> es probable que el vídeo se hiciera o se cambiara con IA.</p>
+<p><b>Si no encuentra nada,</b> no significa que sea real. Solo ve las marcas de la IA de Google y las credenciales de contenido, y muchos vídeos no las llevan.</p>
+</section>
+
+<section class="texto">
+<h2>Pistas en el canal</h2>
+<p>Ninguna es una prueba. Si se juntan varias, sospecha.</p>
+<p><b>Todos los vídeos parecen el mismo.</b> Igual título, igual miniatura, igual orden, y solo cambia el tema.</p>
+<p><b>Sube muchísimo.</b> Varios vídeos largos al día son difíciles de hacer para una sola persona.</p>
+<p><b>La voz nunca cambia de ánimo</b> y dice mal nombres o siglas.</p>
+<p><b>Las imágenes no son de lo que cuenta.</b> Habla de un pueblo concreto y enseña uno cualquiera.</p>
+<p><b>No dice quién está detrás.</b> Mira la información del canal. Mucha gente real tampoco enseña la cara, así que sola no vale.</p>
+</section>
+
+<section class="texto">
+<h2>Usar IA no es engañar</h2>
+<p>Hay canales buenos que usan IA y lo dicen. Lo importante es si te avisan y si lo que cuentan es verdad.</p>
+<p><b>Si da noticias, consejos de salud o de dinero,</b> busca lo mismo en otro sitio de confianza. Un canal sin IA también puede mentir.</p>
+<p><b>YouTube obliga a avisar</b> cuando algo hecho con IA parece real. No hace falta avisar si la IA solo ayudó con el guion, el título o la miniatura.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>¿Quién pone el aviso «Creado con IA»?</summary><p>El creador al subir el vídeo, o YouTube cuando detecta IA. YouTube puede equivocarse, y entonces el creador casi siempre puede corregirlo.</p></details>
+<details><summary>¿Qué significa «Grabado con una cámara»?</summary><p>Que el vídeo trae datos de la cámara y que no se cambiaron ni la imagen ni el sonido. Casi ningún vídeo lo lleva: si falta, no pasa nada.</p></details>
+<details><summary>¿Un canal con mucha IA puede ganar dinero?</summary><p>Avisar de que se usa IA no lo impide. Lo que YouTube no deja cobrar son los vídeos hechos en masa, con la misma plantilla una y otra vez.</p></details>
+<details><summary>¿Puedo pegar aquí el enlace del canal?</summary><p>No. Si tienes el archivo de un vídeo, revísalo en <a href="video-ia.html">¿Este vídeo es IA?</a></p></details>
+<details><summary>¿Y si es un canal de música?</summary><p>Mira <a href="cancion-ia.html">¿Esta canción está hecha con IA?</a> Explica qué avisos hay en cada aplicación.</p></details>
+</section>
+
+<section class="texto">
+<p>Los avisos salen de la ayuda de YouTube: <a href="https://support.google.com/youtube/answer/15447836?hl=es" rel="noopener">qué significan</a>, <a href="https://support.google.com/youtube/answer/14328491?hl=es" rel="noopener">cuándo son obligatorios</a> y <a href="https://support.google.com/youtube/answer/18925258?hl=es" rel="noopener">cómo comprobar un vídeo</a>. La leímos el 31 de diciembre de 2026.</p>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="video-ia.html">¿Este vídeo es IA?</a>
+<a href="tiktok-ia.html">¿Este vídeo de TikTok es IA?</a>
+<a href="cancion-ia.html">¿Esta canción está hecha con IA?</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const OP = [['ia', '«Creado con IA»'], ['camara', '«Grabado con una cámara»'], ['nada', 'No pone nada']];
+  const visto = [null, null, null], caja = document.getElementById('respuesta');
+  const crea = (t, x) => { const e = document.createElement(t); if (x) e.textContent = x; return e; };
+
+  function resultado() {
+    const n = v => visto.filter(x => x === v).length, faltan = n(null), ia = n('ia'), cam = n('camara');
+    if (faltan) return ['', faltan === 1 ? 'Te falta un vídeo.' : 'Te faltan ' + faltan + ' vídeos.'];
+    if (ia === 3) return ['Este canal usa IA a menudo', 'Los tres vídeos lo avisan. Puede ser todo el vídeo, solo una parte o la música. El aviso lo pudo poner el canal o YouTube.'];
+    if (ia) return ['Usa IA en algunos vídeos', (ia === 1 ? 'Uno de los tres lo avisa.' : 'Dos de los tres lo avisan.') + (n('nada') ? ' Donde no pone nada, no lo sabemos: comprueba el enlace en la página de YouTube.' : ' El resto se grabó con cámara.')];
+    if (cam) return [cam === 3 ? 'Los tres se grabaron con cámara' : cam === 2 ? 'Dos se grabaron con cámara' : 'Uno se grabó con cámara', 'Es una señal buena para ' + (cam === 1 ? 'ese vídeo' : 'esos vídeos') + '. No dice nada del resto del canal.'];
+    return ['No lo sabemos todavía', 'Que no haya aviso no demuestra que sea real. Comprueba el enlace en la página de YouTube y mira las pistas de abajo.'];
+  }
+  function pinta() {
+    const [t, d] = resultado();
+    caja.replaceChildren(...(t ? [crea('h3', t)] : []), crea('p', d));
+  }
+  visto.forEach((_, i) => {
+    const f = crea('fieldset'), o = crea('div');
+    f.className = 'video'; o.className = 'opciones';
+    f.append(crea('legend', 'Vídeo ' + (i + 1)), o);
+    OP.forEach(([v, texto]) => {
+      const b = crea('button', texto);
+      b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => { visto[i] = v; [...o.children].forEach(x => x.setAttribute('aria-pressed', x === b)); pinta(); };
+      o.append(b);
+    });
+    document.getElementById('videos').append(f);
+  });
+})();
+</script>
+</body>
+</html>
