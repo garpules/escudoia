@@ -69,7 +69,7 @@ h1{font-size:clamp(84px,23vw,170px);line-height:.94;letter-spacing:-.03em}
 .casos button[aria-pressed=true]{background:var(--v);color:#06130b}
 .scan{position:absolute;left:0;right:0;top:0;height:90px;border-bottom:2px solid var(--v);background:linear-gradient(rgba(57,255,136,0),rgba(57,255,136,.22));animation:scan 3.6s linear infinite}
 @keyframes scan{from{transform:translateY(-120px)}to{transform:translateY(560px)}}
-.mashe{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.mashe a{padding:16px;border:1.5px solid var(--v);border-radius:14px;background:var(--f);color:var(--t);text-decoration:none}.mashe b{display:block;font-size:17px;line-height:1.3}.mashe span{color:var(--s);font-size:15px}
+.mashe{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.mashe a{padding:16px;border:1.5px solid var(--v);border-radius:14px;background:var(--f);color:var(--t);text-decoration:none}.mashe b{display:block;font-size:17px;line-height:1.3}.mashe span{color:var(--s);font-size:15px}.docs a{border-color:#ffc24d}.docs a:hover{color:#ffd98f}
 details{border-bottom:1px solid var(--l)}
 summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;font-weight:600;font-size:17px;cursor:pointer}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--v);font-size:24px}
@@ -107,7 +107,6 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 <input type="file" id="archivo" accept="image/*,.heic,.heif,.avif" hidden>
 <p class="nota" id="nota"></p>
 </div>
-<p id="pronto" hidden><b>Todavía no está abierto. Lo abrimos cuando acierte de verdad.</b></p>
 </div>
 </section>
 
@@ -133,26 +132,32 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 </section>
 
 <section style="padding-top:72px">
-<h2 style="margin-bottom:16px">Más herramientas</h2>
+<h2 style="margin-bottom:16px">Fotos, vídeos y canciones</h2>
 <div class="mashe">
-<a href="pdf-modificado.html"><b>¿Este PDF fue modificado?</b><span>Mira si se cambió y recupera lo de antes.</span></a>
-<a href="factura-falsa.html"><b>Cómo detectar una factura falsa</b><span>Mira la cuenta antes de pagar.</span></a>
-<a href="pdf-firmado.html"><b>¿Este PDF está firmado de verdad?</b><span>Firma digital o solo un dibujo.</span></a>
-<a href="comparar-pdf.html"><b>Comparar dos PDF</b><span>Mira qué cambió antes de firmar.</span></a>
-<a href="quitar-datos-pdf.html"><b>Quitar los datos ocultos de un PDF</b><span>Autor, fechas y lo que había antes.</span></a>
-<a href="quitar-datos-word.html"><b>Ver y quitar los datos ocultos de un Word</b><span>Autor, comentarios y texto borrado.</span></a>
-<a href="quitar-datos-excel.html"><b>Ver y quitar los datos ocultos de un Excel</b><span>Hojas escondidas, comentarios y nombres.</span></a>
 <a href="video-ia.html"><b>¿Este vídeo es IA?</b><span>Busca señales y míralo imagen a imagen.</span></a>
+<a href="cancion-ia.html"><b>¿Esta canción está hecha con IA?</b><span>Dónde mirarlo en Spotify y YouTube.</span></a>
 <a href="foto-de-internet.html"><b>¿Esta foto es de internet?</b><span>Descubre fotos robadas y perfiles falsos.</span></a>
 <a href="foto-retocada.html"><b>¿Esta foto está retocada?</b><span>Mira qué programa se usó y qué cambió.</span></a>
 <a href="fecha-de-una-foto.html"><b>¿Cuándo se hizo esta foto?</b><span>Mira el día y la hora, y si son de fiar.</span></a>
 <a href="ver-datos-foto.html"><b>Ver los datos ocultos de una foto</b><span>Dónde, cuándo y con qué se hizo.</span></a>
 <a href="quitar-datos-foto.html"><b>Quitar la ubicación y los metadatos de una foto</b><span>Gratis y sin perder calidad.</span></a>
 <a href="foto-whatsapp-metadatos.html"><b>¿WhatsApp borra la ubicación de tus fotos?</b><span>Lo probamos de tres maneras.</span></a>
-<a href="cancion-ia.html"><b>¿Esta canción está hecha con IA?</b><span>Dónde mirarlo en Spotify y YouTube.</span></a>
-<a href="curriculum-ia.html"><b>¿Este currículum está hecho con IA?</b><span>Busca frases de ChatGPT y otros restos.</span></a>
 <a href="demostrar-que-no-es-ia.html"><b>Es mío y dicen que es IA</b><span>Mira qué archivos lo demuestran.</span></a>
 <a href="reto.html"><b>Reto: ¿real o IA?</b><span>Mira si distingues la foto de verdad.</span></a>
+</div>
+</section>
+
+<section id="documentos" style="padding-top:64px">
+<h2 style="margin-bottom:16px">Documentos</h2>
+<div class="mashe docs">
+<a href="pdf-modificado.html"><b>¿Este PDF fue modificado?</b><span>Mira si se cambió y recupera lo de antes.</span></a>
+<a href="factura-falsa.html"><b>Cómo detectar una factura falsa</b><span>Mira la cuenta antes de pagar.</span></a>
+<a href="pdf-firmado.html"><b>¿Este PDF está firmado de verdad?</b><span>Firma digital o solo un dibujo.</span></a>
+<a href="comparar-pdf.html"><b>Comparar dos PDF</b><span>Mira qué cambió antes de firmar.</span></a>
+<a href="curriculum-ia.html"><b>¿Este currículum está hecho con IA?</b><span>Busca frases de ChatGPT y otros restos.</span></a>
+<a href="quitar-datos-pdf.html"><b>Quitar los datos ocultos de un PDF</b><span>Autor, fechas y lo que había antes.</span></a>
+<a href="quitar-datos-word.html"><b>Ver y quitar los datos ocultos de un Word</b><span>Autor, comentarios y texto borrado.</span></a>
+<a href="quitar-datos-excel.html"><b>Ver y quitar los datos ocultos de un Excel</b><span>Hojas escondidas, comentarios y nombres.</span></a>
 </div>
 </section>
 
@@ -162,7 +167,6 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 <details><summary>¿Qué miráis exactamente?</summary><p>Los datos que el archivo lleva dentro: el programa o la cámara que lo creó y las etiquetas que dejan muchos generadores de IA. También buscamos algunas pistas visibles, como el logo de Sora. En los vídeos puedes pedir además que un programa mire si la imagen parece de IA. No acierta siempre, y todavía no analizamos la voz, así que algo hecho con IA puede salir como «Sin pruebas suficientes».</p></details>
 <details><summary>¿Y si me llegó por WhatsApp?</summary><p>Al enviarlo, el archivo suele perder sus datos ocultos y queda menos que mirar. Si puedes, pide que te lo manden como documento. <a href="foto-whatsapp-metadatos.html">Mira qué se pierde</a>.</p></details>
 <details><summary>¿Editada es lo mismo que hecha con IA?</summary><p>No. Una persona puede retocar una foto real sin usar IA, y por eso lo separamos en dos resultados.</p></details>
-<details><summary>¿Cuándo abren texto y código?</summary><p>De uno en uno, cuando cada detector pase sus pruebas.</p></details>
 </section>
 </main>
 
@@ -186,9 +190,7 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 
   const T = [
     { n: 'Imágenes', s: 'Abierto', c: '#39FF88', on: '#103020', p: '#0c2016', d: 'Fotos, capturas y dibujos. Buscamos en los datos ocultos del archivo marcas de IA, programas de edición y rastro de cámara.', i: 'M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 8.5h.01' },
-    { n: 'Vídeo', s: 'Abierto', c: '#6fb1ff', on: '#13294a', p: '#0e1d35', d: 'Vídeos MP4, MOV y WebM. Buscamos en los datos ocultos del archivo marcas de IA, programas de edición y rastro de cámara. También buscamos logos visibles y, si quieres, un programa mira si la imagen parece de IA. Todavía no analizamos la voz.', i: 'M3 6h12v12H3zM15 10l6-3v10l-6-3' },
-    { n: 'Texto', s: 'Próximamente', c: '#ffc24d', on: '#3a2b0d', p: '#261d0b', d: 'Trabajos, artículos y mensajes. Señalaremos los párrafos sospechosos y explicaremos por qué.', i: 'M5 5h14M5 10h14M5 15h9M5 20h5' },
-    { n: 'Código', s: 'Próximamente', c: '#d3a1ff', on: '#2e1b47', p: '#1f1431', d: 'Buscaremos en un programa los patrones típicos de una IA.', i: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14' }
+    { n: 'Vídeo', s: 'Abierto', c: '#6fb1ff', on: '#13294a', p: '#0e1d35', d: 'Vídeos MP4, MOV y WebM. Buscamos en los datos ocultos del archivo marcas de IA, programas de edición y rastro de cámara. También buscamos logos visibles y, si quieres, un programa mira si la imagen parece de IA. Todavía no analizamos la voz.', i: 'M3 6h12v12H3zM15 10l6-3v10l-6-3' }
   ];
   T.forEach((t, i) => {
     const b = crea('button', '', 'tab');
@@ -208,8 +210,6 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
     $('panel').style.background = t.p;
     $('pt').textContent = t.n; $('pt').style.color = t.c; $('pd').textContent = t.d;
     const m = MEDIOS[i];
-    $('abierto').hidden = !m; $('pronto').hidden = !!m; $('pronto').style.color = t.c;
-    if (!m) return;
     actual = i; $('archivo').accept = m.acepta; $('nota').textContent = m.nota;
     if (!ocupado) $('elegir').textContent = m.elegir;
   }
