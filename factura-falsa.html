@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Cómo detectar una factura falsa antes de pagar | EscudoIA</title>
+<meta name="description" content="Compara la cuenta con la de una factura anterior y comprueba el IBAN, el NIF y las sumas. Gratis y sin subir la factura.">
+<link rel="canonical" href="https://escudoiapp.com/factura-falsa.html">
+<meta property="og:title" content="Cómo detectar una factura falsa">
+<meta property="og:description" content="Antes de pagar, mira si cambió la cuenta. Comprueba el IBAN, el NIF y las sumas sin subir la factura.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/factura-falsa.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.dos{display:grid;gap:12px}
+.dos .boton{overflow-wrap:anywhere}
+.dos .boton.falta{background:transparent;color:var(--v);border:1.5px solid var(--v);box-shadow:none}
+.lista{margin:16px 0;padding:0;list-style:none}
+.lista li{margin:12px 0;padding:14px 16px;border-radius:12px;background:var(--f);border-left:4px solid #5d6b80;overflow-wrap:anywhere}
+.lista b{display:block;margin-bottom:4px}
+.lista .bien{border-color:#3dff8b}.lista .mal{border-color:#ff5c72}.lista .ojo{border-color:#ffc83d}
+.lista .bien b{color:#8dffbd}.lista .mal b{color:#ffb3bd}.lista .ojo b{color:#ffd97a}
+.campos{display:grid;gap:14px;margin:16px 0}
+.campos label{display:block;font-weight:600}
+.campos small{font-weight:400;color:var(--s)}
+.campos input{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid #34425a;border-radius:10px;background:var(--f);color:inherit;font:inherit;font-size:17px}
+.campos input:focus{outline:2px solid var(--v);border-color:var(--v)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>Cómo detectar una factura falsa</h1>
+<p class="intro">El engaño más peligroso es una factura casi perfecta con otra cuenta para el pago. Compárala con una anterior antes de pagar.</p>
+
+<div class="panel" id="panel">
+<div class="dos">
+<button type="button" class="boton" id="elegir1">Elegir la factura (PDF)</button>
+<button type="button" class="boton falta" id="elegir2">Elegir una anterior del mismo proveedor</button>
+</div>
+<input type="file" id="archivo1" accept="application/pdf,.pdf" hidden>
+<input type="file" id="archivo2" accept="application/pdf,.pdf" hidden>
+<p id="estado" role="status">Las facturas no salen de tu dispositivo.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<p class="nota" id="nota"></p>
+<ul class="lista" id="lista"></ul>
+<p><b>Antes de pagar, llama.</b> Usa un teléfono que ya tuvieras, no el que viene en la factura ni en el correo.</p>
+</section>
+
+<section class="texto" id="mano">
+<h2>¿Está en papel o es una foto?</h2>
+<p>Escribe los datos y los comprobamos.</p>
+<div class="campos">
+<label>Cuenta de la factura (IBAN)<input id="cuenta" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ES00 0000 0000 0000 0000 0000"></label>
+<label>Cuenta de siempre <small>(si la tienes)</small><input id="antes" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+<label>NIF o CIF de quien cobra<input id="nif" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="B00000000"></label>
+</div>
+<ul class="lista" id="salida" aria-live="polite"></ul>
+</section>
+
+<section class="texto">
+<h2>¿Cuadran las sumas?</h2>
+<p>Copia los importes de la factura, en euros.</p>
+<div class="campos">
+<label>Base, sin impuestos<input id="base" inputmode="decimal" autocomplete="off" placeholder="1.000,00"></label>
+<label>IVA <small>(el importe, no el porcentaje)</small><input id="iva" inputmode="decimal" autocomplete="off" placeholder="210,00"></label>
+<label>Retención de IRPF <small>(si lleva)</small><input id="retencion" inputmode="decimal" autocomplete="off"></label>
+<label>Total<input id="total" inputmode="decimal" autocomplete="off" placeholder="1.210,00"></label>
+</div>
+<ul class="lista" id="suma" aria-live="polite"></ul>
+</section>
+
+<section class="texto">
+<h2>Qué mirar antes de pagar</h2>
+<p><b>Si la cuenta cambió.</b> Es la señal más importante. Quien engaña copia la factura de verdad y cambia el IBAN.</p>
+<p><b>Si el correo es el de siempre.</b> Mira la dirección letra por letra. Pero ojo: también pueden escribirte desde el correo verdadero si alguien entró en él.</p>
+<p><b>Si te meten prisa.</b> «Paga hoy», «hemos cambiado de banco» o «no llames» son motivos para parar.</p>
+<p><b>Si esperabas esa factura.</b> No pagues algo que no pediste, aunque el importe sea pequeño.</p>
+<p><b>Lo que avisa tu banco.</b> En las transferencias en euros, el banco <a href="https://clientebancario.bde.es/pcb/es/blog/nuevo-servicio-gratuito-de-verificacion-del-beneficiario-a-partir-del-9-de-octubre-de-2025-.html" rel="noopener">comprueba si el nombre coincide con la cuenta</a>. Escribe el nombre real de la empresa. Si no coincide, no sigas.</p>
+</section>
+
+<section class="texto">
+<h2>¿Lleva un código QR de Hacienda?</h2>
+<p>Algunas facturas llevan un QR y la frase «VERI*FACTU». Puedes cotejarlas en la <a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/consultas-informaticas/aplicaciones-moviles-aeat-ayuda-tecnica/gestiones-disponibles-app-agencia-tributaria/notificaciones-cotejo-documentos-electronicos.html" rel="noopener">aplicación de la Agencia Tributaria</a>, identificándote.</p>
+<p>Hazlo desde la aplicación oficial. Un QR falso puede llevarte a una web falsa. Y aunque la factura conste, comprueba la cuenta: el QR no dice a dónde pagar.</p>
+</section>
+
+<section class="texto">
+<h2>¿Ya has pagado?</h2>
+<p><b>1. Llama a tu banco ahora mismo.</b> Pide que intenten parar o recuperar la transferencia. Cuanto antes, mejor.</p>
+<p><b>2. Guarda todo.</b> La factura, los correos y el justificante. No borres nada.</p>
+<p><b>3. Denuncia</b> en la Policía o en la Guardia Civil.</p>
+<p><b>4. Pide ayuda en el 017</b>, el teléfono gratuito de INCIBE, si estás en España.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>La cuenta y el NIF están bien. ¿Es buena?</summary><p>No lo sabemos. Solo quiere decir que los números están bien escritos. Quien engaña usa una cuenta que existe. Por eso importa compararla con la de siempre y llamar.</p></details>
+<details><summary>La cuenta es de otro país. ¿Es un engaño?</summary><p>No siempre: hay empresas y bancos digitales con cuentas de otros países. Pero si antes era española y ahora no, llama antes de pagar.</p></details>
+<details><summary>¿Puede ser una factura hecha con IA?</summary><p>Sí, y puede quedar perfecta. Por eso no te fíes del aspecto: comprueba la cuenta y llama.</p></details>
+<details><summary>¿Y si la han retocado?</summary><p>Mira si el archivo guarda señales en <a href="pdf-modificado.html">¿Este PDF fue modificado?</a> Si dice que está firmada, <a href="pdf-firmado.html">comprueba la firma</a>.</p></details>
+<details><summary>¿Se quedan con mis facturas?</summary><p>No. Las lee tu propio navegador, en tu teléfono o en tu ordenador. Lo que escribes tampoco sale de ahí.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="pdf-modificado.html">¿Este PDF fue modificado?</a>
+<a href="pdf-firmado.html">¿Está firmado de verdad?</a>
+<a href="comparar-pdf.html">Comparar dos PDF</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="factura.js"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id), F = EscudoFactura, VACIO = 'Las facturas no salen de tu dispositivo.', MAXIMO = 60 * 1024 * 1024;
+  const li = (clase, t, d) => { const e = document.createElement('li'), b = document.createElement('b'); e.className = clase; b.textContent = t; e.append(b, d || ''); return e; };
+  const euros = c => (c / 100).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' }) + ' €';
+
+  function deCuenta(c) {
+    if (c.ok) return li('', 'Cuenta de ' + c.pais + ', bien escrita', c.bonito + '. Eso no dice de quién es.');
+    const m = { viejo: ['ojo', 'Es una cuenta española sin el principio del IBAN', 'Pide el IBAN completo, el que empieza por ES.'], tapado: ['ojo', 'La cuenta está tapada', 'Faltan números, así que no podemos comprobarla.'], pais: ['mal', 'El IBAN empieza por un país que no conocemos', 'Revisa las dos primeras letras.'],
+      largo: ['mal', c.sobra > 0 ? 'Al IBAN le sobran números' : 'Al IBAN le faltan números', c.bonito + '. Revisa si lo copiaste bien.'], control: ['mal', 'El IBAN está mal escrito', c.bonito + '. Sus números de control no cuadran. Revisa si lo copiaste bien.'] }[c.motivo] || ['mal', 'Eso no parece un IBAN', 'Empieza por dos letras del país y dos números.'];
+    return li(...m);
+  }
+  const deNif = n => n.ok ? li('', 'NIF ' + n.limpio + ', bien escrito', 'Es de una ' + n.tipo.replace(/^(ayuntamiento|organismo)/, 'entidad: $1') + '. Comprueba que el nombre sea el de quien cobra.') : n.motivo === 'control' ? li('mal', 'El NIF ' + n.limpio + ' está mal escrito', 'La letra o el último número no cuadra.') : li('ojo', 'No reconocemos ese NIF', 'Solo comprobamos los de España. Los de otros países tienen otra forma.');
+
+  const facturas = [null, null]; let turno = 0;
+  async function abre(f) { if (f.size > MAXIMO) return { estado: 'grande', cuentas: [], nifs: [] }; return F.leer(new Uint8Array(await f.arrayBuffer())); }
+  const problema = (r, cual) => ({ sintexto: ['ojo', cual + ' es una foto o un escaneo', 'No podemos leerla. Escribe los datos más abajo.'], protegido: ['ojo', cual + ' tiene contraseña', 'Guarda una copia sin contraseña y prueba con ella.'], no: ['ojo', cual + ' no se puede leer', 'No es un PDF o está dañado.'], grande: ['ojo', cual + ' es demasiado grande', 'El máximo son 60 MB.'] }[r.estado]);
+
+  function pinta(a, b) {
+    const l = []; let t, s = '', nivel = 0, igual = false;
+    const pa = problema(a, 'La factura'), pb = b && problema(b, 'La factura anterior');
+    if (pa) l.push(li(...pa)); if (pb) l.push(li(...pb));
+    if (!pa) {
+      const buenas = a.cuentas.filter(c => c.ok);
+      if (b && !pb) {
+        const antes = b.cuentas.filter(c => c.ok).map(c => c.limpio), nuevas = buenas.filter(c => !antes.includes(c.limpio));
+        if (!buenas.length || !antes.length) l.push(li('ojo', 'No podemos comparar las cuentas', 'En ' + (!buenas.length ? 'la factura' : 'la anterior') + ' no encontramos ningún IBAN bien escrito.'));
+        else if (nuevas.length) { nivel = 3; l.push(li('mal', 'La cuenta no es la misma', 'Antes: ' + b.cuentas.filter(c => c.ok).map(c => c.bonito).join(' o ') + '. Ahora: ' + nuevas.map(c => c.bonito + (c.codigo !== 'ES' ? ' (' + c.pais + ')' : '')).join(' o ') + '.')); }
+        else { igual = true; l.push(li('bien', 'La cuenta es la misma que en la anterior', buenas.map(c => c.bonito).join(' o ') + '.')); }
+        const na = a.nifs.filter(n => n.ok).map(n => n.limpio), nb = b.nifs.filter(n => n.ok).map(n => n.limpio), otros = na.filter(n => !nb.includes(n));
+        if (na.length && nb.length && otros.length) { nivel = Math.max(nivel, 2); l.push(li('ojo', 'Aparece un NIF que no estaba en la anterior', otros.join(', ') + '.')); }
+      } else buenas.forEach(c => l.push(deCuenta(c)));
+      const malas = a.cuentas.filter(c => !c.ok), nm = a.nifs.filter(n => !n.ok); if (malas.length || nm.length) nivel = Math.max(nivel, 2);
+      malas.forEach(c => l.push(deCuenta(c))); nm.forEach(n => l.push(deNif(n))); const bien = a.nifs.filter(n => n.ok); if (bien.length === 1) l.push(deNif(bien[0])); else if (bien.length) l.push(li('', 'NIF que aparecen, bien escritos', bien.slice(0, 6).map(n => n.limpio + ' (' + n.tipo + ')').join(', ') + '. Uno puede ser el tuyo. Comprueba que otro sea el de quien cobra.'));
+      if (!a.cuentas.length && !(b && !pb)) l.push(li('ojo', 'No encontramos ninguna cuenta', 'Si la ves en la factura, puede ser una imagen. Escríbela más abajo.'));
+      if (!a.nifs.length) l.push(li('ojo', 'No encontramos ningún NIF de España', 'Una factura española normal lo lleva. Si es de otro país, lleva otro número.'));
+    }
+    if (pa) t = 'No podemos leer la factura';
+    else if (nivel === 3) { t = 'No pagues todavía: cambió la cuenta'; s = 'Puede ser un cambio de verdad, pero es la señal más típica de este engaño.'; }
+    else if (nivel === 2) { t = 'Hay algo que no cuadra'; s = 'Puede ser un error. Acláralo antes de pagar.'; }
+    else if (igual) { t = 'La cuenta no ha cambiado'; s = 'Buena señal, siempre que la factura anterior fuera de verdad.'; }
+    else { t = 'Esto es lo que encontramos'; s = b ? '' : 'Lo que más ayuda es compararla con una anterior del mismo proveedor.'; }
+    $('titulo').textContent = t; $('nota').textContent = s; $('nota').hidden = !s; $('lista').replaceChildren(...l);
+    $('resultado').hidden = false; $('resultado').scrollIntoView({ behavior: 'instant' }); $('resultado').focus({ preventScroll: true });
+    return nivel;
+  }
+  async function pon(i, f) {
+    if (!f) return; const mio = ++turno; facturas[i] = f; $('elegir' + (i + 1)).textContent = (i ? 'Anterior: ' : 'Factura: ') + f.name;
+    $('resultado').hidden = true; if (!facturas[0]) { $('estado').textContent = 'Ahora elige la factura que quieres comprobar.'; return; }
+    $('estado').textContent = 'Leyendo…';
+    try {
+      const a = await abre(facturas[0]), b = facturas[1] && await abre(facturas[1]); if (mio !== turno) return;
+      const n = pinta(a, b); $('estado').textContent = VACIO; if (window.EscudoAnalitica) EscudoAnalitica.evento('factura', { resultado: a.estado !== 'ok' ? 'no' : n === 3 ? 'cuenta' : n ? 'ojo' : 'ok', compara: b ? 'si' : 'no' });
+    } catch (e) { console.error(e); if (mio === turno) $('estado').textContent = 'No hemos podido leerla. Recarga la página y prueba otra vez.'; }
+  }
+  [0, 1].forEach(i => { $('elegir' + (i + 1)).onclick = () => $('archivo' + (i + 1)).click(); $('archivo' + (i + 1)).onchange = e => { pon(i, e.target.files[0]); e.target.value = ''; }; });
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); pon(facturas[0] ? 1 : 0, e.dataTransfer.files[0]); });
+
+  function mano(fin) {
+    const l = [], c = F.iban($('cuenta').value), a = F.iban($('antes').value), n = F.nif($('nif').value), listo = (id, r, k) => fin || document.activeElement !== $(id) || r.ok || r.limpio.length >= k;
+    if (c.limpio && listo('cuenta', c, 24)) l.push(deCuenta(c));
+    if (a.limpio && !a.ok && listo('antes', a, 24)) l.push(li('ojo', 'La cuenta de siempre está mal escrita', 'Revísala para poder comparar.'));
+    if (c.ok && a.ok) l.unshift(c.limpio === a.limpio ? li('bien', 'Es la misma cuenta', 'No ha cambiado.') : li('mal', 'No es la misma cuenta', 'No pagues todavía. Llama a un teléfono que ya tuvieras.'));
+    if (n.limpio && listo('nif', n, 9)) l.push(deNif(n));
+    $('salida').replaceChildren(...l);
+  }
+  ['cuenta', 'antes', 'nif'].forEach(i => { $(i).oninput = () => mano(false); $(i).onchange = () => mano(true); });
+  function suma() {
+    const v = Object.fromEntries(['base', 'iva', 'retencion', 'total'].map(i => [i, $(i).value.trim()])), l = [];
+    const raro = Object.values(v).some(x => x && F.dinero(x) === null), r = v.base && v.iva && v.total ? F.sumas(v) : null;
+    if (raro) l.push(li('ojo', 'Hay un importe que no entendemos', 'Escríbelo así: 1.234,56'));
+    else if (r) {
+      l.push(r.ok ? li('bien', 'Las sumas cuadran', 'El total es ' + euros(r.debe) + '.') : li('mal', 'Las sumas no cuadran', 'Debería dar ' + euros(r.debe) + '. ' + (r.falta > 0 ? 'Te cobran ' + euros(r.falta) + ' de más.' : 'Hay ' + euros(-r.falta) + ' de menos.')));
+      if (!r.normal) l.push(li('ojo', 'El IVA sale al ' + String(r.tipo).replace('.', ',') + ' %', 'En España lo normal es 21, 10 o 4 %. Puede ser otra cosa si mezcla varios, lleva recargo o es de Canarias, Ceuta o Melilla.'));
+    }
+    $('suma').replaceChildren(...l);
+  }
+  ['base', 'iva', 'retencion', 'total'].forEach(i => { $(i).onchange = suma; $(i).oninput = () => { if ($('suma').children.length) suma(); }; });
+})();
+</script>
+</body>
+</html>
