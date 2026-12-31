@@ -58,3 +58,56 @@
   const v = lee();
   if (v === 'si') carga(); else if (v !== 'no') pregunta();
 })();
+
+/* Contador de personas (GoatCounter), sin cookies. La visita se manda una sola vez por página
+   y solo cuando alguien toca, desliza o escribe: un robot que solo abre la página no cuenta.
+   Para que no cuente un aparato: abrir escudoiapp.com/#no-contar. Para volver a contarlo: #si-contar. */
+(function () {
+  'use strict';
+  const CODIGO = 'escudoia'; // el nombre de la cuenta en goatcounter.com; vacío = contador apagado
+  const MARCA = 'escudoia-no-contar';
+  const publicada = /(^|\.)escudoiapp\.com$/.test(location.hostname);
+  const excluido = () => { try { return localStorage.getItem(MARCA) === '1'; } catch (e) { return false; } };
+
+  function aviso(texto) {
+    const a = document.createElement('div');
+    a.setAttribute('role', 'status');
+    a.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:10;max-width:560px;margin:0 auto;padding:16px;border-radius:14px;background:#39FF88;color:#07130c;font:600 16px/1.4 Inter,system-ui,sans-serif;text-align:center';
+    a.textContent = texto;
+    document.body.append(a);
+    setTimeout(() => a.remove(), 8000);
+  }
+
+  if (location.hash === '#no-contar' || location.hash === '#si-contar') {
+    const quitar = location.hash === '#no-contar';
+    try {
+      if (quitar) localStorage.setItem(MARCA, '1'); else localStorage.removeItem(MARCA);
+      aviso(quitar ? 'Listo: las visitas desde este navegador ya no se cuentan.' : 'Listo: las visitas desde este navegador se vuelven a contar.');
+    } catch (e) { aviso('Este navegador no deja guardar la elección.'); }
+  }
+
+  if (!CODIGO || !publicada || navigator.webdriver) return;
+
+  // De dónde viene: solo el nombre de la web, nunca la dirección completa.
+  function origen() {
+    try {
+      const u = new URL(document.referrer);
+      return /(^|\.)escudoiapp\.com$/.test(u.hostname) ? '' : u.protocol + '//' + u.host;
+    } catch (e) { return ''; }
+  }
+
+  const GESTOS = ['pointerdown', 'touchmove', 'wheel', 'keydown'];
+  function persona(e) {
+    if (!e.isTrusted) return;
+    GESTOS.forEach(t => removeEventListener(t, persona, true));
+    if (excluido()) return;
+    const datos = new URLSearchParams({
+      p: location.pathname.replace(/index\.html$/, ''),
+      t: document.title, r: origen(), s: screen.width,
+      rnd: Math.random().toString(36).slice(2, 7)
+    });
+    const url = 'https://' + CODIGO + '.goatcounter.com/count?' + datos;
+    if (!navigator.sendBeacon || !navigator.sendBeacon(url)) new Image().src = url;
+  }
+  GESTOS.forEach(t => addEventListener(t, persona, { capture: true, passive: true }));
+})();
