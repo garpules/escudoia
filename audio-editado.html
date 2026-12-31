@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Cómo saber si un audio está editado | EscudoIA</title>
+<meta name="description" content="Elige un audio, míralo dibujado y escúchalo despacio para buscar cortes. Gratis y sin subirlo a ningún sitio.">
+<link rel="canonical" href="https://escudoiapp.com/audio-editado.html">
+<meta property="og:title" content="¿Este audio está editado?">
+<meta property="og:description" content="Míralo dibujado y escúchalo despacio para buscar cortes. El audio no sale de tu dispositivo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/audio-editado.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+#resultado h3{margin:22px 0 6px;font:700 20px/1.2 'Chakra Petch',sans-serif;color:var(--v)}
+#resultado p{margin:0 0 10px;color:var(--s)}
+canvas{display:block;width:100%;border:1px solid var(--l);border-radius:12px;background:var(--f);cursor:pointer;touch-action:manipulation}
+#todo{height:90px}#cerca{height:170px}
+#tiempo{margin:12px 0 0!important;text-align:center;font-weight:600;color:var(--t)!important;font-variant-numeric:tabular-nums}
+.mandos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.mandos button{min-height:52px;border:1.5px solid var(--l);border-radius:12px;background:var(--f);color:var(--t);font:600 16px Inter,sans-serif;cursor:pointer}
+.mandos button[aria-pressed=true]{border-color:var(--v);color:var(--v)}
+.pasos{margin:0;padding-left:22px;color:var(--s)}.pasos li{margin:12px 0}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>¿Este audio está editado?</h1>
+<p class="intro">Aquí lo ves dibujado y lo escuchas despacio. Así se encuentran mejor los cortes. La respuesta no la da un programa: la buscas tú.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir un audio</button>
+<input type="file" id="archivo" accept="audio/*,video/mp4,.opus,.ogg,.m4a,.mp3,.wav,.aac,.flac" hidden>
+<p id="nota" role="status">El audio no sale de tu dispositivo. Usa el original si lo tienes.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<p id="programa"></p>
+<h3>El audio entero</h3>
+<p>Toca un punto para ir allí. Las partes altas son voz o ruido; las bajas, silencio.</p>
+<canvas id="todo" aria-label="Dibujo del audio entero"></canvas>
+<h3>De cerca</h3>
+<p>Son 3 segundos. La raya verde es donde estás.</p>
+<canvas id="cerca" aria-label="Dibujo de tres segundos del audio"></canvas>
+<p id="tiempo"></p>
+<div class="mandos">
+<button type="button" id="play">▶ Escuchar</button>
+<button type="button" id="lento" aria-pressed="false">Más despacio</button>
+<button type="button" id="atras">◀ 1 segundo</button>
+<button type="button" id="adelante">1 segundo ▶</button>
+</div>
+<audio id="audio" preload="auto"></audio>
+</section>
+
+<section class="texto">
+<h2>Qué buscar</h2>
+<p><b>El fondo cambia de golpe.</b> Se oye un coche, música o eco y, de repente, ya no. Es la pista más útil: la voz se puede cortar bien, el fondo cuesta más.</p>
+<p><b>Un silencio plano del todo.</b> En una habitación siempre hay algo de ruido. Si el dibujo queda como una línea recta en medio de la charla, míralo de cerca.</p>
+<p><b>Una palabra empieza o acaba cortada.</b> En el dibujo se ve como una pared, sin subida ni bajada.</p>
+<p><b>La voz salta.</b> Cambia el volumen, la distancia o el tono en mitad de una frase.</p>
+<p><b>Falta la respiración.</b> Muchas frases seguidas sin una sola pausa.</p>
+</section>
+
+<section class="texto">
+<h2>Cosas que parecen cortes y no lo son</h2>
+<p><b>WhatsApp y las llamadas</b> comprimen el sonido y pueden quitar el ruido cuando nadie habla. Eso también deja silencios planos.</p>
+<p><b>Pausar la grabación</b> y seguir después deja un salto, sin que nadie haya engañado.</p>
+<p><b>Limpiar el ruido o subir el volumen</b> es editar, pero no cambia lo que se dijo.</p>
+<p>Por eso, una sola pista no basta. Y un corte bien hecho puede no notarse.</p>
+</section>
+
+<section class="texto">
+<h2>Lo que más ayuda</h2>
+<ol class="pasos">
+<li><b>Pide el original</b> a quien lo grabó, desde su teléfono. Un audio reenviado pierde información.</li>
+<li><b>Pide el audio entero.</b> Lo que falta antes o después puede cambiarlo todo.</li>
+<li><b>Pregunta cuándo y dónde se grabó,</b> y si alguien más estaba allí.</li>
+<li><b>Si es para un juicio,</b> no lo cortes ni lo conviertas. Guarda el teléfono y el archivo, y habla con un abogado. Puede hacer falta un perito.</li>
+</ol>
+<p>Ni los peritos lo dan por seguro al cien por cien: <a href="https://www.swgde.org/15-a-001" rel="noopener">una guía que usan los laboratorios</a> les pide que no lo afirmen así.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>¿Me decís si está editado?</summary><p>No. Te lo enseñamos para que lo mires. Un programa que diga «editado» se equivoca con facilidad, y eso puede hacer daño a alguien.</p></details>
+<details><summary>¿Sabéis si la voz es de IA?</summary><p>Todavía no. Estamos probando un detector de voz. Mientras tanto, mira <a href="audio-whatsapp-falso.html">¿Este audio de WhatsApp es falso?</a></p></details>
+<details><summary>¿Cómo saco un audio de WhatsApp?</summary><p>Mantén pulsado el audio, toca Compartir y guárdalo en tus archivos. Después elígelo aquí.</p></details>
+<details><summary>No se abre mi audio</summary><p>Algunos navegadores no leen todos los formatos. Prueba con otro navegador o desde un ordenador. El límite es de 60 MB.</p></details>
+<details><summary>¿Se guarda mi audio?</summary><p>No. Se abre en tu dispositivo y desaparece al cerrar la página.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="audio-whatsapp-falso.html">¿Este audio de WhatsApp es falso?</a>
+<a href="cancion-ia.html">¿Esta canción está hecha con IA?</a>
+<a href="video-ia.html">¿Este vídeo es IA?</a>
+<a href="reto.html">Reto: ¿real o IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="audio-editado.js"></script>
+<script src="analitica.js"></script>
+</body>
+</html>
