@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Cómo saber si un logo es de IA: ponlo a prueba gratis | EscudoIA</title>
+<meta name="description" content="Elige tu logo: buscamos marcas de IA, miramos si el archivo es de los buenos y lo ves en pequeño, en gris y sobre fondo negro. Gratis y sin subirlo.">
+<link rel="canonical" href="https://escudoiapp.com/logo-ia.html">
+<meta property="og:title" content="¿Este logo está hecho con IA?">
+<meta property="og:description" content="Pon tu logo a prueba. Gratis y sin que salga de tu dispositivo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/logo-ia.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.pista{padding:16px 0;border-bottom:1px solid var(--l)}
+.pista h3{margin:0 0 4px;font:700 20px/1.2 'Chakra Petch',sans-serif;color:var(--v)}
+.pista p{margin:0;color:var(--s);overflow-wrap:anywhere}
+#mirar{padding-top:40px}#mirar h2{margin-bottom:8px}
+.vistas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vistas figure{margin:0}
+.vistas div{display:flex;align-items:center;justify-content:center;gap:18px;height:150px;padding:14px;border-radius:12px;background:#fff}
+.vistas .negro{background:#000;box-shadow:inset 0 0 0 1px #39435a}
+.vistas img{display:block;width:100%;height:100%;object-fit:contain}
+.vistas .gris img{filter:grayscale(1)}
+.vistas .peque img{flex:none;width:32px;height:32px}.vistas .peque img+img{width:16px;height:16px}
+.vistas figcaption{margin-top:6px;font-size:15px;color:var(--s)}
+@media(min-width:640px){.vistas{grid-template-columns:repeat(4,1fr)}}
+.puntos{list-style:none;margin:24px 0 0;padding:0}
+.puntos li{padding:18px 0;border-bottom:1px solid var(--l)}
+.puntos h3{margin:0 0 4px;font:700 20px/1.2 'Chakra Petch',sans-serif}
+.puntos p{margin:0 0 12px;color:var(--s)}
+.raro{min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid #5b6780;background:var(--f);color:var(--t);font:600 16px Inter,sans-serif;cursor:pointer}
+.raro[aria-pressed=true]{border-color:#ffb84d;background:#33230a;color:#ffd699}
+.cuenta{margin-top:24px;padding:20px;border-radius:18px;background:#0c2016}
+.cuenta h3{margin:0 0 6px;font:700 22px/1.2 'Chakra Petch',sans-serif}
+.cuenta p{margin:0;color:#d5dce8}
+.pasos{margin:0;padding-left:22px;color:var(--s)}.pasos li{margin:12px 0}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>¿Este logo está hecho con IA?</h1>
+<p class="intro">Elige el logo. Buscamos marcas de IA en el archivo y te enseñamos si aguanta en pequeño, en gris y sobre negro.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir un logo</button>
+<input type="file" id="archivo" accept="image/*,.svg,.heic,.heif,.avif" hidden>
+<p>El logo no sale de tu dispositivo. Mejor el archivo que te dieron que una captura.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<p class="nota" id="nota"></p>
+<div id="pistas"></div>
+
+<div id="mirar">
+<h2>Así se ve tu logo</h2>
+<p class="nota">Un buen logo se reconoce en los cuatro sitios, lo haya hecho quien lo haya hecho.</p>
+<div class="vistas">
+<figure><div><img alt="El logo sobre fondo blanco"></div><figcaption>Sobre blanco</figcaption></figure>
+<figure><div class="negro"><img alt="El logo sobre fondo negro"></div><figcaption>Sobre negro</figcaption></figure>
+<figure><div class="gris"><img alt="El logo en tonos grises"></div><figcaption>En gris</figcaption></figure>
+<figure><div class="peque"><img alt="El logo muy pequeño"><img alt="El logo como icono de una pestaña"></div><figcaption>Muy pequeño</figcaption></figure>
+</div>
+<ul class="puntos" id="puntos"></ul>
+<div class="cuenta" aria-live="polite"><h3 id="cuantos"></h3><p id="lectura"></p></div>
+</div>
+</section>
+
+<section class="texto">
+<h2>¿Es malo que sea de IA?</h2>
+<p>No por sí mismo. Importa si <b>pagaste por otra cosa</b>, si se parece al de otra empresa o si quieres que nadie más lo use.</p>
+<p><b>Registrarlo como marca:</b> la ley española pide que el logo sirva para <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2001-23093#a4" rel="noopener">distinguir tu empresa de las demás</a>. No habla de cómo se dibujó.</p>
+<p><b>Derechos de autor:</b> ahí cambia. Para la ley, el autor es <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a5" rel="noopener">una persona</a>. Si lo hizo todo una máquina, puede que no estés protegido por esa vía.</p>
+</section>
+
+<section class="texto">
+<h2>Si se lo encargaste a alguien</h2>
+<ol class="pasos">
+<li><b>Pregunta sin acusar:</b> «¿Has usado IA? ¿En qué parte?». Mucha gente la usa para las ideas y dibuja el final a mano.</li>
+<li><b>Pide las pruebas del camino:</b> bocetos, versiones descartadas y el archivo del programa con el que lo hizo.</li>
+<li><b>Pide un archivo vectorial</b> (SVG, AI, EPS o PDF). Se puede agrandar sin que se vea borroso.</li>
+<li><b>Pide por escrito que el logo es tuyo</b> y que lo puedes usar para vender.</li>
+<li><b>Si aún no has pagado,</b> acuerda todo esto antes de empezar.</li>
+</ol>
+</section>
+
+<section class="texto">
+<h2>Mira si se parece a otro</h2>
+<p>Esto conviene hacerlo siempre, sea de IA o no.</p>
+<ol class="pasos">
+<li><b>Búscalo como imagen.</b> Aquí te contamos <a href="foto-de-internet.html">cómo se busca una imagen en internet</a>.</li>
+<li><b>Busca el nombre en el registro</b> de la <a href="https://consultas2.oepm.es/LocalizadorWeb/" rel="noopener">Oficina Española de Patentes y Marcas</a>. Para Europa está <a href="https://www.tmdn.org/tmview/" rel="noopener">TMview</a>.</li>
+<li><b>No esperes a que te avisen.</b> Cuando pides una marca, la oficina <a href="https://wwwhatsnew.com/2026/11/13/logo-negocio-con-ia-registrar-marca-oepm-euipo/" rel="noopener">no la rechaza por parecerse a otra</a> si su dueño no se opone.</li>
+</ol>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>No sale ninguna marca de IA. ¿Lo hizo una persona?</summary><p>No se puede saber solo por eso. La marca se pierde al hacer una captura, al quitar el fondo o al guardarlo en otro formato.</p></details>
+<details><summary>Me lo dieron en SVG. ¿Es prueba de que es a mano?</summary><p>No. Hay programas que convierten una imagen en SVG, y también IA que lo hace directamente. Aun así, es el formato que te conviene tener.</p></details>
+<details><summary>¿Y si lo hice yo con una plantilla?</summary><p>Es normal y suele estar permitido. El riesgo es que otros usen la misma. Mira las condiciones del programa antes de registrarlo.</p></details>
+<details><summary>Mi logo es mío y dicen que es IA</summary><p>Guarda los bocetos y el archivo original. Te ayudamos a <a href="demostrar-que-no-es-ia.html">preparar la respuesta</a>.</p></details>
+<details><summary>¿Me podéis decir si puedo registrarlo?</summary><p>No. Esto es información general. Para tu caso, pregunta en la Oficina Española de Patentes y Marcas.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="dibujo-ia.html">¿Este dibujo es IA?</a>
+<a href="demostrar-que-no-es-ia.html">Es mío y dicen que es IA</a>
+<a href="foto-de-internet.html">¿Esta foto es de internet?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="detector.js?v=2"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const crea = (tag, texto) => { const e = document.createElement(tag); if (texto) e.textContent = texto; return e; };
+  const MAXIMO = 80 * 1024 * 1024;
+  const PUNTOS = [
+    ['Las letras', '¿Todas las letras iguales son iguales? Compara dos «a» o dos «e». En una tipografía de verdad son idénticas.'],
+    ['Los cuadritos del fondo', 'Si detrás se ven cuadros grises y blancos sobre cualquier color, el fondo no es transparente: están pintados.'],
+    ['Lo que debería ser igual', 'Mira los dos lados, las puntas de una estrella o las hojas. ¿Alguna es distinta sin motivo?'],
+    ['Los detalles pequeños', 'Líneas que no llegan, formas que se funden o adornos que no se sabe qué son.'],
+    ['En pequeño', 'Mira el icono de arriba. ¿Se reconoce o es una mancha?']
+  ];
+  const fotos = [...document.querySelectorAll('.vistas img')];
+  let url = '', turno = 0;
+
+  const botones = PUNTOS.map(([t, d]) => {
+    const li = crea('li'), b = crea('button', 'Lo veo mal');
+    b.type = 'button'; b.className = 'raro'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Lo veo mal: ' + t.toLowerCase());
+    b.onclick = () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); cuenta(); };
+    li.append(crea('h3', t), crea('p', d), b); $('puntos').append(li); return b;
+  });
+  function cuenta() {
+    const n = botones.filter(b => b.getAttribute('aria-pressed') === 'true').length;
+    $('cuantos').textContent = n ? 'Has marcado ' + n + (n === 1 ? ' cosa' : ' cosas') : 'No has marcado nada';
+    $('lectura').textContent = !n ? 'Buena señal para usarlo. No dice quién lo hizo: la IA también puede hacer logos limpios.'
+      : n < 3 ? 'Pide que lo arreglen. Una persona también puede tener estos despistes.'
+      : 'Conviene rehacerlo o arreglarlo antes de imprimir nada. No demuestra que sea de IA: pregunta cómo se hizo.';
+  }
+
+  /* SVG: se lee como texto. Nunca se mete en la página, solo se enseña como imagen. */
+  function leeSvg(t) {
+    const pistas = [], p = (t1, d) => pistas.push({ t: t1, d });
+    const limpio = t.replace(/(?:xlink:)?href\s*=\s*["']data:[^"']*["']/gi, '');
+    const ia = /trainedAlgorithmicMedia/i.test(limpio), nombra = !ia && (/recraft|midjourney|dall-?e\b|stable diffusion/i.exec(limpio) || [])[0];
+    if (ia) p('Etiqueta de origen', 'Los datos del archivo dicen que se creó o se cambió con IA.');
+    if (nombra) p('Sale el nombre de un programa de IA', 'En el texto del archivo pone «' + nombra + '». Pregunta a quien te lo dio si lo usó.');
+    const formas = (t.match(/<(path|rect|circle|ellipse|polygon|polyline|line|text|use)\b/gi) || []).length;
+    const dentro = /<image\b/i.test(t);
+    if (dentro && formas < 3) p('Es una imagen metida en un SVG', 'Parece vectorial, pero dentro lleva una foto normal. Al agrandarlo se verá borroso. Pide el vectorial de verdad.');
+    else {
+      p('Es vectorial', 'Está hecho de líneas y formas. Se puede agrandar todo lo que quieras sin que se vea borroso.' + (dentro ? ' Ojo: una parte es una imagen normal, y esa sí se verá borrosa.' : ''));
+      if (formas > 300) p('Tiene ' + formas.toLocaleString('es') + ' piezas', 'Son muchas para un logo. Suele pasar cuando un programa convierte una imagen en dibujo. Será difícil de cambiar.');
+    }
+    if (/<text\b/i.test(t)) p('Las letras son texto', 'Si otra persona no tiene esa tipografía, las verá distintas. Pide una versión con las letras convertidas en dibujo.');
+    const q = [[/Adobe Illustrator/i, 'Adobe Illustrator'], [/inkscape/i, 'Inkscape'], [/figma/i, 'Figma'], [/canva/i, 'Canva'], [/CorelDRAW/i, 'CorelDRAW'], [/sketch/i, 'Sketch'], [/affinity|serif\.com/i, 'Affinity']].find(x => x[0].test(t.slice(0, 4000)));
+    if (q) p('Programa usado', 'El archivo nombra ' + q[1] + '. No dice si la idea salió de una IA.');
+    return { ia, nombra, pistas };
+  }
+
+  /* Imagen normal: tamaño, fondo y cantidad de tonos. */
+  function leeImagen(img, formato) {
+    const pistas = [], W = img.naturalWidth, H = img.naturalHeight;
+    const c = document.createElement('canvas'), k = Math.min(1, 300 / Math.max(W, H));
+    c.width = Math.max(1, Math.round(W * k)); c.height = Math.max(1, Math.round(H * k));
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, c.width, c.height);
+    const p = x.getImageData(0, 0, c.width, c.height).data, tonos = {}; let claros = 0, n = 0;
+    for (let i = 0; i < p.length; i += 4) {
+      if (p[i + 3] < 128) { claros++; continue; }
+      const q = (p[i] >> 5) + ',' + (p[i + 1] >> 5) + ',' + (p[i + 2] >> 5); tonos[q] = (tonos[q] || 0) + 1; n++;
+    }
+    const grande = Math.max(W, H);
+    pistas.push({ t: 'No es vectorial', d: 'Está hecho de puntitos, como una foto. Es un ' + (formato || 'archivo de imagen') + ' de ' + W + ' × ' + H + ' puntos. ' + (grande < 1000 ? 'Es pequeña: en un cartel se verá borrosa.' : 'Sirve para la web. Para un cartel grande o una camiseta, pide el vectorial.') });
+    pistas.push(claros > p.length / 4 * .02 ? { t: 'El fondo es transparente', d: 'Puedes ponerlo encima de cualquier color.' } : { t: 'El fondo no es transparente', d: 'Encima de otro color se verá el recuadro. Pide una versión con el fondo transparente.' });
+    const m = Object.values(tonos).filter(v => v > n * .004).length;
+    if (m > 20) pistas.push({ t: 'Tiene muchos tonos', d: 'Al bordarlo, grabarlo o hacer un sello se perderán. Pide también una versión de uno o dos colores.' });
+    return pistas;
+  }
+
+  async function mira(f) {
+    if (!f) return;
+    const mio = ++turno, grande = f.size > MAXIMO;
+    $('elegir').disabled = true; $('elegir').textContent = 'Mirando…';
+    let ia = false, nombra = '', limite = '', pistas = [], tipo = 'error', formato = '';
+    try {
+      if (!grande) {
+        const bytes = new Uint8Array(await f.arrayBuffer());
+        const inicio = new TextDecoder().decode(bytes.subarray(0, 4000));
+        if (/<svg[\s>]/i.test(inicio) || (/\.svg$/i.test(f.name) && /<svg[\s>]/i.test(new TextDecoder().decode(bytes)))) {
+          tipo = 'svg'; const r = leeSvg(new TextDecoder().decode(bytes)); ia = r.ia; nombra = r.nombra; pistas = r.pistas;
+          limite = 'Es lo que pone en el archivo. No dice si una persona lo cambió después.';
+        } else {
+          const r = await EscudoDetector.analizar(bytes, f.name);
+          if (r.tipo !== 'error') {
+            tipo = 'imagen'; formato = r.formato; ia = r.tipo === 'ia'; limite = r.limite;
+            pistas = r.pruebas.filter(p => !/^(Sin |Qué puedes|Datos de cámara|Origen en una cámara)/.test(p.t)).map(p => p.t !== 'Programa de edición' ? p : { t: 'Programa usado', d: p.d.replace(/ No sabemos qué se cambió.*/, ' Eso no dice si la idea salió de una IA.') });
+            if (r.pruebas.some(p => /^(Datos de cámara|Origen en una cámara)/.test(p.t))) pistas.push({ t: 'Es una foto del logo', d: 'Pide el archivo original: una foto no sirve para imprimir.' });
+          }
+        }
+      }
+    } catch (e) { console.error(e); tipo = 'error'; }
+    let seVe = false;
+    if (tipo !== 'error') {
+      const nueva = URL.createObjectURL(tipo === 'svg' ? new Blob([f], { type: 'image/svg+xml' }) : f);
+      seVe = await new Promise(ok => { const i = new Image(); i.onload = () => { try { if (tipo === 'imagen') pistas.push(...leeImagen(i, formato)); } catch (e) { console.error(e); } ok(true); }; i.onerror = () => ok(false); i.src = nueva; });
+      if (mio !== turno) return URL.revokeObjectURL(nueva);
+      if (url) URL.revokeObjectURL(url); url = nueva;
+      if (seVe) fotos.forEach(i => { i.src = nueva; });
+      else if (tipo === 'svg') { tipo = 'error'; pistas = []; ia = false; nombra = ''; }
+    }
+    if (mio !== turno) return;
+    $('elegir').disabled = false; $('elegir').textContent = 'Elegir otro logo';
+    $('titulo').textContent = tipo === 'error' ? 'No hemos podido leer este archivo' : ia ? 'El archivo dice que se usó IA' : nombra ? 'El archivo nombra un programa de IA' : 'El archivo no dice que sea IA';
+    $('nota').textContent = grande ? 'Es demasiado grande: el máximo son 80 MB.' : tipo === 'error' ? 'Prueba con un SVG, PNG, JPG o WebP. Los archivos AI, EPS y PDF no los leemos.'
+      : (ia || nombra ? limite : 'No hemos encontrado marcas de IA, pero se pierden con facilidad. Esto no demuestra que lo hiciera una persona.') + (seVe ? '' : ' Este navegador no puede enseñar la imagen.');
+    $('pistas').replaceChildren(...pistas.map(p => { const d = crea('div'); d.className = 'pista'; d.append(crea('h3', p.t), crea('p', p.d)); return d; }));
+    $('mirar').hidden = !seVe;
+    botones.forEach(b => b.setAttribute('aria-pressed', 'false')); cuenta();
+    $('resultado').hidden = false;
+    $('resultado').scrollIntoView({ behavior: 'instant' });
+    $('resultado').focus({ preventScroll: true });
+    if (window.EscudoAnalitica) EscudoAnalitica.evento('logo', { resultado: ia ? 'ia' : tipo });
+  }
+
+  $('elegir').onclick = () => $('archivo').click();
+  $('archivo').onchange = e => { mira(e.target.files[0]); e.target.value = ''; };
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); mira(e.dataTransfer.files[0]); });
+})();
+</script>
+</body>
+</html>
