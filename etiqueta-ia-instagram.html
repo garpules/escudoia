@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Etiqueta de IA en Instagram y Facebook: cuándo ponerla y qué hacer | EscudoIA</title>
+<meta name="description" content="Mira si tu foto necesita la etiqueta «Contenido de IA», si lleva señales que la hacen salir sola y qué hacer si Instagram se equivoca con una foto real.">
+<link rel="canonical" href="https://escudoiapp.com/etiqueta-ia-instagram.html">
+<meta property="og:title" content="Etiqueta de IA en Instagram y Facebook">
+<meta property="og:description" content="Cuándo ponerla, por qué sale sola y qué hacer si se equivocan.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/etiqueta-ia-instagram.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.panel h2{font-size:24px;line-height:1.15;margin-bottom:12px}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.op{min-height:56px;padding:10px 14px;border-radius:10px;border:1.5px solid #5b6780;background:var(--f);color:var(--t);font:600 16px/1.3 Inter,sans-serif;text-align:left;cursor:pointer}
+.op[aria-pressed=true]{border-color:var(--v);box-shadow:inset 0 0 0 1px var(--v)}
+.lectura{margin-top:16px;padding:18px;border-radius:14px;background:#0a0e17}
+.lectura h3{margin:0 0 6px;font:700 22px/1.2 'Chakra Petch',sans-serif;color:var(--v)}.lectura.si h3{color:#ffb84d}
+.lectura p{margin:0 0 8px;color:#d5dce8}.lectura p:last-child{margin:0}
+.post{max-width:340px;margin:16px 0 4px;border:1px solid var(--l);border-radius:14px;background:#10151f;overflow:hidden}
+.post .alto{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:15px}
+.post .cara{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#39FF88,#1c613b)}
+.post .quien{flex:1;line-height:1.25}.post .quien b{display:block}.post .et{color:#ffb84d;font-weight:600}
+.post .foto{position:relative;height:150px;background:linear-gradient(#274a6b 0 55%,#2c5b3a 55%)}
+.post .sol{position:absolute;left:60%;top:26px;width:38px;height:38px;border-radius:50%;background:#ffd98a}
+.post .menu{position:absolute;right:10px;top:8px;padding:10px 14px;border-radius:10px;background:#0a0e17;border:1px solid #ffb84d;color:#ffb84d;font:600 15px Inter,sans-serif}
+.nota2{font-size:15px;color:var(--s)}
+.pasos{margin:0;padding-left:22px;color:var(--s)}.pasos li{margin:12px 0}
+.texto h3{margin:22px 0 4px;font:700 20px/1.2 'Chakra Petch',sans-serif;color:var(--v)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>La etiqueta de IA en Instagram y Facebook</h1>
+<p class="intro">Dice «Contenido de IA». A veces la pones tú y a veces sale sola. <b>Desde el 2 de diciembre de 2026</b>, lo que parece real, está hecho con IA y no lleva la etiqueta deja de recomendarse a gente nueva.</p>
+
+<div class="panel">
+<h2>¿Tienes que ponerla?</h2>
+<div class="ops" role="group" aria-label="Qué vas a publicar">
+<button type="button" class="op" data-q="real" aria-pressed="false">Una foto real, sin IA</button>
+<button type="button" class="op" data-q="retoque" aria-pressed="false">Una foto real con un retoque pequeño</button>
+<button type="button" class="op" data-q="cambio" aria-pressed="false">Una foto real con algo importante cambiado con IA</button>
+<button type="button" class="op" data-q="ia" aria-pressed="false">Algo hecho con IA que parece real</button>
+<button type="button" class="op" data-q="audio" aria-pressed="false">Una voz o una canción de IA</button>
+<button type="button" class="op" data-q="dibujo" aria-pressed="false">Un dibujo o una animación de IA</button>
+</div>
+<div id="respuesta" aria-live="polite"></div>
+</div>
+
+<section class="texto">
+<h2>Mira tu foto antes de subirla</h2>
+<p>Algunos programas guardan dentro de la foto una señal que dice «aquí se usó IA». Instagram la lee y pone la etiqueta. Búscala antes tú.</p>
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir una foto</button>
+<input type="file" id="archivo" accept="image/*,.heic,.heif,.avif" hidden>
+<p>La foto no sale de tu dispositivo. Elige el mismo archivo que vas a subir.</p>
+<p><button type="button" class="enlace" id="ejemplo">Probar con una imagen nuestra</button></p>
+</div>
+<div id="resultado" tabindex="-1" aria-live="polite"></div>
+</section>
+
+<section class="texto">
+<h2>Mi foto es real y dicen que es IA</h2>
+<ol class="pasos">
+<li><b>Mira qué te ha pasado.</b> Una cosa es que salga la etiqueta. Otra es un aviso de que tu publicación ya no se recomienda.</li>
+<li><b>Si te llegó el aviso, pide una revisión.</b> Está en el aviso o en el estado de tu perfil: «Solicitar una revisión». Si te dan la razón, vuelve a recomendarse sin etiqueta.</li>
+<li><b>Si solo sale la etiqueta,</b> Meta no explica en su ayuda cómo quitar una que puso sola. Lo más claro es contar en el texto qué hiciste: «Foto mía, solo quité una mancha con IA».</li>
+<li><b>Guarda la foto original,</b> tal como salió de la cámara. Te ayudamos a <a href="demostrar-que-no-es-ia.html">demostrar que es tuya</a>.</li>
+</ol>
+</section>
+
+<section class="texto">
+<h2>Cómo ponerla</h2>
+<h3>En Instagram, desde el móvil</h3>
+<p><b>Publicación o reel:</b> antes de compartir, activa «Agregar etiqueta de IA».</p>
+<p><b>Historia:</b> toca «Opciones», luego «Etiquetar IA» y actívala.</p>
+<h3>En Facebook, desde el ordenador</h3>
+<p><b>Publicación:</b> pulsa «Etiqueta de IA desactivada» y activa «Añadir etiqueta de IA».</p>
+<p><b>Reel o historia:</b> activa «Añadir etiqueta de IA» en el menú de la izquierda.</p>
+<p class="nota2">Las palabras pueden cambiar un poco según el país y la versión.</p>
+</section>
+
+<section class="texto">
+<h2>Si la ves en la foto de otro</h2>
+<p><b>Lleva la etiqueta:</b> se usó IA, pero no dice cuánto. Meta reconoce que a veces sale por un cambio pequeño. No acuses a nadie solo por eso.</p>
+<p><b>No la lleva:</b> no quiere decir que sea real. Hay programas que no dejan señal, y se puede borrar. Mira también los tres puntos de la publicación: ahí sale si solo se retocó con IA.</p>
+<p><b>Dice «Capturado con una cámara»:</b> es lo contrario, salió de una cámara. Por ahora solo la llevan las hechas con la cámara de Instagram.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>¿Me verá menos gente si la pongo?</summary><p>Instagram dice que no: la etiqueta no baja el alcance. Lo que lo baja es no ponerla cuando hace falta.</p></details>
+<details><summary>¿Qué pasa si no la pongo?</summary><p>Si lo detectan, tus seguidores lo siguen viendo, pero no se recomienda a otros. Si lo haces muchas veces, puede pasarle a toda tu cuenta. Se arregla poniendo la etiqueta.</p></details>
+<details><summary>¿Borro las señales de la foto para que no salga?</summary><p>No te lo aconsejamos. Si parece real y está hecha con IA, la etiqueta es obligatoria igual, y pueden detectarlo de otra manera.</p></details>
+<details><summary>Mi cuenta es de una persona hecha con IA</summary><p>Entonces hay que etiquetar la cuenta entera. En Instagram: «Editar perfil» y «Perfil generado con IA». En Facebook se hace con la página. Más en <a href="influencers-ia.html">Influencers de IA</a>.</p></details>
+<details><summary>¿Y los anuncios?</summary><p>Tienen otras normas. Esta página habla solo de publicaciones normales.</p></details>
+</section>
+
+<section class="texto">
+<p>Sacado de <a href="https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media/" rel="noopener">las normas de Meta</a>, <a href="https://creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content" rel="noopener">el anuncio de Instagram</a> y la ayuda de <a href="https://www.facebook.com/help/instagram/761121959519495" rel="noopener">Instagram</a> y <a href="https://www.facebook.com/help/7434563519957988" rel="noopener">Facebook</a>. Lo miramos el 1 de enero de 2027. EscudoIA no tiene relación con Meta.</p>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="ver-etiqueta-c2pa.html">Ver la etiqueta C2PA</a>
+<a href="que-es-synthid.html">Qué es SynthID</a>
+<a href="demostrar-que-no-es-ia.html">Es mío y dicen que es IA</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="detector.js?v=2"></script>
+<script src="etiqueta.js"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id), MAXIMO = 80 * 1024 * 1024;
+  const casos = [...document.querySelectorAll('[data-q]')];
+  let turno = 0;
+  const nodo = (t, clase, texto) => { const e = document.createElement(t); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; };
+
+  // Publicación dibujada: enseña dónde sale la etiqueta.
+  function publicacion(donde) {
+    const p = nodo('div', 'post'); p.setAttribute('role', 'img');
+    p.setAttribute('aria-label', donde === 'arriba' ? 'Publicación con la etiqueta Contenido de IA debajo del nombre' : 'Publicación sin etiqueta a la vista; Contenido de IA sale en el menú de los tres puntos');
+    const a = nodo('div', 'alto'), q = nodo('div', 'quien'), f = nodo('div', 'foto');
+    q.append(nodo('b', '', 'tu_cuenta')); if (donde === 'arriba') q.append(nodo('span', 'et', 'Contenido de IA'));
+    a.append(nodo('span', 'cara'), q, nodo('span', '', '•••')); f.append(nodo('span', 'sol'));
+    if (donde === 'menu') f.append(nodo('span', 'menu', 'Contenido de IA'));
+    p.append(a, f); return p;
+  }
+  function pinta(sitio, r) {
+    const c = nodo('div', 'lectura' + (r.ojo ? ' si' : '')); c.append(nodo('h3', '', r.t));
+    r.p.forEach(x => c.append(nodo('p', '', x)));
+    if (r.donde) c.append(publicacion(r.donde), nodo('p', 'nota2', r.donde === 'arriba' ? 'Así se ve, más o menos: a la vista de todos.' : 'Así se ve, más o menos: solo al tocar los tres puntos.'));
+    sitio.replaceChildren(c);
+  }
+
+  const RESPUESTAS = {
+    real: { t: 'No hace falta', p: ['Es tu foto y no usaste IA.', 'Si aun así te avisan, pide una revisión. Más abajo te contamos cómo.'] },
+    retoque: { t: 'No hace falta', p: ['Cambiar el color, desenfocar el fondo o usar un filtro de belleza no obliga a ponerla.', 'Si el programa usó IA, puede salir un aviso escondido en el menú.'], donde: 'menu' },
+    cambio: { t: 'Sí, ponla', ojo: 1, p: ['Por ejemplo, si alguien sale haciendo algo que no hizo, o al lado de quien no estaba.'], donde: 'arriba' },
+    ia: { t: 'Sí, ponla', ojo: 1, p: ['Si alguien puede creer que es una foto o un vídeo de verdad, es obligatoria.'], donde: 'arriba' },
+    audio: { t: 'Sí, ponla', ojo: 1, p: ['Meta la pide para voces que suenan reales y también para canciones hechas con IA.'], donde: 'arriba' },
+    dibujo: { t: 'No es obligatoria', p: ['Si se nota que es un dibujo, no tienes que ponerla.', 'Puede salir sola igualmente, si el programa dejó su señal.'] }
+  };
+  casos.forEach(b => { b.onclick = () => {
+    casos.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    pinta($('respuesta'), RESPUESTAS[b.dataset.q]);
+    if (window.EscudoAnalitica) EscudoAnalitica.evento('etiqueta_ia_caso', { resultado: b.dataset.q });
+  }; });
+
+  async function lee(f) {
+    if (f.size > MAXIMO) return { t: 'Es demasiado grande', ojo: 1, p: ['El máximo son 80 MB.'] };
+    const b = new Uint8Array(await f.arrayBuffer());
+    const d = await EscudoDetector.analizar(b, f.name);
+    if (d.tipo === 'error') return { t: 'No hemos podido abrir esta foto', ojo: 1, p: ['Prueba con una imagen JPG, PNG, WebP o HEIC.'] };
+    let e; try { e = await EscudoEtiqueta.leer(b); } catch (x) { console.error(x); e = { estado: 'rota' }; }
+    if (e.estado === 'si' && e.intacta === false) e = { estado: 'rota' };
+    const origen = d.pruebas.some(p => p.t === 'Etiqueta de origen'), programa = e.estado === 'si' && (e.firma.quien || e.programa);
+    const puso = programa ? 'La señal la puso «' + programa + '».' : '';
+    const suma = 'Si parece real y la cambiaste mucho con IA, ponla tú igualmente.';
+    // La ficha C2PA manda; si no habla de IA, se mira la etiqueta IPTC.
+    const clase = e.estado === 'si' && (e.dice === 'ia' || e.dice === 'parte') ? e.dice : origen ? (d.veredicto === 'Hecha con IA' ? 'ia' : 'parte') : '';
+    if (clase === 'ia') return { t: 'Lleva la señal: «hecha con IA»', ojo: 1, p: [puso, 'Lo normal es que la etiqueta salga sola.'].filter(Boolean), donde: 'arriba' };
+    if (clase === 'parte') return { t: 'Lleva la señal: «cambiada con IA»', ojo: 1, p: [puso, 'Lo normal es que el aviso salga solo en el menú. ' + suma].filter(Boolean), donde: 'menu' };
+    if (e.estado === 'rota') return { t: 'Lleva una señal rota o manipulada', ojo: 1, p: ['No se puede leer, y no sabemos qué hará Instagram con ella.', suma] };
+    if (d.tipo === 'ia') return { t: 'Guarda el rastro de un programa de IA', ojo: 1, p: ['No es la señal que Meta dice leer, así que la etiqueta puede salir o no.', 'Si parece real, ponla tú.'] };
+    return { t: 'No lleva la señal', p: ['Por este lado, la etiqueta no debería salir sola.', 'Esto no demuestra que sea real. Si la hiciste con IA y parece real, tienes que ponerla tú.'] };
+  }
+  async function mira(f) {
+    if (!f) return;
+    const mio = ++turno; $('elegir').disabled = true; $('elegir').textContent = 'Mirando…';
+    let r; try { r = await lee(f); } catch (e) { console.error(e); r = { t: 'No hemos podido abrir esta foto', ojo: 1, p: ['Prueba otra vez o con otra foto.'] }; }
+    if (mio !== turno) return;
+    $('elegir').disabled = false; $('elegir').textContent = 'Elegir otra foto';
+    pinta($('resultado'), r); $('resultado').scrollIntoView({ behavior: 'instant', block: 'nearest' }); $('resultado').focus({ preventScroll: true });
+  }
+  $('elegir').onclick = () => $('archivo').click();
+  $('archivo').onchange = e => { mira(e.target.files[0]); e.target.value = ''; };
+  $('ejemplo').onclick = async () => {
+    try { const r = await fetch('ejemplo-etiqueta.jpeg'); if (!r.ok) throw 0; mira(new File([await r.blob()], 'ejemplo.jpeg')); }
+    catch (e) { pinta($('resultado'), { t: 'No se ha podido cargar', ojo: 1, p: ['Mira tu conexión y prueba otra vez.'] }); }
+  };
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); mira(e.dataTransfer.files[0]); });
+})();
+</script>
+</body>
+</html>
