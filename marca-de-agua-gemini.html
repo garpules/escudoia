@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Marca de agua de Gemini: cómo verla en una imagen | EscudoIA</title>
+<meta name="description" content="La estrella de Gemini ya se puede quitar. Elige una imagen: ampliamos las esquinas, leemos su etiqueta escondida y te decimos cómo ver la marca invisible.">
+<link rel="canonical" href="https://escudoiapp.com/marca-de-agua-gemini.html">
+<meta property="og:title" content="La marca de agua de Gemini">
+<meta property="og:description" content="Busca la estrella, la etiqueta escondida y la marca invisible.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/marca-de-agua-gemini.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.paso{padding:22px 0;border-bottom:1px solid var(--l)}
+.paso h3{margin:0 0 6px;font:700 22px/1.2 'Chakra Petch',sans-serif;color:var(--v)}
+.paso p{margin:0 0 12px;color:var(--s);overflow-wrap:anywhere}.paso p:last-child{margin-bottom:0}
+.estrella{vertical-align:-5px}
+#lienzo{display:block;width:100%;max-width:420px;height:auto;margin:0 0 12px;border-radius:12px;background:#000}
+.fila{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.op{flex:1 1 130px;min-height:48px;padding:8px 14px;border-radius:10px;border:1.5px solid #5b6780;background:var(--f);color:var(--t);font:600 16px Inter,sans-serif;cursor:pointer}
+.op[aria-pressed=true]{border-color:var(--v);background:#0c2016}
+.lectura{padding:18px;border-radius:14px;background:#0c2016}.lectura h4{margin:0 0 6px;font:700 20px/1.2 'Chakra Petch',sans-serif}.lectura p{color:#d5dce8}
+.frase{margin:0 0 12px;padding:14px 16px;border-radius:12px;background:#0a0e17;color:var(--t);font-weight:600}
+.pasos{margin:0;padding-left:22px;color:var(--s)}.pasos li{margin:12px 0}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>La marca de agua de Gemini</h1>
+<p class="intro">Gemini, la IA de Google, marca lo que hace de tres maneras. Una es una estrella que se ve, y <b>desde agosto de 2026 se puede quitar</b>. Elige una imagen y te ayudamos a buscarlas.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir una imagen</button>
+<input type="file" id="archivo" accept="image/*,.heic,.heif,.avif" hidden>
+<p>La imagen no sale de tu dispositivo.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<p class="nota" id="nota"></p>
+
+<div class="paso"><h3>1. La etiqueta escondida</h3><p id="etiqueta"></p></div>
+
+<div class="paso" id="esquinas"><h3>2. La estrella</h3>
+<p>Busca una estrella de cuatro puntas como esta <svg class="estrella" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.9 6.3 4.7 10.1 11 11-6.3.9-10.1 4.7-11 11-.9-6.3-4.7-10.1-11-11 6.3-.9 10.1-4.7 11-11z" fill="#fff" fill-opacity=".85"/></svg> abajo a la derecha. Puede ser clara y casi transparente.</p>
+<canvas id="lienzo" width="840" height="840" role="img" aria-label="Esquina ampliada de la imagen"></canvas>
+<div class="fila" role="group" aria-label="Qué esquina mirar">
+<button type="button" class="op" data-e="1,1">Abajo, derecha</button>
+<button type="button" class="op" data-e="0,1">Abajo, izquierda</button>
+<button type="button" class="op" data-e="1,0">Arriba, derecha</button>
+<button type="button" class="op" data-e="0,0">Arriba, izquierda</button>
+<button type="button" class="op" id="contraste" aria-pressed="false">Más contraste</button>
+</div>
+<p><b style="color:var(--t)">¿La ves?</b></p>
+<div class="fila" role="group" aria-label="¿Ves la estrella?">
+<button type="button" class="op" data-r="si">Sí</button>
+<button type="button" class="op" data-r="no">No</button>
+</div>
+<div class="lectura" id="lectura" aria-live="polite" hidden><h4 id="lt"></h4><p id="ld"></p></div>
+</div>
+
+<div class="paso"><h3>3. La marca invisible</h3>
+<p>Se llama SynthID, no se ve y <b>aquí no la podemos leer</b>. Gemini sí puede: súbele la imagen y pregúntale esto:</p>
+<p class="frase" id="frase">¿Ha creado o editado esta imagen la IA de Google?</p>
+<div class="fila"><button type="button" class="op" id="copiar">Copiar la pregunta</button></div>
+<p>Necesitas una cuenta de Google. Ahí la imagen <b>sí sale de tu dispositivo</b>: no subas fotos privadas. <a href="https://support.google.com/gemini/answer/16722517?hl=es" rel="noopener">Cómo se hace, según Google</a>.</p></div>
+</section>
+
+<section class="texto">
+<h2>Las tres marcas</h2>
+<p><b>La estrella <svg class="estrella" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.9 6.3 4.7 10.1 11 11-6.3.9-10.1 4.7-11 11-.9-6.3-4.7-10.1-11-11 6.3-.9 10.1-4.7 11-11z" fill="#fff" fill-opacity=".85"/></svg>.</b> Se ve. Quien crea la imagen <a href="https://support.google.com/gemini/answer/17405358?hl=es" rel="noopener">la puede desactivar en los ajustes</a>. También se pierde al recortar.</p>
+<p><b>La etiqueta escondida.</b> Va dentro del archivo y dice que se usó IA. Se pierde con una captura. Puedes leerla entera en <a href="ver-etiqueta-c2pa.html">Ver la etiqueta C2PA</a>.</p>
+<p><b>La marca invisible.</b> Está en la propia imagen. Google dice que la lleva todo lo que se crea o se cambia con Gemini, aunque se quite la estrella.</p>
+</section>
+
+<section class="texto">
+<h2>Nuestra prueba</h2>
+<p>Miramos tres imágenes que hicimos con Gemini en diciembre de 2026. <b>Ninguna llevaba la estrella.</b> Las tres llevaban la etiqueta escondida.</p>
+<p>Por eso no basta con mirar la esquina.</p>
+</section>
+
+<section class="texto">
+<h2>Lo que te dirá Gemini</h2>
+<ol class="pasos">
+<li><b>Encuentra la marca:</b> la imagen se hizo con la IA de Google, entera o en parte. Puede ser una foto real con un cambio.</li>
+<li><b>No la encuentra:</b> puede ser real o de otra IA, como ChatGPT o Midjourney. Gemini solo reconoce la de Google.</li>
+<li><b>No lo tiene claro:</b> pasa con imágenes muy sencillas o con cambios muy pequeños.</li>
+</ol>
+<p>Gemini también da su opinión sobre la imagen. Fíate de si encontró la marca, no de lo que le parezca.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>¿Se puede quitar la estrella?</summary><p>Sí, de manera oficial: en Gemini, en Ajustes, está «Marca de agua de contenido multimedia». Solo vale para lo que crees después, y las otras dos marcas siguen ahí. En la India, Corea del Sur y Vietnam hace falta el plan más caro.</p></details>
+<details><summary>Hay webs que borran la estrella. ¿Las uso?</summary><p>No te hace falta: si la imagen es tuya, desactívala en los ajustes. Y quitarla para hacer pasar la imagen por una foto real es engañar.</p></details>
+<details><summary>Lleva la estrella. ¿Es seguro que es de Gemini?</summary><p>Casi siempre, pero cualquiera puede pegar una estrella encima de una foto real. Confírmalo con la etiqueta o preguntando a Gemini.</p></details>
+<details><summary>¿Y los vídeos y las canciones?</summary><p>Gemini también los marca. Para comprobarlos hay que subirlos a Gemini: un archivo de hasta 100 MB, vídeos de menos de 90 segundos y audios de menos de una hora.</p></details>
+<details><summary>¿Sirve una captura de pantalla?</summary><p>Para buscar la marca invisible, sí: recórtala para que se vea solo la imagen. Para la etiqueta escondida, no.</p></details>
+</section>
+
+<section class="texto">
+<p>Los datos salen de la ayuda de Google. Los miramos el 1 de enero de 2027. EscudoIA no tiene relación con Google.</p>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="ver-etiqueta-c2pa.html">Ver la etiqueta C2PA</a>
+<a href="imagenes-ia-reales.html">Imágenes de IA que parecen reales</a>
+<a href="foto-de-internet.html">¿Esta foto es de internet?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="etiqueta.js"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const MAXIMO = 80 * 1024 * 1024;
+  const esquinas = [...document.querySelectorAll('[data-e]')], respuestas = [...document.querySelectorAll('[data-r]')];
+  let url = '', img = null, turno = 0, lado = [1, 1], google = false, otra = false;
+
+  function pinta() {
+    if (!img) return;
+    const c = $('lienzo'), x = c.getContext('2d'), W = img.naturalWidth, H = img.naturalHeight, k = Math.max(1, Math.round(Math.min(W, H) * .25));
+    const fuerte = $('contraste').getAttribute('aria-pressed') === 'true';
+    x.clearRect(0, 0, c.width, c.height);
+    x.drawImage(img, lado[0] ? W - k : 0, lado[1] ? H - k : 0, k, k, 0, 0, c.width, c.height);
+    if (fuerte) {
+      // Se estira la luz de la zona para que se note una marca casi transparente.
+      const d = x.getImageData(0, 0, c.width, c.height), p = d.data, luz = new Uint32Array(256);
+      for (let i = 0; i < p.length; i += 4) luz[(p[i] * 3 + p[i + 1] * 6 + p[i + 2]) / 10 | 0]++;
+      const borde = (desde, paso) => { let n = 0, i = desde; while (i >= 0 && i < 256 && (n += luz[i]) < p.length / 4 * .01) i += paso; return i; };
+      const a = borde(0, 1), b = Math.max(a + 12, borde(255, -1));
+      for (let i = 0; i < p.length; i++) if (i % 4 !== 3) p[i] = (p[i] - a) * 255 / (b - a);
+      x.putImageData(d, 0, 0);
+    }
+    esquinas.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.e === lado.join(','))));
+  }
+  function responde(r) {
+    respuestas.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r === r)));
+    $('lectura').hidden = !r; if (!r) return;
+    const t = r === 'si'
+      ? google ? ['Las dos marcas coinciden', 'La estrella y la etiqueta señalan a la IA de Google.']
+        : ['Muy probablemente se hizo con Gemini', 'Alguien podría haber pegado la estrella. Confírmalo con el paso 3.']
+      : google ? ['No importa: la etiqueta ya lo dice', 'La estrella se puede quitar o recortar, pero la etiqueta señala a Google.']
+        : ['Que no esté no demuestra nada', 'Se puede desactivar o recortar' + (otra ? '. En esta imagen manda lo que dice la etiqueta.' : ', y otras IA no la ponen. Haz el paso 3.')];
+    $('lt').textContent = t[0]; $('ld').textContent = t[1];
+    if (window.EscudoAnalitica) EscudoAnalitica.evento('marca_gemini', { resultado: r });
+  }
+
+  async function mira(f) {
+    if (!f) return;
+    const mio = ++turno, grande = f.size > MAXIMO;
+    $('elegir').disabled = true; $('elegir').textContent = 'Mirando…';
+    let r = { estado: 'error' };
+    try { if (!grande) r = await EscudoEtiqueta.leer(new Uint8Array(await f.arrayBuffer())); } catch (e) { console.error(e); r = { estado: 'rota' }; }
+    const nueva = URL.createObjectURL(f);
+    const i = grande ? null : await new Promise(ok => { const x = new Image(); x.onload = () => ok(x.naturalWidth ? x : null); x.onerror = () => ok(null); x.src = nueva; });
+    if (mio !== turno) return URL.revokeObjectURL(nueva);
+    if (url) URL.revokeObjectURL(url); url = nueva; img = i;
+    $('elegir').disabled = false; $('elegir').textContent = 'Elegir otra imagen';
+    const ia = r.estado === 'si' && (r.dice === 'ia' || r.dice === 'parte'), bien = r.estado === 'si' && r.intacta !== false;
+    google = ia && bien && /google/i.test(r.firma.quien); otra = r.estado === 'si' && bien && !google;
+    const malo = grande || (!i && r.estado === 'error');
+    $('titulo').textContent = malo ? 'No hemos podido abrir esta imagen' : google ? (r.dice === 'ia' ? 'La etiqueta dice que la hizo la IA de Google' : 'La etiqueta dice que se usó la IA de Google') : r.estado === 'si' ? 'La etiqueta no señala a Gemini' : 'No lleva la etiqueta de Google';
+    $('nota').textContent = grande ? 'Es demasiado grande: el máximo son 80 MB.' : malo ? 'Prueba con una imagen JPG, PNG o WebP.' : google ? 'No hace falta ver la estrella. Aun así, puedes buscarla abajo.' : 'Falta mirar la estrella y la marca invisible.';
+    document.querySelectorAll('.paso').forEach(p => { p.hidden = malo; });
+    const quien = r.estado === 'si' && r.firma.quien ? '«' + r.firma.quien + '»' : 'alguien que no se identifica';
+    $('etiqueta').textContent = r.estado === 'rota' ? 'Lleva una etiqueta, pero está rota y no se puede leer.'
+      : r.estado !== 'si' ? 'No lleva. Es lo normal si pasó por un chat, una red social o una captura.'
+      : !bien ? 'Lleva una, pero está manipulada. No te fíes de lo que pone.'
+      : 'La puso ' + quien + ' y dice ' + ({ ia: 'que se hizo con IA', parte: 'que se usó IA', camara: 'que salió de una cámara', otro: 'cómo se hizo, sin hablar de IA' })[r.dice] + '.' + (r.imagen.estado === false ? ' Ojo: la imagen cambió después.' : '');
+    if (!malo) $('esquinas').hidden = !i;
+    lado = [1, 1]; $('contraste').setAttribute('aria-pressed', 'false'); responde(''); pinta();
+    $('resultado').hidden = false;
+    $('resultado').scrollIntoView({ behavior: 'instant' });
+    $('resultado').focus({ preventScroll: true });
+  }
+
+  esquinas.forEach(b => { b.onclick = () => { lado = b.dataset.e.split(',').map(Number); pinta(); }; });
+  respuestas.forEach(b => { b.onclick = () => responde(b.dataset.r); });
+  $('contraste').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); pinta(); };
+  $('copiar').onclick = async () => {
+    try { await navigator.clipboard.writeText($('frase').textContent); $('copiar').textContent = 'Copiada'; }
+    catch (e) { const s = getSelection(); s.selectAllChildren($('frase')); $('copiar').textContent = 'Seleccionada: cópiala tú'; }
+    setTimeout(() => { $('copiar').textContent = 'Copiar la pregunta'; }, 2500);
+  };
+  $('elegir').onclick = () => $('archivo').click();
+  $('archivo').onchange = e => { mira(e.target.files[0]); e.target.value = ''; };
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); mira(e.dataTransfer.files[0]); });
+})();
+</script>
+</body>
+</html>
