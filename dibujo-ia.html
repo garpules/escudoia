@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>¿Este dibujo es IA? Cómo saberlo mirándolo con lupa | EscudoIA</title>
+<meta name="description" content="Elige un dibujo: buscamos marcas de IA en el archivo y te damos una lupa para mirar ojos, pelo, manos y fondo. Gratis y sin subirlo.">
+<link rel="canonical" href="https://escudoiapp.com/dibujo-ia.html">
+<meta property="og:title" content="¿Este dibujo es IA?">
+<meta property="og:description" content="Míralo con lupa y busca marcas de IA. Gratis y sin que salga de tu dispositivo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/dibujo-ia.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.pista{padding:16px 0;border-bottom:1px solid var(--l)}
+.pista h3{margin:0 0 4px;font:700 20px/1.2 'Chakra Petch',sans-serif;color:var(--v)}
+.pista p{margin:0;color:var(--s);overflow-wrap:anywhere}
+#mirar{padding-top:40px}
+#mirar h2{margin-bottom:8px}
+.vista{display:grid;gap:14px;scroll-margin-top:12px}
+.lienzo{position:relative;justify-self:center;max-width:100%;border-radius:12px;overflow:hidden;cursor:crosshair}
+.lienzo img{display:block;max-width:100%;max-height:min(420px,42vh)}
+.marco{position:absolute;border:3px solid #39FF88;box-shadow:0 0 0 2px #06130b;border-radius:6px;pointer-events:none}
+#lupa{display:block;width:100%;max-width:min(420px,42vh);aspect-ratio:1;justify-self:center;border-radius:12px;background:#0a0e17}
+@media(min-width:700px){.vista{grid-template-columns:1fr 1fr;align-items:center}.lienzo img{max-height:420px}#lupa{max-width:420px}}
+.puntos{list-style:none;margin:24px 0 0;padding:0}
+.puntos li{padding:18px 0;border-bottom:1px solid var(--l)}
+.puntos h3{margin:0 0 4px;font:700 20px/1.2 'Chakra Petch',sans-serif}
+.puntos p{margin:0 0 12px;color:var(--s)}
+.raro{min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid #5b6780;background:var(--f);color:var(--t);font:600 16px Inter,sans-serif;cursor:pointer}
+.raro[aria-pressed=true]{border-color:#ffb84d;background:#33230a;color:#ffd699}
+.cuenta{margin-top:24px;padding:20px;border-radius:18px;background:#0c2016}
+.cuenta h3{margin:0 0 6px;font:700 22px/1.2 'Chakra Petch',sans-serif}
+.cuenta p{margin:0;color:#d5dce8}
+.pasos{margin:0;padding-left:22px;color:var(--s)}.pasos li{margin:12px 0}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>¿Este dibujo es IA?</h1>
+<p class="intro">Elige un dibujo. Buscamos marcas de IA en el archivo y te damos una lupa para mirarlo por partes.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir un dibujo</button>
+<input type="file" id="archivo" accept="image/*,.heic,.heif,.avif" hidden>
+<p>El dibujo no sale de tu dispositivo. Mejor el archivo original que una captura.</p>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<p class="nota" id="nota"></p>
+<div id="pistas"></div>
+
+<div id="mirar">
+<h2>Ahora míralo con lupa</h2>
+<p class="nota">Toca una parte del dibujo y la verás ampliada. Marca lo que te parezca raro.</p>
+<div class="vista">
+<div class="lienzo" id="lienzo" tabindex="0" role="group" aria-label="Tu dibujo. Toca una parte o mueve la lupa con las flechas del teclado."><img id="dibujo" alt="El dibujo que has elegido"><div class="marco" id="marco"></div></div>
+<canvas id="lupa" width="840" height="840" role="img" aria-label="Parte ampliada del dibujo"></canvas>
+</div>
+<ul class="puntos" id="puntos"></ul>
+<div class="cuenta" aria-live="polite"><h3 id="cuantos"></h3><p id="lectura"></p></div>
+</div>
+</section>
+
+<section class="texto">
+<h2>A ojo se falla mucho</h2>
+<p>En <a href="https://arxiv.org/html/2402.03214" rel="noopener">un estudio con 280 obras humanas y 350 imágenes de IA</a>, la gente corriente acertó 59 de cada 100. Casi como tirar una moneda.</p>
+<p>Los mejores artistas acertaron 83 de cada 100. Aun así, dijeron que era IA <b>una de cada cinco obras hechas por personas</b>.</p>
+<p>Por eso aquí no te damos un porcentaje. El estudio es de 2024, y la IA ha mejorado desde entonces.</p>
+</section>
+
+<section class="texto">
+<h2>Lo que más ayuda: preguntar</h2>
+<ol class="pasos">
+<li><b>Mira sus otros dibujos.</b> Un artista suele tener obras de hace años y se nota cómo ha ido cambiando.</li>
+<li><b>Pide el proceso.</b> El boceto, las capas o el archivo del programa con el que lo hizo.</li>
+<li><b>Si es un encargo, acuérdalo antes de pagar:</b> que te enseñe el boceto y un paso intermedio.</li>
+<li><b>Busca dónde salió primero.</b> Quien lo publica puede no ser quien lo hizo. Así se <a href="foto-de-internet.html">busca una imagen en internet</a>.</li>
+</ol>
+<p>Un vídeo del proceso ayuda, pero no basta: <a href="https://www.techradar.com/ai-platforms-assistants/a-real-artist-would-have-erased-and-redrawn-that-hand-at-least-six-times-chatgpt-can-now-fake-the-entire-process-of-drawing-a-picture-but-artists-arent-fooled" rel="noopener">la IA ya los imita</a>.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>No sale ninguna marca de IA. ¿Lo hizo una persona?</summary><p>No se puede saber solo por eso. Las marcas se pierden al hacer una captura o al cambiar el formato, y muchas redes sociales las quitan.</p></details>
+<details><summary>¿ChatGPT deja marca en sus dibujos?</summary><p>Sí. <a href="https://help.openai.com/en/articles/8912793" rel="noopener">OpenAI dice</a> que sus imágenes llevan dos: una ficha en el archivo y otra marca invisible en la imagen. Nosotros leemos la ficha. Para buscar las dos, OpenAI tiene <a href="https://openai.com/verify" rel="noopener">su propia página</a>, pero ahí la imagen sí se envía.</p></details>
+<details><summary>¿Hay programas que lo detecten solos?</summary><p>Los hay, y alguno acertó mucho en aquel estudio. Otros señalaron como IA más de la mitad de las obras humanas. No uses uno solo para acusar a nadie.</p></details>
+<details><summary>¿Y si lo dibujó una persona con ayuda de la IA?</summary><p>Pasa a menudo: la IA hace el fondo y la persona lo demás, o al revés. Mirando el dibujo no se puede separar. Pregunta qué parte hizo cada uno.</p></details>
+<details><summary>El dibujo es mío y dicen que es IA</summary><p>Reúne el boceto y el archivo con capas. Te ayudamos a <a href="demostrar-que-no-es-ia.html">preparar la respuesta</a>.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="demostrar-que-no-es-ia.html">Es mío y dicen que es IA</a>
+<a href="foto-de-internet.html">¿Esta foto es de internet?</a>
+<a href="juego-ia.html">¿Este juego está hecho con IA?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="detector.js?v=2"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const crea = (tag, texto) => { const e = document.createElement(tag); if (texto) e.textContent = texto; return e; };
+  const MAXIMO = 80 * 1024 * 1024;
+  const PUNTOS = [
+    ['Los ojos', 'El brillo de los dos ojos debería venir de la misma luz. Mira también si las pupilas son iguales.'],
+    ['El pelo', 'Sigue un mechón con la lupa. ¿Sale de la cabeza y acaba en algún sitio, o se funde con la ropa?'],
+    ['Las manos', 'Cuenta los dedos y mira cómo agarran las cosas. A muchas personas también les cuesta dibujarlas.'],
+    ['Los adornos', 'Botones, pendientes, encajes y correas. ¿Se entiende qué es cada cosa, o son manchas que lo parecen?'],
+    ['El material', 'Si parece acuarela, los colores deberían mezclarse con el agua. Si parece lápiz, el trazo debería notarse en todo el dibujo.'],
+    ['El fondo y la firma', 'Mira las cosas del fondo, las letras y la firma. ¿Se leen, o solo parecen letras?']
+  ];
+  const img = $('dibujo'), lienzo = $('lienzo'), marco = $('marco'), lupa = $('lupa');
+  let url = '', turno = 0, x = .5, y = .5;
+
+  const botones = PUNTOS.map(([t, d]) => {
+    const li = crea('li'), b = crea('button', 'Lo veo raro');
+    b.type = 'button'; b.className = 'raro'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Lo veo raro: ' + t.toLowerCase());
+    b.onclick = () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); cuenta(); };
+    li.append(crea('h3', t), crea('p', d), b); $('puntos').append(li); return b;
+  });
+
+  function cuenta() {
+    const n = botones.filter(b => b.getAttribute('aria-pressed') === 'true').length;
+    $('cuantos').textContent = n ? 'Has visto ' + n + (n === 1 ? ' cosa rara' : ' cosas raras') : 'No has marcado nada raro';
+    $('lectura').textContent = !n ? 'Eso no demuestra que lo hiciera una persona: la IA puede hacer dibujos sin fallos a la vista.'
+      : n < 3 ? 'Puede ser un despiste de quien lo dibujó. Las personas también se equivocan con las manos o la luz.'
+      : 'Es para preguntar, no para acusar. Pide el boceto o el archivo con capas antes de decir que es IA.';
+  }
+
+  /* La lupa enseña un cuadrado de la cuarta parte del lado corto. */
+  function amplia() {
+    const W = img.naturalWidth, H = img.naturalHeight; if (!W || !H) return;
+    const lado = Math.min(W, H) / 4;
+    const a = Math.min(Math.max(x * W - lado / 2, 0), W - lado), b = Math.min(Math.max(y * H - lado / 2, 0), H - lado);
+    const c = lupa.getContext('2d'); c.clearRect(0, 0, lupa.width, lupa.height);
+    c.imageSmoothingQuality = 'high'; c.drawImage(img, a, b, lado, lado, 0, 0, lupa.width, lupa.height);
+    marco.style.cssText = 'left:' + a / W * 100 + '%;top:' + b / H * 100 + '%;width:' + lado / W * 100 + '%;height:' + lado / H * 100 + '%';
+  }
+  const limita = v => Math.min(Math.max(v, 0), 1);
+  const lleva = e => { const r = img.getBoundingClientRect(); x = limita((e.clientX - r.left) / r.width); y = limita((e.clientY - r.top) / r.height); amplia(); };
+  // Con el dedo basta un toque, para que la página se siga pudiendo deslizar. Con el ratón también se arrastra.
+  lienzo.addEventListener('click', lleva);
+  lienzo.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && e.buttons === 1) lleva(e); });
+  lienzo.addEventListener('dragstart', e => e.preventDefault());
+  lienzo.addEventListener('keydown', e => {
+    const d = { ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, -.05], ArrowDown: [0, .05] }[e.key]; if (!d) return;
+    e.preventDefault(); x = limita(x + d[0]); y = limita(y + d[1]); amplia();
+  });
+
+  /* Lo que dice el archivo, contado para un dibujo y no para una foto. */
+  function lee(r) {
+    if (r.tipo === 'error') return ['No hemos podido leer este archivo', 'Prueba con una imagen JPG, PNG, WebP, HEIC o AVIF.', []];
+    const fuera = /^(Sin |Qué puedes|Datos de cámara|Origen en una cámara)/;
+    const pistas = r.pruebas.filter(p => !fuera.test(p.t)).map(p => p.t !== 'Programa de edición' ? p : { t: 'Programa usado', d: p.d.replace(/ No sabemos qué se cambió.*/, ' Mucha gente dibuja o retoca con programas así, y una imagen de IA también puede pasar por ellos.') });
+    if (r.tipo === 'ia') return ['El archivo dice que se usó IA', r.limite, pistas];
+    if (r.pruebas.some(p => /^(Datos de cámara|Origen en una cámara)/.test(p.t))) pistas.push({ t: 'Es una foto', d: 'Alguien fotografió algo con una cámara o un móvil. Eso no dice quién hizo el dibujo.' });
+    return ['El archivo no dice que sea IA', 'No hemos encontrado marcas de IA, pero se pierden con facilidad. Esto no demuestra que lo hiciera una persona.', pistas];
+  }
+
+  async function mira(f) {
+    if (!f) return;
+    const mio = ++turno;
+    $('elegir').disabled = true; $('elegir').textContent = 'Mirando…';
+    let r = { tipo: 'error' }, grande = f.size > MAXIMO;
+    try { if (!grande) r = await EscudoDetector.analizar(new Uint8Array(await f.arrayBuffer()), f.name); } catch (e) { console.error(e); }
+    let seVe = false;
+    if (r.tipo !== 'error') {
+      const nueva = URL.createObjectURL(f);
+      seVe = await new Promise(ok => { img.onload = () => ok(true); img.onerror = () => ok(false); img.src = nueva; });
+      if (url) URL.revokeObjectURL(url); url = nueva;
+    }
+    if (mio !== turno) return;
+    $('elegir').disabled = false; $('elegir').textContent = 'Elegir otro dibujo';
+    const [t, n, pistas] = lee(r);
+    $('titulo').textContent = t;
+    $('nota').textContent = grande ? 'Es demasiado grande: el máximo son 80 MB.' : n + (r.tipo !== 'error' && !seVe ? ' Este navegador no puede enseñar la imagen, así que no hay lupa. Prueba con una copia en JPG o PNG.' : '');
+    $('pistas').replaceChildren(...pistas.map(p => { const d = crea('div'); d.className = 'pista'; d.append(crea('h3', p.t), crea('p', p.d)); return d; }));
+    $('mirar').hidden = !seVe;
+    botones.forEach(b => b.setAttribute('aria-pressed', 'false')); cuenta();
+    $('resultado').hidden = false;
+    x = .5; y = .4; amplia();
+    $('resultado').scrollIntoView({ behavior: 'instant' });
+    $('resultado').focus({ preventScroll: true });
+    if (window.EscudoAnalitica) EscudoAnalitica.evento('dibujo', { resultado: r.tipo });
+  }
+
+  $('elegir').onclick = () => $('archivo').click();
+  $('archivo').onchange = e => { mira(e.target.files[0]); e.target.value = ''; };
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); mira(e.dataTransfer.files[0]); });
+})();
+</script>
+</body>
+</html>
