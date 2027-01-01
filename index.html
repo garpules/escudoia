@@ -70,6 +70,13 @@ h1{font-size:clamp(84px,23vw,170px);line-height:.94;letter-spacing:-.03em}
 .scan{position:absolute;left:0;right:0;top:0;height:90px;border-bottom:2px solid var(--v);background:linear-gradient(rgba(57,255,136,0),rgba(57,255,136,.22));animation:scan 3.6s linear infinite}
 @keyframes scan{from{transform:translateY(-120px)}to{transform:translateY(560px)}}
 .mashe{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.mashe a{padding:16px;border:1.5px solid var(--v);border-radius:14px;background:var(--f);color:var(--t);text-decoration:none}.mashe b{display:block;font-size:17px;line-height:1.3}.mashe span{color:var(--s);font-size:15px}.docs a{border-color:#ffc24d}.docs a:hover{color:#ffd98f}
+.pista{margin:10px 0 18px;color:var(--s)}
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.temas a{display:flex;align-items:center;gap:10px;min-height:68px;padding:10px 12px;border:1.5px solid var(--c);border-radius:14px;background:color-mix(in srgb,var(--c) 9%,var(--f));color:var(--t);text-decoration:none}
+.temas svg{flex-shrink:0;color:var(--c)}.temas b{display:block;font-size:15px;line-height:1.2}.temas small{display:block;font-size:13px;color:var(--c)}
+.temas a[aria-current]{background:var(--c);color:#070a11}.temas a[aria-current] :is(svg,small){color:#070a11}
+.grupo{padding-top:52px;scroll-margin-top:0}.grupo h2{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:var(--c);font-size:28px}.grupo h2 svg{flex-shrink:0;width:30px;height:30px}
+.grupo .mashe a{border-color:color-mix(in srgb,var(--c) 45%,var(--f));border-left:5px solid var(--c)}.grupo .mashe a:hover{border-color:var(--c);color:var(--t)}
 details{border-bottom:1px solid var(--l)}
 summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;font-weight:600;font-size:17px;cursor:pointer}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--v);font-size:24px}
@@ -131,8 +138,37 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 </div>
 </section>
 
-<section style="padding-top:72px">
-<h2 style="margin-bottom:16px">Fotos, vídeos y canciones</h2>
+<section id="temas" style="padding-top:72px">
+<h2>¿Qué quieres comprobar?</h2>
+<p class="pista">Cada tema tiene su color. Toca uno para ver solo sus páginas.</p>
+<div class="temas">
+<a href="#fotos" data-tema="fotos" style="--c:#39FF88"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l6-5 4 3 3-2 4 3"/></svg><span><b>Fotos e imágenes</b><small>10 páginas</small></span></a>
+<a href="#videos" data-tema="videos" style="--c:#6fb1ff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span><b>Vídeos</b><small>7 páginas</small></span></a>
+<a href="#voz" data-tema="voz" style="--c:#c58bff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg><span><b>Voz y música</b><small>4 páginas</small></span></a>
+<a href="#estafas" data-tema="estafas" style="--c:#ff8080"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.2"/></svg><span><b>Estafas y perfiles falsos</b><small>10 páginas</small></span></a>
+<a href="#documentos" data-tema="documentos" style="--c:#ffc24d"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><b>Documentos</b><small>8 páginas</small></span></a>
+<a href="#marcas" data-tema="marcas" style="--c:#45e0e0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg><span><b>Etiquetas de IA</b><small>5 páginas</small></span></a>
+<a href="#juegos" data-tema="juegos" style="--c:#ff8ad8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4M15.5 11v.2M17.5 13v.2"/></svg><span><b>Juegos</b><small>2 páginas</small></span></a>
+</div>
+<button type="button" class="enlace" id="todos" hidden>Ver todos los temas</button>
+</section>
+<section class="grupo" id="fotos" style="--c:#39FF88">
+<h2><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l6-5 4 3 3-2 4 3"/></svg>Fotos e imágenes</h2>
+<div class="mashe">
+<a href="foto-de-internet.html"><b>¿Esta foto es de internet?</b><span>Descubre fotos robadas y perfiles falsos.</span></a>
+<a href="foto-retocada.html"><b>¿Esta foto está retocada?</b><span>Mira qué programa se usó y qué cambió.</span></a>
+<a href="imagenes-ia-reales.html"><b>Imágenes de IA que parecen reales</b><span>Ocho casos famosos. ¿Aciertas cuáles son?</span></a>
+<a href="dibujo-ia.html"><b>¿Este dibujo es IA?</b><span>Míralo con lupa y busca marcas de IA.</span></a>
+<a href="logo-ia.html"><b>¿Este logo está hecho con IA?</b><span>Busca marcas de IA y míralo en pequeño y sobre negro.</span></a>
+<a href="esta-persona-no-existe.html"><b>¿Esta persona existe?</b><span>Haz la prueba de los ojos con su foto.</span></a>
+<a href="fecha-de-una-foto.html"><b>¿Cuándo se hizo esta foto?</b><span>Mira el día y la hora, y si son de fiar.</span></a>
+<a href="ver-datos-foto.html"><b>Ver los datos ocultos de una foto</b><span>Dónde, cuándo y con qué se hizo.</span></a>
+<a href="quitar-datos-foto.html"><b>Quitar la ubicación y los metadatos de una foto</b><span>Gratis y sin perder calidad.</span></a>
+<a href="foto-whatsapp-metadatos.html"><b>¿WhatsApp borra la ubicación de tus fotos?</b><span>Lo probamos de tres maneras.</span></a>
+</div>
+</section>
+<section class="grupo" id="videos" style="--c:#6fb1ff">
+<h2><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Vídeos</h2>
 <div class="mashe">
 <a href="video-ia.html"><b>¿Este vídeo es IA?</b><span>Busca señales y míralo imagen a imagen.</span></a>
 <a href="videos-ia-reales.html"><b>Vídeos de IA que parecen reales</b><span>Di cómo es el tuyo y mira en qué fijarte.</span></a>
@@ -140,44 +176,36 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 <a href="canal-youtube-ia.html"><b>¿Este canal de YouTube está hecho con IA?</b><span>Mira qué aviso llevan tres vídeos.</span></a>
 <a href="video-editado.html"><b>¿Este vídeo está editado?</b><span>Busca los cortes y mira el antes y el después.</span></a>
 <a href="videollamada-falsa.html"><b>¿Esta videollamada es falsa?</b><span>Pide un gesto al azar y mira si falla.</span></a>
-<a href="audio-whatsapp-falso.html"><b>¿Este audio de WhatsApp es falso?</b><span>Qué hacer y qué contestar.</span></a>
-<a href="audio-editado.html"><b>¿Este audio está editado?</b><span>Míralo dibujado y busca los cortes.</span></a>
-<a href="cancion-ia.html"><b>¿Esta canción está hecha con IA?</b><span>Dónde mirarlo en Spotify y YouTube.</span></a>
-<a href="juego-ia.html"><b>¿Este juego está hecho con IA?</b><span>Dónde mirar el aviso en cada tienda.</span></a>
-<a href="esta-persona-no-existe.html"><b>¿Esta persona existe?</b><span>Haz la prueba de los ojos con su foto.</span></a>
-<a href="influencers-ia.html"><b>Influencers que no existen</b><span>Escribe un nombre y mira si está en la lista.</span></a>
-<a href="perfil-tinder-falso.html"><b>¿Este perfil de Tinder es falso?</b><span>Pega su mensaje y busca frases de engaño.</span></a>
-<a href="perfil-instagram-falso.html"><b>¿Este perfil de Instagram es falso?</b><span>Marca lo que ves y mira qué significa.</span></a>
-<a href="web-ia.html"><b>¿Esta web está hecha con IA?</b><span>Pega la dirección y mira si te puedes fiar.</span></a>
-<a href="transferencia-falsa.html"><b>¿Esta transferencia es falsa?</b><span>Calcula cuándo tendría que llegar el dinero.</span></a>
-<a href="noticia-falsa.html"><b>¿Esta noticia es falsa?</b><span>Pega el titular o el enlace y mira qué comprobar.</span></a>
-<a href="captura-whatsapp-falsa.html"><b>¿Esta captura de WhatsApp es falsa?</b><span>Encuentra los 5 fallos y aprende a comprobarla.</span></a>
-<a href="anuncio-airbnb-falso.html"><b>¿Este anuncio de Airbnb es falso?</b><span>Pega el enlace o el correo y mira si es de Airbnb.</span></a>
-<a href="estafa-wallapop.html"><b>¿Este anuncio de Wallapop es una estafa?</b><span>Pega el enlace o el correo y mira si es de Wallapop.</span></a>
-<a href="anuncio-idealista-falso.html"><b>¿Este anuncio de Idealista es falso?</b><span>Compara el precio con lo normal en esa ciudad.</span></a>
-<a href="foto-de-internet.html"><b>¿Esta foto es de internet?</b><span>Descubre fotos robadas y perfiles falsos.</span></a>
-<a href="imagenes-ia-reales.html"><b>Imágenes de IA que parecen reales</b><span>Ocho casos famosos. ¿Aciertas cuáles son?</span></a>
-<a href="dibujo-ia.html"><b>¿Este dibujo es IA?</b><span>Míralo con lupa y busca marcas de IA.</span></a>
-<a href="logo-ia.html"><b>¿Este logo está hecho con IA?</b><span>Busca marcas de IA y míralo en pequeño y sobre negro.</span></a>
-<a href="foto-retocada.html"><b>¿Esta foto está retocada?</b><span>Mira qué programa se usó y qué cambió.</span></a>
-<a href="fecha-de-una-foto.html"><b>¿Cuándo se hizo esta foto?</b><span>Mira el día y la hora, y si son de fiar.</span></a>
-<a href="ver-datos-foto.html"><b>Ver los datos ocultos de una foto</b><span>Dónde, cuándo y con qué se hizo.</span></a>
-<a href="quitar-datos-foto.html"><b>Quitar la ubicación y los metadatos de una foto</b><span>Gratis y sin perder calidad.</span></a>
-<a href="marca-de-agua-gemini.html"><b>La marca de agua de Gemini</b><span>Busca la estrella y las marcas que no se ven.</span></a>
-<a href="etiqueta-ia-instagram.html"><b>Etiqueta de IA en Instagram y Facebook</b><span>Cuándo ponerla y qué hacer si se equivocan.</span></a>
-<a href="que-es-synthid.html"><b>Qué es SynthID</b><span>La marca invisible de la IA. Pruébala.</span></a>
-<a href="ver-etiqueta-c2pa.html"><b>Ver la etiqueta C2PA de una imagen</b><span>Quién la puso y si dice que es de IA.</span></a>
-<a href="foto-whatsapp-metadatos.html"><b>¿WhatsApp borra la ubicación de tus fotos?</b><span>Lo probamos de tres maneras.</span></a>
-<a href="demostrar-que-no-es-ia.html"><b>Es mío y dicen que es IA</b><span>Mira qué archivos lo demuestran.</span></a>
 <a href="que-es-un-deepfake.html"><b>Qué es un deepfake</b><span>Tócalo y mira qué se puede cambiar.</span></a>
-<a href="deepfake-de-voz.html"><b>¿Te pueden clonar la voz?</b><span>Crea una palabra clave para tu familia.</span></a>
-<a href="reto.html"><b>Reto: ¿real o IA?</b><span>Mira si distingues la foto de verdad.</span></a>
 </div>
 </section>
-
-<section id="documentos" style="padding-top:64px">
-<h2 style="margin-bottom:16px">Documentos</h2>
-<div class="mashe docs">
+<section class="grupo" id="voz" style="--c:#c58bff">
+<h2><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>Voz y música</h2>
+<div class="mashe">
+<a href="audio-whatsapp-falso.html"><b>¿Este audio de WhatsApp es falso?</b><span>Qué hacer y qué contestar.</span></a>
+<a href="audio-editado.html"><b>¿Este audio está editado?</b><span>Míralo dibujado y busca los cortes.</span></a>
+<a href="deepfake-de-voz.html"><b>¿Te pueden clonar la voz?</b><span>Crea una palabra clave para tu familia.</span></a>
+<a href="cancion-ia.html"><b>¿Esta canción está hecha con IA?</b><span>Dónde mirarlo en Spotify y YouTube.</span></a>
+</div>
+</section>
+<section class="grupo" id="estafas" style="--c:#ff8080">
+<h2><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.2"/></svg>Estafas y perfiles falsos</h2>
+<div class="mashe">
+<a href="estafa-wallapop.html"><b>¿Este anuncio de Wallapop es una estafa?</b><span>Pega el enlace o el correo y mira si es de Wallapop.</span></a>
+<a href="transferencia-falsa.html"><b>¿Esta transferencia es falsa?</b><span>Calcula cuándo tendría que llegar el dinero.</span></a>
+<a href="anuncio-airbnb-falso.html"><b>¿Este anuncio de Airbnb es falso?</b><span>Pega el enlace o el correo y mira si es de Airbnb.</span></a>
+<a href="anuncio-idealista-falso.html"><b>¿Este anuncio de Idealista es falso?</b><span>Compara el precio con lo normal en esa ciudad.</span></a>
+<a href="captura-whatsapp-falsa.html"><b>¿Esta captura de WhatsApp es falsa?</b><span>Encuentra los 5 fallos y aprende a comprobarla.</span></a>
+<a href="perfil-tinder-falso.html"><b>¿Este perfil de Tinder es falso?</b><span>Pega su mensaje y busca frases de engaño.</span></a>
+<a href="perfil-instagram-falso.html"><b>¿Este perfil de Instagram es falso?</b><span>Marca lo que ves y mira qué significa.</span></a>
+<a href="influencers-ia.html"><b>Influencers que no existen</b><span>Escribe un nombre y mira si está en la lista.</span></a>
+<a href="web-ia.html"><b>¿Esta web está hecha con IA?</b><span>Pega la dirección y mira si te puedes fiar.</span></a>
+<a href="noticia-falsa.html"><b>¿Esta noticia es falsa?</b><span>Pega el titular o el enlace y mira qué comprobar.</span></a>
+</div>
+</section>
+<section class="grupo" id="documentos" style="--c:#ffc24d">
+<h2><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Documentos</h2>
+<div class="mashe">
 <a href="pdf-modificado.html"><b>¿Este PDF fue modificado?</b><span>Mira si se cambió y recupera lo de antes.</span></a>
 <a href="factura-falsa.html"><b>Cómo detectar una factura falsa</b><span>Mira la cuenta antes de pagar.</span></a>
 <a href="pdf-firmado.html"><b>¿Este PDF está firmado de verdad?</b><span>Firma digital o solo un dibujo.</span></a>
@@ -186,6 +214,23 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
 <a href="quitar-datos-pdf.html"><b>Quitar los datos ocultos de un PDF</b><span>Autor, fechas y lo que había antes.</span></a>
 <a href="quitar-datos-word.html"><b>Ver y quitar los datos ocultos de un Word</b><span>Autor, comentarios y texto borrado.</span></a>
 <a href="quitar-datos-excel.html"><b>Ver y quitar los datos ocultos de un Excel</b><span>Hojas escondidas, comentarios y nombres.</span></a>
+</div>
+</section>
+<section class="grupo" id="marcas" style="--c:#45e0e0">
+<h2><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg>Etiquetas de IA</h2>
+<div class="mashe">
+<a href="que-es-synthid.html"><b>Qué es SynthID</b><span>La marca invisible de la IA. Pruébala.</span></a>
+<a href="marca-de-agua-gemini.html"><b>La marca de agua de Gemini</b><span>Busca la estrella y las marcas que no se ven.</span></a>
+<a href="ver-etiqueta-c2pa.html"><b>Ver la etiqueta C2PA de una imagen</b><span>Quién la puso y si dice que es de IA.</span></a>
+<a href="etiqueta-ia-instagram.html"><b>Etiqueta de IA en Instagram y Facebook</b><span>Cuándo ponerla y qué hacer si se equivocan.</span></a>
+<a href="demostrar-que-no-es-ia.html"><b>Es mío y dicen que es IA</b><span>Mira qué archivos lo demuestran.</span></a>
+</div>
+</section>
+<section class="grupo" id="juegos" style="--c:#ff8ad8">
+<h2><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4M15.5 11v.2M17.5 13v.2"/></svg>Juegos</h2>
+<div class="mashe">
+<a href="reto.html"><b>Reto: ¿real o IA?</b><span>Mira si distingues la foto de verdad.</span></a>
+<a href="juego-ia.html"><b>¿Este juego está hecho con IA?</b><span>Dónde mirar el aviso en cada tienda.</span></a>
 </div>
 </section>
 
@@ -340,6 +385,18 @@ footer a,.enlace{display:inline-flex;align-items:center;min-height:44px}
   addEventListener('dragover', e => { e.preventDefault(); suelta.classList.add('sobre'); });
   addEventListener('dragleave', e => { if (!e.relatedTarget) suelta.classList.remove('sobre'); });
   addEventListener('drop', e => { e.preventDefault(); suelta.classList.remove('sobre'); revisa(e.dataTransfer.files[0]); });
+})();
+</script>
+<script>
+(function () {
+  const temas = [...document.querySelectorAll('[data-tema]')], grupos = [...document.querySelectorAll('.grupo')], todos = document.getElementById('todos');
+  function ver(k) {
+    grupos.forEach(g => g.hidden = !!k && g.id !== k);
+    temas.forEach(a => a.dataset.tema === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    todos.hidden = !k;
+  }
+  temas.forEach(a => a.onclick = e => { e.preventDefault(); const k = a.hasAttribute('aria-current') ? '' : a.dataset.tema; ver(k); if (k) document.getElementById(k).scrollIntoView({ block: 'nearest' }); });
+  todos.onclick = () => ver('');
 })();
 </script>
 </body>
