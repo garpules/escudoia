@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Qué es SynthID, la marca invisible de la IA, y cómo verla | EscudoIA</title>
+<meta name="description" content="SynthID es una marca que no se ve y que llevan las imágenes, vídeos y audios de varias IA. Pruébala con un juego y mira dónde comprobarla gratis.">
+<link rel="canonical" href="https://escudoiapp.com/que-es-synthid.html">
+<meta property="og:title" content="Qué es SynthID, la marca invisible de la IA">
+<meta property="og:description" content="Pruébala con un juego y mira dónde comprobarla.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/que-es-synthid.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.panel h2{font-size:24px;line-height:1.15;margin-bottom:8px}
+#lienzo{display:block;width:100%;max-width:420px;aspect-ratio:1;object-fit:contain;margin:16px auto;border-radius:12px;background:#0a0e17}
+.fila{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.op{flex:1 1 140px;min-height:48px;padding:8px 14px;border-radius:10px;border:1.5px solid #5b6780;background:var(--f);color:var(--t);font:600 16px Inter,sans-serif;cursor:pointer}
+.op[aria-pressed=true]{border-color:var(--v);box-shadow:inset 0 0 0 1px var(--v)}
+.marcas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.marcas div{padding:12px 14px;border-radius:12px;background:#0a0e17}
+.marcas span{display:block;font-size:15px;color:var(--s)}
+.marcas b{font:700 20px/1.2 'Chakra Petch',sans-serif;color:var(--v)}.marcas .no b{color:#ffb84d}
+#cuenta{margin:0 0 16px;min-height:3em}
+.sitio{padding:18px 0;border-bottom:1px solid var(--l)}
+.sitio h3{margin:0 0 4px;font:700 21px/1.2 'Chakra Petch',sans-serif;color:var(--v)}
+.sitio p{margin:0 0 8px;color:var(--s)}.sitio p:last-child{margin:0}
+.pasos{margin:0;padding-left:22px;color:var(--s)}.pasos li{margin:12px 0}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>Qué es SynthID</h1>
+<p class="intro">Es una marca que no se ve ni se oye. Google la inventó para señalar lo que se hace con IA, y ahora también la ponen OpenAI, NVIDIA, Apple, Kakao y HeyGen.</p>
+
+<div class="panel">
+<h2>Pruébalo</h2>
+<p>A este animal inventado le hemos puesto una marca invisible. Cámbialo y mira si aguanta.</p>
+<canvas id="lienzo" width="480" height="480" role="img" aria-label="Animal inventado con una marca invisible"></canvas>
+<div class="marcas" aria-live="polite">
+<div id="m1"><span>Marca invisible</span><b>Está</b></div>
+<div id="m2"><span>Etiqueta del archivo</span><b>Está</b></div>
+</div>
+<p id="cuenta">Así sale del programa de IA: con las dos.</p>
+<div class="fila" role="group" aria-label="Qué hacerle a la imagen">
+<button type="button" class="op" data-c="nada" aria-pressed="true">Sin tocar</button>
+<button type="button" class="op" data-c="captura" aria-pressed="false">Hacer una captura</button>
+<button type="button" class="op" data-c="recorte" aria-pressed="false">Recortarla</button>
+<button type="button" class="op" data-c="calidad" aria-pressed="false">Bajar la calidad</button>
+<button type="button" class="op" data-c="filtro" aria-pressed="false">Oscurecerla</button>
+<button type="button" class="op" data-c="destrozo" aria-pressed="false">Destrozarla</button>
+</div>
+<div class="fila"><button type="button" class="op" id="ver" aria-pressed="false">Ver la marca escondida</button></div>
+<p>Es una marca sencilla hecha por nosotros para que se entienda. La de verdad es distinta y mucho más resistente.</p>
+</div>
+
+<section class="texto">
+<h2>Cómo funciona</h2>
+<p><b>En una imagen o un vídeo:</b> se cambian un poquito los colores de muchos puntos. Tu ojo no lo nota. Un programa que conoce el dibujo, sí.</p>
+<p><b>En un audio:</b> se hace lo mismo con el sonido, sin que se oiga.</p>
+<p><b>En un texto:</b> se nota en qué palabras elige la IA. Funciona peor si el texto es corto o lo cambias mucho.</p>
+</section>
+
+<section class="texto">
+<h2>Dónde comprobarlo</h2>
+<p>EscudoIA no la puede leer: hace falta la herramienta de quien la pone. Son estas tres. En todas, <b>el archivo sale de tu dispositivo</b>: no subas nada privado.</p>
+<div class="sitio"><h3>SynthID Detector</h3><p>Es la más completa. Mira imágenes, vídeos y audios de las seis empresas de arriba. Está en inglés, tiene un límite de usos al día y puede pedirte una cuenta.</p><p><a href="https://synthid.com/" rel="noopener">Abrir synthid.com</a></p></div>
+<div class="sitio"><h3>Gemini</h3><p>En español. Sube el archivo y pregunta si lo hizo la IA de Google. Solo reconoce lo de Google.</p><p><a href="marca-de-agua-gemini.html">Cómo se hace, paso a paso</a></p></div>
+<div class="sitio"><h3>La de OpenAI</h3><p>Para imágenes y audios de ChatGPT. También mira la etiqueta del archivo.</p><p><a href="https://openai.com/research/verify/" rel="noopener">Abrir la herramienta de OpenAI</a></p></div>
+</section>
+
+<section class="texto">
+<h2>Cómo leer el resultado</h2>
+<ol class="pasos">
+<li><b>La encuentra:</b> se usó una de esas IA. No dice cuánto: puede ser una foto real con un cambio.</li>
+<li><b>No la encuentra:</b> no demuestra que sea real. Puede ser de una IA que no la usa, o haberse perdido.</li>
+<li><b>Ninguno de los dos</b> dice si lo que cuenta es verdad. Una imagen de IA puede ilustrar algo cierto, y una foto real puede engañar.</li>
+</ol>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>¿Se puede borrar?</summary><p>A veces. La propia Google dice que no es infalible y que alguien que pruebe muchos cambios puede acabar con ella. Por eso conviene mirar también otras cosas.</p></details>
+<details><summary>¿Puede equivocarse con una foto real?</summary><p>Google dice que pasa en casos muy raros. Si te acusan por eso, guarda el original. Te ayudamos a <a href="demostrar-que-no-es-ia.html">demostrar que es tuya</a>.</p></details>
+<details><summary>¿Es lo mismo que la etiqueta C2PA?</summary><p>No. La etiqueta va guardada junto a la imagen y cuenta más cosas, pero se pierde con una captura. Puedes leerla en <a href="ver-etiqueta-c2pa.html">Ver la etiqueta C2PA</a>. Lo mejor es mirar las dos.</p></details>
+<details><summary>¿Lleva mis datos?</summary><p>La marca señala a la IA que se usó. OpenAI dice que su herramienta no identifica a quien creó el archivo.</p></details>
+<details><summary>¿Sirve para saber si un texto es de IA?</summary><p>La web de SynthID no mira textos. Y con los detectores de texto hay que tener mucho cuidado: se equivocan con gente que escribe de verdad.</p></details>
+</section>
+
+<section class="texto">
+<p>Sacado de <a href="https://synthid.com/" rel="noopener">la web de SynthID</a>, de la <a href="https://support.google.com/gemini/answer/16722517?hl=es" rel="noopener">ayuda de Gemini</a> y de la <a href="https://help.openai.com/en/articles/8912793-provenance-signals-in-content-processed-by-openai-tools" rel="noopener">ayuda de OpenAI</a>. Lo miramos el 1 de enero de 2027. EscudoIA no tiene relación con esas empresas.</p>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="marca-de-agua-gemini.html">La marca de agua de Gemini</a>
+<a href="ver-etiqueta-c2pa.html">Ver la etiqueta C2PA</a>
+<a href="que-es-un-deepfake.html">Qué es un deepfake</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="analitica.js"></script>
+<script>
+/* Marca de juguete: un dibujo de 64 × 64 que se repite y sube o baja un poco la luz.
+   Para encontrarla se dobla la imagen sobre sí misma y se compara con el dibujo en todas las posiciones. */
+(function () {
+  const $ = id => document.getElementById(id);
+  const LADO = 480, T = 64, B = 4, N = T / B, FUERZA = 4;
+  const c = $('lienzo'), cx = c.getContext('2d', { willReadFrequently: true });
+  const botones = [...document.querySelectorAll('[data-c]')];
+  let semilla = 20270101;
+  const azar = () => { semilla = (Math.imul(semilla, 1664525) + 1013904223) >>> 0; return semilla / 4294967296; };
+  const dibujo = new Int8Array(N * N);
+  // Mitad sube y mitad baja, para no cambiar la luz total.
+  { const o = [...dibujo.keys()]; for (let i = o.length - 1; i > 0; i--) { const j = azar() * (i + 1) | 0; [o[i], o[j]] = [o[j], o[i]]; } o.forEach((p, i) => { dibujo[p] = i < o.length / 2 ? 1 : -1; }); }
+  const signo = (x, y) => dibujo[((y % T) / B | 0) * N + ((x % T) / B | 0)];
+  let marcada = null, turno = 0;
+
+  const lienzo = (w, h) => { const e = document.createElement('canvas'); e.width = w; e.height = h; return e; };
+  const ctx = e => e.getContext('2d', { willReadFrequently: true });
+
+  function encuentra(e) {
+    const W = e.width, H = e.height, p = ctx(e).getImageData(0, 0, W, H).data, luz = new Float32Array(W * H);
+    for (let i = 0; i < luz.length; i++) luz[i] = .3 * p[i * 4] + .6 * p[i * 4 + 1] + .1 * p[i * 4 + 2];
+    // Se quita la imagen y queda el detalle fino: cada punto menos la media de alrededor.
+    const S = new Float64Array((W + 1) * (H + 1)), R = 6;
+    for (let y = 0; y < H; y++) for (let x = 0, f = 0; x < W; x++) { f += luz[y * W + x]; S[(y + 1) * (W + 1) + x + 1] = S[y * (W + 1) + x + 1] + f; }
+    const suma = new Float64Array(T * T), veces = new Float64Array(T * T);
+    for (let y = R; y < H - R; y++) for (let x = R; x < W - R; x++) {
+      const a = (y - R) * (W + 1), b = (y + R + 1) * (W + 1), media = (S[b + x + R + 1] - S[b + x - R] - S[a + x + R + 1] + S[a + x - R]) / ((2 * R + 1) ** 2);
+      const k = (y % T) * T + x % T; suma[k] += Math.max(-12, Math.min(12, luz[y * W + x] - media)); veces[k]++;
+    }
+    let mejor = -1e9, t = 0, t2 = 0, n = 0;
+    for (let i = 0; i < suma.length; i++) suma[i] /= veces[i] || 1;
+    for (let dy = 0; dy < T; dy++) for (let dx = 0; dx < T; dx++) {
+      let v = 0;
+      for (let y = 0; y < T; y += 2) for (let x = 0; x < T; x += 2) v += suma[y * T + x] * signo(x + dx, y + dy);
+      t += v; t2 += v * v; n++; if (v > mejor) mejor = v;
+    }
+    const media = t / n; return (mejor - media) / Math.sqrt(t2 / n - media * media || 1);
+  }
+
+  function marca(img) {
+    const e = lienzo(LADO, LADO), x = ctx(e); x.drawImage(img, 0, 0, LADO, LADO);
+    const d = x.getImageData(0, 0, LADO, LADO), p = d.data;
+    for (let i = 0; i < LADO * LADO; i++) { const s = signo(i % LADO, i / LADO | 0) * FUERZA; for (let k = 0; k < 3; k++) p[i * 4 + k] = Math.max(0, Math.min(255, p[i * 4 + k] + s)); }
+    x.putImageData(d, 0, 0); return e;
+  }
+  const abre = b => new Promise((si, no) => { const u = URL.createObjectURL(b), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); si(i); }; i.onerror = no; i.src = u; });
+  const CAMBIOS = {
+    nada: [async e => e, 'Así sale del programa de IA: con las dos.'],
+    captura: [async e => { const r = lienzo(e.width, e.height); ctx(r).drawImage(e, 0, 0); return r; }, 'Una captura es un archivo nuevo. La etiqueta se queda fuera, pero los puntos de la imagen son los mismos.'],
+    recorte: [async e => { const r = lienzo(300, 300); ctx(r).drawImage(e, -101, -67); return r; }, 'La marca está repartida por toda la imagen. Con un trozo basta.'],
+    calidad: [async e => { const i = await abre(await new Promise(r => e.toBlob(r, 'image/jpeg', .35))), r = lienzo(e.width, e.height); ctx(r).drawImage(i, 0, 0); return r; }, 'Se ve peor, como cuando te llega por un chat.'],
+    filtro: [async e => { const r = lienzo(e.width, e.height), x = ctx(r); x.drawImage(e, 0, 0); x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(0, 0, e.width, e.height); return r; }, 'Cambia el color de todo a la vez, pero el dibujo escondido sigue ahí.'],
+    destrozo: [async e => { const m = lienzo(70, 70), r = lienzo(e.width, e.height); const y = ctx(m); y.imageSmoothingQuality = 'high'; y.drawImage(e, 0, 0, 70, 70); ctx(r).drawImage(m, 0, 0, e.width, e.height); return r; }, 'La encogimos mucho y la volvimos a agrandar. Ninguna marca aguanta todo.']
+  };
+
+  async function aplica(q) {
+    if (!marcada) return;
+    const mio = ++turno, [f, texto] = CAMBIOS[q], e = await f(marcada);
+    if (mio !== turno) return;
+    const z = encuentra(e), esta = z > 7;
+    c.width = e.width; c.height = e.height; cx.drawImage(e, 0, 0);
+    c.dataset.fuerza = z.toFixed(1);
+    const pon = (id, si) => { $(id).className = si ? '' : 'no'; $(id).querySelector('b').textContent = si ? 'Está' : 'Se perdió'; };
+    pon('m1', esta); pon('m2', q === 'nada');
+    $('cuenta').textContent = texto;
+    botones.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === q)));
+    $('ver').setAttribute('aria-pressed', 'false'); $('ver').textContent = 'Ver la marca escondida';
+  }
+  function ensena() {
+    if (!marcada) return;
+    if ($('ver').getAttribute('aria-pressed') === 'true') return aplica(botones.find(b => b.getAttribute('aria-pressed') === 'true').dataset.c);
+    const d = cx.createImageData(LADO, LADO);
+    for (let i = 0; i < LADO * LADO; i++) { const s = signo(i % LADO, i / LADO | 0) > 0 ? [57, 255, 136] : [10, 14, 23]; d.data.set([...s, 255], i * 4); }
+    c.width = c.height = LADO; cx.putImageData(d, 0, 0);
+    $('ver').setAttribute('aria-pressed', 'true'); $('ver').textContent = 'Volver a la imagen';
+    $('cuenta').textContent = 'Este es el dibujo que pusimos encima, muy exagerado. En la imagen solo cambia la luz de cada punto un 2 %.';
+  }
+
+  const foto = new Image();
+  foto.onload = () => { marcada = marca(foto); aplica('nada'); };
+  foto.onerror = () => { $('cuenta').textContent = 'No se ha podido cargar la imagen. Recarga la página para probar otra vez.'; };
+  foto.src = 'ejemplo-marca.jpg';
+  botones.forEach(b => { b.onclick = () => aplica(b.dataset.c); });
+  $('ver').onclick = ensena;
+})();
+</script>
+</body>
+</html>
