@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>¿Esta web está hecha con IA? Pega la dirección y mira | EscudoIA</title>
+<meta name="description" content="Pega la dirección de una web y mira si es de Lovable, Bolt, Base44 u otro programa de IA. Y lo que más importa: cómo saber si te puedes fiar.">
+<link rel="canonical" href="https://escudoiapp.com/web-ia.html">
+<meta property="og:title" content="¿Esta web está hecha con IA?">
+<meta property="og:description" content="Pega la dirección y mira qué rastros deja.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/web-ia.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.campo{display:block;margin:0 0 8px;font-weight:600}
+#dir,#codigo{width:100%;box-sizing:border-box;padding:14px;border-radius:10px;border:1.5px solid #5b6780;background:var(--f);color:var(--t);font:400 17px Inter,sans-serif}
+#dir{margin:0 0 12px}#codigo{height:120px;margin:0 0 12px;font-size:15px;resize:vertical}
+.lectura{margin-top:16px;padding:18px;border-radius:14px;background:#0a0e17}
+.lectura h3{margin:0 0 8px;font:700 22px/1.2 'Chakra Petch',sans-serif;color:var(--v)}.lectura.ojo h3{color:#ffb84d}
+.lectura p{margin:0 0 10px;color:#d5dce8;overflow-wrap:anywhere}.lectura p:last-child{margin:0}
+.trozos{padding:12px 14px;border-radius:10px;background:#151c29;font-weight:600}.trozos b{color:var(--v)}.trozos span{color:#aab4c6}
+.pasos{margin:0;padding-left:22px;color:var(--s)}.pasos li{margin:12px 0}
+.cartel{display:inline-block;padding:3px 10px;border-radius:7px;background:#000;border:1px solid #5b6780;color:#fff;font:600 14px Inter,sans-serif;white-space:nowrap}
+.tecla{padding:1px 8px;border:1px solid #5b6780;border-radius:6px;color:var(--t);white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>¿Esta web está hecha con IA?</h1>
+<p class="intro">Hoy se hace una web en minutos pidiéndosela a una IA. Algunas dejan rastro en la dirección. Pégala y te decimos qué se ve.</p>
+
+<form class="panel" id="panel">
+<label class="campo" for="dir">Dirección de la web</label>
+<input id="dir" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="ejemplo.lovable.app" maxlength="2000">
+<button type="submit" class="boton">Mirar la dirección</button>
+<p>Solo leemos lo que escribes. No abrimos la web ni guardamos la dirección.</p>
+<div id="resultado" aria-live="polite"></div>
+</form>
+
+<section class="texto">
+<h2>Lo importante: ¿te puedes fiar?</h2>
+<p>Hecha con IA no quiere decir falsa. Muchos negocios honrados hacen así su web. Y una estafa puede estar hecha a mano. Mira esto:</p>
+<ol class="pasos">
+<li><b>Quién está detrás.</b> Busca el aviso legal: nombre, dirección, teléfono y NIF. Si no están, no compres.</li>
+<li><b>Cómo se paga.</b> Si solo aceptan transferencia o envío de dinero, no compres.</li>
+<li><b>Los precios.</b> Si todo está baratísimo o todo cuesta lo mismo, no compres.</li>
+<li><b>La dirección, letra a letra.</b> Entra en la web de tu banco o tu tienda escribiéndola tú, no desde un mensaje.</li>
+<li><b>Desde cuándo existe.</b> Una web de hace dos semanas que dice llevar 20 años miente. Míralo en <a href="https://lookup.icann.org/es" rel="noopener">ICANN</a> o, si acaba en .es, en <a href="https://www.dominios.es/es" rel="noopener">dominios.es</a>.</li>
+<li><b>El candado no basta.</b> Dice que la conexión es privada, no que el dueño sea honrado.</li>
+</ol>
+<p>¿Dudas? En España puedes llamar gratis al <b>017</b>, la ayuda de INCIBE.</p>
+</section>
+
+<section class="texto">
+<h2>Otros rastros que puedes ver</h2>
+<p><b>Un cartel abajo a la derecha.</b> Lo llevan muchas webs hechas con la versión gratis: <span class="cartel">Edit with Lovable</span> <span class="cartel">Edit with Base44</span> <span class="cartel">Made in Bolt</span>. Pagando, se quita.</p>
+<p><b>Textos a medio hacer.</b> Un «Tu empresa aquí», opiniones de gente sin apellidos o botones que no llevan a nada. Señalan prisa, no siempre IA.</p>
+<p><b>Lo que no sirve:</b> que sea bonita, morada o con muchos dibujitos. Hay plantillas hechas por personas que son iguales.</p>
+</section>
+
+<section class="texto">
+<h2>Con ordenador puedes mirar más</h2>
+<p>El código de la web a veces lleva el nombre del programa.</p>
+<ol class="pasos">
+<li>Abre la web y pulsa <span class="tecla">Ctrl + U</span>. Se abre una página llena de letras.</li>
+<li>Pulsa <span class="tecla">Ctrl + A</span> y luego <span class="tecla">Ctrl + C</span> para copiarlo todo.</li>
+<li>Pégalo aquí con <span class="tecla">Ctrl + V</span>.</li>
+</ol>
+<div class="panel">
+<label class="campo" for="codigo">Código de la web</label>
+<textarea id="codigo" spellcheck="false" autocapitalize="none"></textarea>
+<button type="button" class="boton" id="leer">Buscar el rastro</button>
+<p>No lo enviamos a ningún sitio. No pegues páginas en las que hayas entrado con tu cuenta.</p>
+<div id="hallazgo" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="texto">
+<h2>Un caso real</h2>
+<p>En febrero de 2026, la empresa de seguridad Malwarebytes encontró una copia falsa de su propia web. En el código seguía el nombre de v0, un programa que hace webs con IA. <a href="https://www.malwarebytes.com/es/blog/news/2026/02/criminals-are-using-ai-website-builders-to-clone-major-brands" rel="noopener">Lo cuentan aquí</a>.</p>
+<p>El rastro ayudó a saber cómo se hizo. Lo que la delataba como falsa era otra cosa: la dirección no era la suya.</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>No habéis encontrado nada. ¿La hizo una persona?</summary><p>No se sabe. Con dirección propia y sin cartel, casi nunca se puede demostrar desde fuera.</p></details>
+<details><summary>¿Y si solo los textos o las fotos son de IA?</summary><p>Es muy común, y no deja rastro en la dirección. Para las fotos, prueba el <a href="./">detector de EscudoIA</a>. Los textos no se pueden probar con seguridad.</p></details>
+<details><summary>¿Tienen que avisar de que la web es de IA?</summary><p>No conocemos ninguna norma general que obligue a decir con qué se hizo una web. Lo que sí tiene que decir en España, si vende algo, es quién es el dueño.</p></details>
+<details><summary>Ya he pagado y creo que es falsa</summary><p>Llama a tu banco cuanto antes, guarda capturas de todo y denuncia. El 017 te puede orientar.</p></details>
+</section>
+
+<section class="texto">
+<p>Las direcciones y los carteles salen de la ayuda de <a href="https://docs.lovable.dev/features/publish" rel="noopener">Lovable</a>, <a href="https://support.bolt.new/bolt-cloud/hosting" rel="noopener">Bolt</a> y <a href="https://docs.replit.com/features/publishing/custom-domains" rel="noopener">Replit</a>, y de abrir webs públicas hechas con esos programas. Parte de los consejos, de INCIBE (<a href="https://www.incibe.es/ciudadania/blog/yo-no-compraria-en-una-tienda-online-si" rel="noopener">tiendas</a> y <a href="https://www.incibe.es/ciudadania/blog/como-comprar-online-y-no-caer-en-el-intento" rel="noopener">pagos</a>). Lo miramos el 1 de enero de 2027. EscudoIA no tiene relación con ellos.</p>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="logo-ia.html">¿Este logo está hecho con IA?</a>
+<a href="factura-falsa.html">Detectar una factura falsa</a>
+<a href="noticia-falsa.html">¿Esta noticia es falsa?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const nodo = (t, clase, texto) => { const e = document.createElement(t); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; };
+
+  // Final de la dirección gratuita que da cada programa.
+  const DE_IA = { 'lovable.app': 'Lovable', 'bolt.host': 'Bolt', 'base44.app': 'Base44' };
+  const QUIZA = {
+    'replit.app': 'Replit', 'vercel.app': 'Vercel', 'netlify.app': 'Netlify', 'framer.website': 'Framer', 'framer.app': 'Framer', 'framer.media': 'Framer',
+    'wixsite.com': 'Wix', 'github.io': 'GitHub', 'pages.dev': 'Cloudflare', 'webflow.io': 'Webflow', 'web.app': 'Google Firebase'
+  };
+  const DOBLES = /^(?:com|org|net|gob|gov|edu|co|nom|ac)\.[a-z]{2}$/;
+
+  function anfitrion(t) {
+    t = t.trim().replace(/^[<«"'(]+|[>»"'),]+$/g, '');
+    if (!t || /\s/.test(t) || /^[^/]*@[^/]*$/.test(t)) return null;
+    try {
+      const u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(t) ? t : 'https://' + t);
+      const h = u.hostname.toLowerCase().replace(/\.$/, '');
+      return /^https?:$/.test(u.protocol) && /^(?:[a-z0-9_-]+\.)+(?:[a-z]{2,}|xn--[a-z0-9-]+)$/.test(h) ? { h, ruta: u.pathname } : null;
+    } catch (e) { return null; }
+  }
+  const acaba = (lista, h) => Object.keys(lista).find(f => h === f || h.endsWith('.' + f));
+
+  function pinta(sitio, r) {
+    const c = nodo('div', 'lectura' + (r.ojo ? ' ojo' : '')); c.append(nodo('h3', '', r.t));
+    if (r.trozos) { const p = nodo('p', 'trozos'); p.append(nodo('span', '', r.trozos[0]), nodo('b', '', r.trozos[1])); c.append(p); }
+    r.p.forEach(x => c.append(nodo('p', '', x)));
+    sitio.replaceChildren(c);
+  }
+
+  function direccion(texto) {
+    const a = anfitrion(texto);
+    if (!a) return { tipo: 'error', t: 'No parece una dirección', ojo: 1, p: ['Cópiala entera desde la barra del navegador. Por ejemplo: tienda.com'] };
+    const { h, ruta } = a, parte = f => [h === f ? '' : h.slice(0, -f.length), f];
+    const nombre = 'El nombre de delante lo elige cualquiera. Si dice ser un banco, una tienda o una marca conocida, desconfía: ellos usan su propia dirección.';
+    let f = acaba(DE_IA, h);
+    if (f && h === f) return { tipo: 'error', t: 'Falta el principio', ojo: 1, p: ['Esa es la dirección de ' + DE_IA[f] + '. Copia la de la web entera.'] };
+    if (f) return { tipo: 'ia', t: 'Hecha con ' + DE_IA[f] + ', un programa de IA', ojo: 1, trozos: parte(f), p: ['Lo verde es la dirección gratis que da ' + DE_IA[f] + '. Ahí las webs se hacen pidiéndoselas a una IA, aunque una persona puede haberla retocado.', nombre] };
+    if (/^claude\.ai$/.test(h) && /^\/(?:public\/)?artifacts?\//.test(ruta)) return { tipo: 'ia', t: 'Hecha con Claude, una IA', ojo: 1, trozos: parte('claude.ai'), p: ['Es una página publicada desde Claude, la IA de Anthropic.'] };
+    f = acaba(QUIZA, h);
+    if (f && h !== f) {
+      if (f === 'vercel.app' && /^v0-/.test(h)) return { tipo: 'ia', t: 'Casi seguro, hecha con v0', ojo: 1, trozos: parte(f), p: ['v0 es un programa de IA, y suele poner «v0-» al principio de la dirección.', nombre] };
+      return { tipo: 'quiza', t: 'Puede ser de IA o no', trozos: parte(f), p: ['Lo verde es una dirección gratis de ' + QUIZA[f] + '. Ahí publican tanto personas como programas de IA.', nombre] };
+    }
+    const s = h.split('.'), n = DOBLES.test(s.slice(-2).join('.')) && s.length > 2 ? 3 : 2, propio = s.slice(-n).join('.');
+    return { tipo: 'propia', t: 'La dirección no lo dice', trozos: parte(propio), p: ['Lo verde es el nombre de verdad de la web. Comprueba que es el que esperabas.', 'Con una dirección propia no se puede saber si se usó IA. Mira si te puedes fiar con los pasos de abajo.'].concat(/(?:^|\.)xn--/.test(h) ? ['Ojo: lleva letras especiales, como ñ o acentos, y por eso se ve con «xn--». Puede ser normal, o un truco para imitar otra web.'] : []) };
+  }
+  $('panel').onsubmit = e => {
+    e.preventDefault();
+    const r = direccion($('dir').value); pinta($('resultado'), r);
+    if (window.EscudoAnalitica) EscudoAnalitica.evento('web_ia', { resultado: r.tipo });
+  };
+
+  // Marcas del propio programa, no su nombre suelto: una noticia sobre Lovable no debe dar positivo.
+  // Los corchetes evitan que esta misma página se señale a sí misma.
+  const MARCAS = [
+    ['v0', /<meta[^>]+name=["']generator["'][^>]+content=["']v[0]\.(?:app|dev)/i], ['Lovable', /(?:id=["']|#)lovable-[b]adge|\sdata-lov-[i]d=|cdn\.gpt[e]ng\.co/i],
+    ['Base44', /base44_access_[t]oken/i], ['Bolt', /<script[^>]+src=["'][^"']*bolt\.new\/badge\.js/i]
+  ];
+  $('leer').onclick = () => {
+    const t = $('codigo').value, sitio = $('hallazgo');
+    if (t.trim().length < 40 || !/<[a-z!]/i.test(t)) return pinta(sitio, { t: 'Falta el código', ojo: 1, p: ['Tiene que ser el texto que sale con Ctrl + U, no lo que se lee en la web.'] });
+    const m = MARCAS.find(x => x[1].test(t));
+    if (m) return pinta(sitio, { t: 'Lleva el rastro de ' + m[0], ojo: 1, p: [m[0] + ' es un programa que hace webs con IA. Una persona puede haber cambiado cosas después.', 'Esto no dice si la web es de fiar. Mira los pasos de arriba.'] });
+    const g = /<meta[^>]+name=["']generator["'][^>]+content=["']([^"']{1,60})/i.exec(t);
+    pinta(sitio, g ? { t: 'El código nombra otro programa', p: ['Pone: «' + g[1].trim() + '». No es uno de los cuatro de IA que buscamos, pero hoy casi todos tienen también ayudas de IA.'] }
+      : { t: 'No hay rastro de los que conocemos', p: ['Buscamos cuatro: Lovable, Base44, v0 y Bolt. Hay más, y el rastro se puede borrar. Esto no demuestra que la hiciera una persona.'] });
+  };
+})();
+</script>
+</body>
+</html>
