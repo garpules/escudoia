@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Visor C2PA en español: mira la etiqueta de una imagen | EscudoIA</title>
+<meta name="description" content="Elige una imagen y lee su etiqueta C2PA en español: quién la puso, si dice que es de IA y si la imagen cambió después. Gratis y sin subirla.">
+<link rel="canonical" href="https://escudoiapp.com/ver-etiqueta-c2pa.html">
+<meta property="og:title" content="Ver la etiqueta C2PA de una imagen">
+<meta property="og:description" content="Quién la puso, qué dice y si la imagen cambió después. En español.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/ver-etiqueta-c2pa.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.enlace-boton{display:block;margin:14px auto 0;min-height:44px;padding:8px 12px;border:0;background:none;color:var(--v);font:600 17px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#foto{display:block;max-width:100%;max-height:260px;margin:20px 0 0;border-radius:12px}
+.pista{padding:18px 0;border-bottom:1px solid var(--l)}
+.pista h3{margin:0 0 4px;font:700 20px/1.2 'Chakra Petch',sans-serif;color:var(--v)}
+.pista p,.pista ol{margin:0;color:var(--s);overflow-wrap:anywhere}
+.pista ol{padding-left:22px}.pista li{margin:6px 0}
+.pista.mal h3{color:#ffb84d}
+.pista p+p{margin-top:8px}
+pre{max-height:420px;overflow:auto;margin:0 0 14px;padding:14px;border-radius:12px;background:#0a0e17;color:#d5dce8;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.pasos{margin:0;padding-left:22px;color:var(--s)}.pasos li{margin:12px 0}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>Ver la etiqueta C2PA de una imagen</h1>
+<p class="intro">Algunas imágenes llevan dentro una etiqueta escondida. Dice con qué se hicieron y si se usó IA. Aquí la lees en español.</p>
+
+<div class="panel" id="panel">
+<button type="button" class="boton" id="elegir">Elegir una imagen</button>
+<input type="file" id="archivo" accept="image/*,.heic,.heif,.avif,video/mp4,video/quicktime" hidden>
+<p>La imagen no sale de tu dispositivo. Usa el archivo original, no una captura.</p>
+<button type="button" class="enlace-boton" id="ejemplo">No tengo ninguna: ver un ejemplo</button>
+</div>
+
+<section id="resultado" hidden tabindex="-1">
+<h2 id="titulo"></h2>
+<p class="nota" id="nota"></p>
+<img id="foto" alt="La imagen que has elegido" hidden>
+<div id="pistas"></div>
+<details id="todo" hidden><summary>Ver la etiqueta entera</summary><pre id="crudo" tabindex="0"></pre></details>
+</section>
+
+<section class="texto">
+<h2>Qué es esta etiqueta</h2>
+<p>C2PA es una norma que usan empresas como Google, Adobe u OpenAI. También la verás como <b>«Credenciales de contenido»</b> o «Content Credentials».</p>
+<p>Funciona como el precinto de un paquete: va firmada, y si alguien cambia la imagen, deja de cuadrar.</p>
+<p>No solo sirve para la IA. Los <a href="https://blog.google/security/pixel-android-trusted-images-c2pa-content-credentials/" rel="noopener">Pixel 10 de Google</a> la ponen en todas las fotos que hacen con su cámara.</p>
+</section>
+
+<section class="texto">
+<h2>Por qué casi nunca sale</h2>
+<p><b>Se pierde con facilidad.</b> OpenAI avisa de que <a href="https://help.openai.com/en/articles/8912793-c2pa-in-chatgpt-images" rel="noopener">una captura o cambiar el formato</a> bastan para borrarla.</p>
+<p><b>No todos la ponen.</b> Muchos programas de IA y casi todas las cámaras no la usan.</p>
+<p>Por eso, que no haya etiqueta <b>no dice nada</b>: ni que sea real ni que sea falsa.</p>
+</section>
+
+<section class="texto">
+<h2>Lo que no comprobamos</h2>
+<p>Miramos que la firma sea correcta. No miramos si quien firma es de fiar: alguien con conocimientos puede firmar con un nombre inventado.</p>
+<p>Si te juegas algo importante, usa también la <a href="https://verify.contentauthenticity.org/" rel="noopener">herramienta de quienes impulsan la norma</a>. Está en inglés y avisa cuando no conoce a quien firma.</p>
+</section>
+
+<section class="texto">
+<h2>Si no lleva etiqueta</h2>
+<ol class="pasos">
+<li><b>Pide el original.</b> Que te lo manden como documento, no como foto.</li>
+<li><b>Busca otras señales</b> en <a href="./">el detector de EscudoIA</a>.</li>
+<li><b>Mira de dónde salió:</b> <a href="foto-de-internet.html">busca la imagen en internet</a>.</li>
+</ol>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>Dice que se hizo con IA. ¿Es seguro?</summary><p>Si la firma es correcta y quien firma es de verdad la empresa que pone, es una de las mejores pistas que hay. Nadie suele ponerla para hacer pasar por IA una foto real.</p></details>
+<details><summary>Dice que salió de una cámara. ¿Es real?</summary><p>Es muy buena señal. Pero una cámara también puede fotografiar una pantalla con una imagen falsa.</p></details>
+<details><summary>¿Lleva mis datos personales?</summary><p>Puede llevar tu nombre si tú lo pusiste en el programa. Si sale, lo verás arriba. Los demás datos se miran en <a href="ver-datos-foto.html">Ver los datos ocultos de una foto</a>.</p></details>
+<details><summary>¿Es lo mismo que la marca de agua?</summary><p>No. La etiqueta va guardada al lado de la imagen y se pierde con una captura. La marca de agua invisible, como SynthID de Google, va en la propia imagen y aguanta más. Aquí no la podemos leer.</p></details>
+<details><summary>¿Con qué archivos funciona?</summary><p>JPG, PNG, WebP, HEIC y AVIF, y vídeos MP4 o MOV de hasta 100 MB. En HEIC, AVIF y vídeo leemos la etiqueta, pero no podemos comprobar si el contenido cambió.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="imagenes-ia-reales.html">Imágenes de IA que parecen reales</a>
+<a href="ver-datos-foto.html">Ver los datos ocultos de una foto</a>
+<a href="foto-retocada.html">¿Esta foto está retocada?</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="etiqueta.js"></script>
+<script src="analitica.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const crea = (tag, texto) => { const e = document.createElement(tag); if (texto) e.textContent = texto; return e; };
+  const MAXIMO = 100 * 1024 * 1024;
+  let url = '', turno = 0;
+  const dia = f => f.toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' });
+  const TITULO = { ia: 'La etiqueta dice que se hizo con IA', parte: 'La etiqueta dice que se usó IA', camara: 'La etiqueta dice que salió de una cámara', otro: 'Lleva etiqueta, pero no habla de IA' };
+
+  function explica(r) {
+    const p = [], pon = (t, d, mal) => p.push({ t, d: [].concat(d), mal });
+    if (r.estado === 'error') return { titulo: 'No hemos podido leer este archivo', nota: 'Prueba con una imagen JPG, PNG, WebP, HEIC o AVIF.', p };
+    if (r.estado === 'rota') return { titulo: 'La etiqueta está rota', nota: 'Hay una etiqueta C2PA, pero no se puede leer. No sabemos qué decía.', p };
+    if (r.estado === 'no') {
+      if (r.fuera) pon('Puede tener la etiqueta en internet', 'El archivo apunta a una dirección donde estaría guardada. No la abrimos, para no avisar a nadie de que la miras.');
+      pon('Qué significa', 'No dice si es real o falsa. La etiqueta se pierde al hacer una captura o al enviarla por un chat, y muchos programas de IA no la ponen.');
+      return { titulo: 'No lleva etiqueta C2PA', nota: 'Hemos mirado el ' + (r.formato === 'vídeo' ? '' : 'archivo ') + r.formato + ' y no hay ninguna.', p };
+    }
+    const mal = r.intacta === false || r.imagen.estado === false;
+    if (r.intacta === false) pon('La etiqueta no cuadra', 'La firma o los datos de la etiqueta están cambiados. No te fíes de lo que pone.', true);
+    if (r.imagen.estado === false) pon('La imagen cambió después', 'No es la misma que cuando se puso la etiqueta. Puede ser un retoque sin importancia o un engaño: la etiqueta ya no responde por ella.', true);
+    else if (r.imagen.estado) pon('La imagen no ha cambiado', r.imagen.parcial ? 'Es la misma que cuando se puso la etiqueta, aunque hay una parte del archivo que la etiqueta no protege.' : 'Es la misma que cuando se puso la etiqueta.');
+    else pon('No sabemos si cambió después', r.formato === 'vídeo' || r.formato === 'HEIC' || r.formato === 'AVIF' ? 'En este formato no lo podemos comprobar.' : 'La etiqueta no trae lo necesario para comprobarlo.');
+    const firma = r.intacta ? 'La firma es correcta. No hemos comprobado si quien firma es de verdad esa empresa.' : r.intacta === false ? 'La firma no es correcta.' : 'No hemos podido comprobar la firma.';
+    pon('Quién la puso', [(r.firma.quien ? 'Pone «' + r.firma.quien + '».' : 'No lo dice.') + (r.programa && r.programa !== r.firma.quien ? ' Programa: ' + r.programa + '.' : ''), firma]);
+    if (r.firma.fecha) pon('Cuándo', 'Pone que se firmó el ' + dia(r.firma.fecha) + '. Es el día de la etiqueta, que puede ser posterior a la imagen. Esta fecha no la comprobamos.');
+    if (r.autor) pon('Autor', 'Pone «' + r.autor + '». Lo escribió quien usó el programa: no está comprobado.');
+    if (r.historia.length) p.push({ t: 'Qué le hicieron, por orden', lista: r.historia.map(h => h.t + (h.con ? ', con ' + h.con : '') + '.') });
+    return { titulo: mal ? 'Lleva etiqueta, pero no cuadra' : TITULO[r.dice], nota: mal ? 'Decía esto: «' + TITULO[r.dice].replace(/^La etiqueta dice que (.)/, (x, l) => l.toUpperCase()) + '».' : r.dice === 'otro' ? 'No dice que se usara IA. Tampoco demuestra que no se usara.' : 'Lo declara el propio archivo. Abajo tienes quién lo dice y si la imagen sigue igual.', p };
+  }
+
+  async function mira(f, ejemplo) {
+    if (!f) return;
+    const mio = ++turno;
+    $('elegir').disabled = $('ejemplo').disabled = true; $('elegir').textContent = 'Mirando…';
+    let r = { estado: 'error' }; const grande = f.size > MAXIMO;
+    try { if (!grande) r = await EscudoEtiqueta.leer(new Uint8Array(await f.arrayBuffer())); } catch (e) { console.error(e); r = { estado: 'rota' }; }
+    if (mio !== turno) return;
+    const x = explica(r);
+    $('elegir').disabled = $('ejemplo').disabled = false; $('elegir').textContent = 'Elegir otra imagen';
+    $('titulo').textContent = x.titulo;
+    $('nota').textContent = grande ? 'Es demasiado grande: el máximo son 100 MB.' : (ejemplo ? 'Este animal no existe: lo hicimos con la IA de Google. ' : '') + x.nota;
+    $('pistas').replaceChildren(...x.p.map(p => {
+      const d = crea('div'); d.className = 'pista' + (p.mal ? ' mal' : ''); d.append(crea('h3', p.t));
+      if (p.lista) { const o = crea('ol'); o.append(...p.lista.map(t => crea('li', t))); d.append(o); } else d.append(...p.d.map(t => crea('p', t)));
+      return d;
+    }));
+    $('todo').hidden = !r.tecnico; $('todo').open = false; $('crudo').textContent = r.tecnico ? JSON.stringify(r.tecnico, null, 2).slice(0, 200000) : '';
+    if (url) URL.revokeObjectURL(url); url = '';
+    $('foto').hidden = true;
+    if (r.estado !== 'error' && r.formato !== 'vídeo') { url = URL.createObjectURL(f); $('foto').onload = () => { $('foto').hidden = false; }; $('foto').src = url; }
+    $('resultado').hidden = false;
+    $('resultado').scrollIntoView({ behavior: 'instant' });
+    $('resultado').focus({ preventScroll: true });
+    if (window.EscudoAnalitica && !ejemplo) EscudoAnalitica.evento('etiqueta', { resultado: r.estado === 'si' ? r.dice : r.estado });
+  }
+
+  $('elegir').onclick = () => $('archivo').click();
+  $('archivo').onchange = e => { mira(e.target.files[0]); e.target.value = ''; };
+  $('ejemplo').onclick = async () => {
+    $('ejemplo').disabled = true; $('ejemplo').textContent = 'Abriendo el ejemplo…';
+    try { const q = await fetch('ejemplo-etiqueta.jpeg'); if (!q.ok) throw new Error(q.status); await mira(await q.blob(), true); $('ejemplo').textContent = 'Ver un ejemplo'; }
+    catch (e) { console.error(e); $('ejemplo').textContent = 'No se ha podido abrir. Probar otra vez'; }
+    $('ejemplo').disabled = false;
+  };
+  addEventListener('dragover', e => { e.preventDefault(); $('panel').classList.add('sobre'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('panel').classList.remove('sobre'); });
+  addEventListener('drop', e => { e.preventDefault(); $('panel').classList.remove('sobre'); mira(e.dataTransfer.files[0]); });
+})();
+</script>
+</body>
+</html>
