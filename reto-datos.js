@@ -2,6 +2,33 @@
    Fotos en vertical (3 de ancho por 5 de alto); vídeos en horizontal (16:9), sin sonido y con su portada .jpg.
    El nombre del archivo no debe delatar la respuesta. Con «desde», el reto aparece solo a partir de esa hora. */
 window.RETOS = [{
+  id: 'ballenas',
+  video: true,
+  titulo: '¿Qué ballena es real?',
+  texto: 'Una de estas ballenas no existe. Toca el vídeo que creas que es de verdad.',
+  fotos: [
+    {
+      letra: 'A', src: 'reto-ballenas-a.mp4', portada: 'reto-ballenas-a.jpg', real: false,
+      alt: 'Ballena que asoma medio cuerpo fuera del mar al atardecer',
+      etiqueta: 'Hecho con IA',
+      explica: 'Esta ballena no existe. La creó Veo 3, un programa de IA de Google. Una pista: fíjate en el agua que la rodea al subir, que forma un arco casi perfecto.'
+    },
+    {
+      letra: 'B', src: 'reto-ballenas-b.mp4', portada: 'reto-ballenas-b.jpg', real: true,
+      alt: 'Cola de una ballena que golpea el mar y levanta mucha espuma',
+      etiqueta: 'Real',
+      explica: 'Es una ballena jorobada golpeando el agua con la cola, grabada a cámara lenta en Islandia el 1 de agosto de 2023. Lo hacen para comunicarse o para buscar comida, según se cree. Sabemos que es real porque sabemos quién la grabó y dónde.',
+      credito: {
+        que: 'Vídeo',
+        autor: 'Giles Laurent',
+        licencia: 'CC BY-SA 4.0',
+        licenciaUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.es',
+        url: 'https://commons.wikimedia.org/wiki/File:032_Humpback_whale_lobtailing_in_slow_motion_Video_by_Giles_Laurent.webm',
+        cambios: 'recortado, acortado y sin sonido'
+      }
+    }
+  ]
+}, {
   id: 'lugares',
   desde: '2026-12-31T17:00:00+01:00',
   video: true,
