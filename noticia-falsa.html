@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a11">
+<title>Cómo saber si una noticia es falsa: pega el titular | EscudoIA</title>
+<meta name="description" content="Pega el titular, el mensaje o el enlace. Mira si la web es de verdad de ese periódico y busca la noticia en Maldita, Newtral y EFE Verifica.">
+<link rel="canonical" href="https://escudoiapp.com/noticia-falsa.html">
+<meta property="og:title" content="¿Esta noticia es falsa?">
+<meta property="og:description" content="Pega el titular o el enlace y mira qué comprobar antes de compartirla.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escudoiapp.com/noticia-falsa.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+<style>
+.panel>form>label,#sale h2{display:block;font:700 24px/1.15 'Chakra Petch',sans-serif;margin:0 0 12px;color:var(--t)}
+.panel textarea,.panel input{display:block;width:100%;min-height:56px;padding:12px 16px;border:1.5px solid #56627a;border-radius:12px;background:var(--f);color:var(--t);font:500 17px/1.4 Inter,sans-serif}
+.panel textarea{min-height:120px;margin-bottom:12px;resize:vertical}
+.panel textarea::placeholder{color:#9aa6ba}
+#sale:not(:empty){padding-top:28px;outline:0}
+#sale h2{margin:26px 0 8px}#sale h2:first-child{margin-top:0}
+#sale p,#sale li{font-size:16px;color:#d5dce8}#sale p{margin:0 0 10px}
+#sale ul{margin:0 0 10px;padding-left:20px}#sale li{margin:8px 0}#sale li b{color:var(--t);overflow-wrap:anywhere}
+#sale label{display:block;margin-bottom:8px;font-size:16px;color:#d5dce8}
+.botones{display:grid;gap:10px;margin:12px 0}
+.botones .boton.otro{margin:0;min-height:52px}
+.pasos{margin:0;padding-left:22px;color:var(--s)}.pasos li{margin:12px 0}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="./" aria-label="EscudoIA, ir al inicio"><svg width="34" height="40" viewBox="0 0 46 56" aria-hidden="true"><path d="M3 3h40v27c0 12-9 19-20 24C12 49 3 42 3 30z" fill="#0a0e17" stroke="#39FF88" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 13h20v4.6H17.6V25h11v4.6h-11V38H20v4.4h-7z" fill="#39FF88"/><path d="M22 38h4v4.4h-4z" fill="#27a25c"/><path d="M28 38h3v4.4h-3z" fill="#1c613b"/></svg><span>Escudo<b>IA</b></span></a>
+</div></header>
+
+<main class="w">
+<h1>¿Esta noticia es falsa?</h1>
+<p class="intro">Pega el titular, el mensaje o el enlace. Te decimos qué mirar y te preparamos la búsqueda en quienes comprueban noticias.</p>
+
+<div class="panel">
+<form id="mirar">
+<label for="texto">Pega la noticia aquí</label>
+<textarea id="texto" maxlength="5000" placeholder="El titular, el mensaje que te llegó o el enlace" autocomplete="off" spellcheck="false"></textarea>
+<button class="boton" type="submit">Mirar la noticia</button>
+</form>
+<p>No abrimos el enlace. Lo que pegas no sale de tu dispositivo.</p>
+<div id="sale" tabindex="-1"></div>
+</div>
+
+<section class="texto">
+<h2>Periódicos copiados</h2>
+<p>Hay webs que copian el nombre y el aspecto de un periódico para vender inversiones falsas. Suelen llevar una <b>entrevista inventada con un famoso</b>.</p>
+<p>Maldita.es estudió estas webs en 2026. El más copiado era <b>El Mundo, con 55 casos</b>. Después iba RTVE, con ocho. <a href="https://maldita.es/investigaciones/20260708/anatomia-falsos-articulos-famosos-plataformas-inversion/" rel="noopener">Leer el estudio</a>.</p>
+<p>Si una noticia te lleva a dejar tu teléfono para ganar dinero, ciérrala.</p>
+</section>
+
+<section class="texto">
+<h2>Cómo comprobarla</h2>
+<ol class="pasos">
+<li><b>Mira la dirección de la web,</b> no el logo. El logo se copia en un momento.</li>
+<li><b>Busca el titular en otros medios.</b> Si es algo muy grande y solo lo cuenta una web, espera.</li>
+<li><b>Mira la fecha.</b> Muchas noticias son de verdad, pero de hace años.</li>
+<li><b>Lee más que el titular.</b> A veces el texto dice otra cosa.</li>
+<li><b>Comprueba la foto.</b> Puede ser de otro sitio: <a href="foto-de-internet.html">¿Esta foto es de internet?</a> O estar hecha por una máquina: <a href="imagenes-ia-reales.html">imágenes de IA que parecen reales</a>.</li>
+</ol>
+</section>
+
+<section class="texto">
+<h2>Si te llegó por WhatsApp</h2>
+<p>Maldita.es tiene un número para eso: <b>+34 644 229 319</b>. Les mandas lo que te ha llegado y te responden si ya lo han comprobado.</p>
+<p>Si ya la habías compartido y es falsa, avisa en el mismo grupo. Con una frase basta: «Lo que mandé antes no es verdad».</p>
+</section>
+
+<section class="texto">
+<h2>Preguntas</h2>
+<details><summary>¿Por qué no decís si es verdad o mentira?</summary><p>Porque un programa no puede saberlo leyendo el texto. Para eso hay que llamar, buscar documentos y preguntar. Lo hacen periodistas, y por eso te llevamos a ellos.</p></details>
+<details><summary>No sale en los verificadores. ¿Es verdad?</summary><p>No se sabe. Puede que nadie la haya comprobado todavía. Prueba con menos palabras y busca si la cuentan otros medios.</p></details>
+<details><summary>La web es de un periódico conocido. ¿Me la creo?</summary><p>Quiere decir que no es una copia. Los periódicos también se equivocan, así que, si es importante, mira si otros lo cuentan.</p></details>
+<details><summary>¿Y si era una broma?</summary><p>Hay webs de humor que parecen noticias, como El Mundo Today o HayNoticia. Su gente lo sabe, pero la captura corre sola y mucha gente la cree.</p></details>
+<details><summary>¿Se puede saber si la escribió una IA?</summary><p>No con seguridad. Además, una IA puede escribir algo cierto y una persona puede escribir una mentira. Importa más quién lo firma y de dónde sale.</p></details>
+<details><summary>¿Guardáis lo que pego?</summary><p>No. Se mira en tu dispositivo. Solo si tocas un botón de búsqueda, esas palabras van a la web que elijas.</p></details>
+</section>
+
+<section class="texto">
+<p>La lista de medios es corta y no dice cuáles son mejores. La revisamos el 1 de enero de 2027. No tenemos relación con ningún medio ni verificador.</p>
+</section>
+</main>
+
+<footer><div class="w">
+<a href="./">Inicio</a>
+<a href="captura-whatsapp-falsa.html">¿Esta captura de WhatsApp es falsa?</a>
+<a href="imagenes-ia-reales.html">Imágenes de IA que parecen reales</a>
+<a href="que-es-un-deepfake.html">Qué es un deepfake</a>
+<a href="privacidad.html">Privacidad</a>
+<button type="button" class="enlace" data-cookies>Cookies</button>
+</div></footer>
+
+<script src="analitica.js"></script>
+<script>
+(function () {
+  // Webs de medios, abiertas una a una el 1 ene 2027.
+  const MEDIOS = { 'elpais.com': 'El País', 'elmundo.es': 'El Mundo', 'abc.es': 'ABC', 'lavanguardia.com': 'La Vanguardia', 'elperiodico.com': 'El Periódico', '20minutos.es': '20 Minutos', 'elconfidencial.com': 'El Confidencial', 'eldiario.es': 'elDiario.es', 'elespanol.com': 'El Español', 'larazon.es': 'La Razón', 'publico.es': 'Público', 'rtve.es': 'RTVE', 'efe.com': 'la agencia EFE', 'europapress.es': 'Europa Press', 'antena3.com': 'Antena 3', 'lasexta.com': 'laSexta', 'telecinco.es': 'Telecinco', 'cuatro.com': 'Cuatro', 'cadenaser.com': 'la Cadena SER', 'ondacero.es': 'Onda Cero', 'cope.es': 'COPE', 'marca.com': 'Marca', 'as.com': 'AS', 'sport.es': 'Sport', 'mundodeportivo.com': 'Mundo Deportivo', 'huffingtonpost.es': 'El HuffPost', 'okdiario.com': 'OKdiario', 'infolibre.es': 'infoLibre', 'elcorreo.com': 'El Correo', 'lavozdegalicia.es': 'La Voz de Galicia', 'telemadrid.es': 'Telemadrid', '3cat.cat': '3Cat', 'ara.cat': 'Ara', 'bbc.com': 'la BBC', 'bbc.co.uk': 'la BBC', 'cnn.com': 'CNN', 'dw.com': 'DW', 'france24.com': 'France 24', 'infobae.com': 'Infobae' };
+  const COMPRUEBAN = { 'verifica.efe.com': 'EFE Verifica', 'maldita.es': 'Maldita.es', 'newtral.es': 'Newtral', 'chequeado.com': 'Chequeado', 'colombiacheck.com': 'Colombiacheck' };
+  const HUMOR = { 'elmundotoday.com': 'El Mundo Today', 'haynoticia.es': 'HayNoticia' };
+  const REDES = ['facebook.com', 'fb.watch', 'instagram.com', 'tiktok.com', 'x.com', 'twitter.com', 't.co', 'youtube.com', 'youtu.be', 't.me', 'whatsapp.com', 'threads.net', 'threads.com'];
+  const CORTOS = ['bit.ly', 'tinyurl.com', 'goo.gl', 'is.gd', 'ow.ly', 'cutt.ly', 'acortar.link', 'rebrand.ly', 'n9.cl'];
+  const SENALES = [
+    [/antes de que (la |lo |las |los |nos )?(\S+ )?(borren|quiten|censuren|eliminen|silencien)|no quieren que (lo )?(sepas|se sepa)|(nadie|ning[uú]n medio|los medios|la tele|las noticias) (no )?(te )?(lo )?(cuenta|cuentan|dice|dicen|calla|callan|oculta|ocultan)/i, 'Dice que alguien lo esconde.', 'Es una forma de que no busques si otros lo cuentan.'],
+    [/m[aá]xima difusi[oó]n|(comp[aá]rt|p[aá]sa|reenv[ií]a|difund)\S*lo(?![\p{L}])|(comparte|comparta|compartid|reenv[ií]a|reenv[ií]e|difunde|pasa) (esto|este mensaje|a todos|a tus|con todos|por favor)/iu, 'Te pide que lo compartas.', 'Una noticia normal no lo necesita.'],
+    [/urgente|[uú]ltima hora|no te lo vas a creer|incre[ií]ble|impactante|gran esc[aá]ndalo|conmociona|atenci[oó]n[!:]|alerta[!:]/i, 'Usa palabras de alarma.', 'Meten prisa para que no pienses.'],
+    [/bitcoin|cript[oa]|plataforma de inversi|invert(ir|ido|i[oó]) (solo )?\d|ingresos pasivos|ganar dinero|dinero f[aá]cil|hacerse ric|se hizo ric/i, 'Habla de ganar dinero.', 'Si sale un famoso y te piden tus datos, suele ser una estafa.'],
+    [/me lo (ha|han) (mandado|pasado|dicho|contado)|(un|una) (amig[oa]|prim[oa]|conocid[oa]|familiar|vecin[oa]|cu[nñ]ad[oa]) (m[ií][oa]|de|que|m[eé]dic|polic)|seg[uú]n (dicen|expertos|cient[ií]ficos|un estudio|fuentes)(?! (de|del|publicad))|dicen que/i, 'No dice bien de dónde sale.', 'Busca un nombre, un lugar o un documento que se pueda mirar.']
+  ];
+  const VACIAS = new Set('para como este esta esto estos estas pero porque cuando donde desde hasta sobre entre todos todas todo toda solo muy mas menos tambien tiene tienen hace hacen sido sera seran estan esta fue son una unos unas con por que los las del sus segun urgente ultima hora atencion increible comparte compartelo difunde difusion maxima mensaje noticia noticias antes despues ahora hoy ayer quien cual contra tras ante sin nos les han hay era van ver dice dicen mira pone aqui dime leer mandado mandaron borren quiten revela creer html www https http index news nuevo nueva'.split(' '));
+  const $ = id => document.getElementById(id);
+  const crea = (t, x, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e; };
+  const punto = (a, b) => { const li = crea('li'); li.append(crea('b', a), ' ' + b); return li; };
+  const llano = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const de = (lista, h) => Object.keys(lista).find(k => h === k || h.endsWith('.' + k));
+  const dominio = u => { try { return new URL(u).hostname.replace(/\.$/, ''); } catch (e) { return ''; } };
+
+  function enlaces(t) {
+    const urls = [];
+    const resto = t.replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g, '').replace(/https?:\/\/[^\s<>"«»]+|(?<![\p{L}\p{N}@.\/-])(?:[\p{L}\p{N}-]+\.)+(?:com|es|net|org|info|cat|eu|digital|online|site|xyz|top|live|news|click|shop|store|club|pro|co|io|me|mx|ar|cl|pe|uk|watch|be|ly|gd|link|cc|ru|website|space|today)(?:\.[a-z]{2})?(?![\p{L}\p{N}])(?:[\/?#][^\s<>"«»]*)?/giu, u => {
+      u = u.replace(/[.,;:!?)\]]+$/, ''); urls.push(/^https?:/i.test(u) ? u : 'https://' + u); return ' ';
+    });
+    return { urls: urls.filter(dominio), resto: resto.trim() };
+  }
+
+  // Distancia de una sola letra: «elpaiis», «e1mundo».
+  function casi(a, b) {
+    if (a === b) return true;
+    if (Math.abs(a.length - b.length) > 1 || b.length < 6) return false;
+    let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    const x = a.slice(i), y = b.slice(i);
+    return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1);
+  }
+  // Palabras de uso común: «marca-personal.com» no imita a Marca.
+  const CORRIENTES = ['marca', 'sport', 'cuatro', 'publico', 'elcorreo', 'abc', 'as', 'dw', 'ara', 'efe', 'cope', '3cat'];
+  function parecido(h) {
+    const trozos = h.split('.').slice(0, -1), pegado = trozos.join('').replace(/-/g, '');
+    return Object.keys(MEDIOS).find(k => {
+      const n = k.split('.')[0];
+      // «abc.es.otra-cosa.info» empieza como el periódico, pero manda el final.
+      if (('.' + h).includes('.' + k + '.') && !/^\.\w\w$/.test(('.' + h).split('.' + k).pop())) return true;
+      if (CORRIENTES.includes(n)) return false;
+      return n.length < 6 ? trozos.some(t => t.split('-').includes(n)) : pegado.includes(n) || trozos.some(t => casi(t.replace(/-/g, ''), n));
+    });
+  }
+  function web(h) {
+    let k;
+    if ((k = de(HUMOR, h))) return ['Es de ' + HUMOR[k] + ', una web de humor.', 'Lo que cuenta es broma.'];
+    if ((k = de(COMPRUEBAN, h))) return ['Es la web de ' + COMPRUEBAN[k] + '.', 'Se dedican a comprobar noticias.'];
+    if ((k = de(MEDIOS, h))) return ['Es la web de ' + MEDIOS[k] + '.', 'No es una copia. Aun así, mira la fecha y si otros lo cuentan.'];
+    if (REDES.some(r => h === r || h.endsWith('.' + r))) return ['Es una red social.', 'Ahí escribe cualquiera. Busca quién lo contó primero.'];
+    if (CORTOS.includes(h)) return ['Es un enlace corto.', 'No se ve a dónde lleva. Mejor busca el titular.'];
+    if ((k = parecido(h))) return ['Se parece a ' + MEDIOS[k] + ', pero no es su web.', 'La suya es ' + k + '. Puede ser otro medio con un nombre parecido. Pero si dice ser ' + MEDIOS[k] + ', es una copia: no pongas tus datos.'];
+    return ['No está en nuestra lista.', 'Puede ser un medio pequeño o de otro país, o una web inventada. Mira quién la firma.'];
+  }
+
+  // Cuatro palabras bastan: con más, los buscadores no encuentran nada.
+  function claves(resto, urls) {
+    const sacar = t => {
+      const vistas = new Set(), p = (t.match(/[\p{L}\p{N}]+/gu) || []).filter(x => { const l = llano(x), n = l.length > 3 && !VACIAS.has(l) && !/^\d+$/.test(l) && !vistas.has(l); vistas.add(l); return n; });
+      const grita = t === t.toUpperCase();
+      const nota = (x, i) => (!grita && i && /^\p{Lu}/u.test(x) ? 20 : 0) + Math.min(x.length, 12);
+      return p.map((x, i) => ({ x, i, n: nota(x, i) })).sort((a, b) => b.n - a.n).slice(0, 4).sort((a, b) => a.i - b.i).map(o => o.x).join(' ');
+    };
+    const r = sacar(resto);
+    for (const u of urls) {
+      let trozo = ''; try { trozo = decodeURIComponent(new URL(u).pathname); } catch (e) { continue; }
+      trozo = trozo.split('/').filter(x => x.split(/[-_]/).length > 1 && /[a-z]{4}/i.test(x)).pop() || '';
+      const s = sacar(trozo.replace(/\.\w+$/, '').replace(/[-_]/g, ' ').replace(/\b(?=\w*\d)\w{6,}\b/g, ' '));
+      if (s.includes(' ')) return s;
+    }
+    return r;
+  }
+  const BUSCAN = [
+    ['Buscar en Maldita.es', q => 'https://maldita.es/buscar/' + encodeURIComponent(q)],
+    ['Buscar en Newtral', q => 'https://www.newtral.es/?s=' + encodeURIComponent(q)],
+    ['Buscar en EFE Verifica', q => 'https://verifica.efe.com/?s=' + encodeURIComponent(q)],
+    ['Buscar en otros países', q => 'https://toolbox.google.com/factcheck/explorer/search/' + encodeURIComponent(q) + ';hl=es']
+  ];
+
+  $('mirar').onsubmit = e => {
+    e.preventDefault();
+    const t = $('texto').value.trim(), sale = $('sale');
+    if (t.length < 4) { sale.replaceChildren(crea('p', 'Pega primero el titular, el mensaje o el enlace.')); return $('texto').focus(); }
+    const { urls, resto } = enlaces(t), f = document.createDocumentFragment();
+    const casas = [...new Set(urls.map(dominio))];
+    if (casas.length) {
+      const ul = crea('ul'); casas.slice(0, 5).forEach(h => { const [a, b] = web(h.replace(/^www\./, '')), li = crea('li'); li.append(crea('b', h.replace(/^www\./, '')), crea('br'), a + ' ' + b); ul.append(li); });
+      f.append(crea('h2', casas.length > 1 ? 'De quién son las webs' : 'De quién es la web'), ul);
+    }
+    const s = resto ? SENALES.filter(x => x[0].test(resto)) : [];
+    const gritos = (resto.match(/\p{Lu}{4,}/gu) || []).length > 3 || /[!¡]{2,}|!.*!.*!/s.test(resto);
+    if (s.length || gritos) {
+      const ul = crea('ul'); s.forEach(x => ul.append(punto(x[1], x[2])));
+      if (gritos) ul.append(punto('Grita.', 'Muchas mayúsculas o exclamaciones. Un medio serio no suele escribir así.'));
+      f.append(crea('h2', 'Qué llama la atención'), ul, crea('p', 'Son señales para ir despacio. No demuestran que sea falsa.'));
+    } else if (resto.length > 20) f.append(crea('h2', 'El texto'), crea('p', 'No vemos frases típicas de engaño. Eso no demuestra que sea verdad.'));
+    const q = crea('input'), pal = claves(resto, urls), lab = crea('label', pal ? 'Buscaremos estas palabras. Puedes cambiarlas:' : 'Escribe dos o tres palabras del titular:'), bs = crea('div', '', 'botones');
+    q.id = 'claves'; q.type = 'text'; q.maxLength = 100; q.value = pal; lab.htmlFor = 'claves';
+    BUSCAN.forEach(([x, url]) => {
+      const a = crea('a', x, 'boton otro'); a.target = '_blank'; a.rel = 'noopener noreferrer'; a.href = url(q.value.trim());
+      a.onclick = ev => { const v = q.value.trim(); if (!v) { ev.preventDefault(); q.focus(); } else a.href = url(v); };
+      bs.append(a);
+    });
+    f.append(crea('h2', 'Mira si ya la han comprobado'), lab, q, bs, crea('p', 'Al tocar un botón se abre esa web y recibe esas palabras. Si no sale nada, prueba con menos.'));
+    sale.replaceChildren(f);
+    sale.focus({ preventScroll: true });
+    sale.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  };
+  $('texto').oninput = () => $('sale').replaceChildren();
+})();
+</script>
+</body>
+</html>
