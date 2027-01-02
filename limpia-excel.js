@@ -1,9 +1,10 @@
 /* EscudoIA: enseña y quita los datos ocultos de un Excel (.xlsx, .xlsm). Todo dentro del navegador.
-   Necesita detector.js, limpiador.js (fotos) y limpia-word.js (ZIP y fichas comunes).
+   Necesita detector.js, limpiador.js (fotos), limpia-word.js (ZIP y fichas comunes) y borra-excel.js (borrar lo escondido).
    Uso: const r = await EscudoExcel.mirar(bytes)
    r = { estado: 'ok'|'nada'|'firmado'|'viejo'|'binario'|'otro'|'no'|'raro', lleva:[{t,v}], escondido:[{t,v}], comentarios:[{q,t}], avisos:[texto] }
-   const blob = await r.limpia({ comentarios: true (quitarlos), mostrar: true (dejar a la vista lo escondido) })
-   Lo escondido no se borra: puede haber fórmulas que lo usen. Las celdas no se tocan y al final se comparan una a una. */
+   const blob = await r.limpia({ comentarios: true (quitarlos), mostrar: true (dejar a la vista lo escondido), borrar: true (borrar lo escondido) })
+   Con borrar, blob.informe cuenta qué se ha borrado y qué no. Si no se puede, el error lleva `motivo`, escrito para la persona.
+   Sin borrar, las celdas no se tocan y al final se comparan una a una. */
 (function (global) {
   'use strict';
   const { abreZip, lee, suma, entrada, cierraZip, xml, cierraXml, etiquetas, destino, deFicha, deEmpresa, RUTA, CAB } = global.EscudoWord.util;
@@ -23,10 +24,27 @@
   // Todo lo que hay en las celdas: referencia, tipo, fórmula y valor. Sirve para comprobar que la copia dice lo mismo.
   function celdas(t) { const s = /<(?:\w+:)?sheetData\b[^>]*>([\s\S]*)<\/(?:\w+:)?sheetData>/.exec(t); return s ? s[1].replace(/<(?:\w+:)?row\b[^>]*>/g, m => '<fila ' + (atrib(m, 'r') || '') + '>') : ''; }
 
+  // Fichas de comentarios: cada programa las pone donde quiere, así que también se mira de qué tipo dicen ser
+  function notasDe(z, fichas) {
+    const s = new Set([...z.keys()].filter(n => COMENTARIOS.test(n))), t = fichas.get('[Content_Types].xml');
+    if (t) local(xml(t), 'Override').forEach(e => { if (/[./](comments|threadedcomments|person)\+xml$/i.test(e.getAttribute('ContentType') || '')) s.add((e.getAttribute('PartName') || '').replace(/^\//, '')); });
+    return s;
+  }
+
   // Una nota antigua se dibuja con VML. En el mismo archivo puede haber botones, que no hay que perder.
+  // Cada programa escribe las etiquetas con su prefijo (v:shape, ns0:shape): se buscan por lo que son, no por cómo se escriben.
+  const ES_NOTA = /ObjectType\s*=\s*["']Note["']/;
+  const DIBUJO = 'urn:schemas-microsoft-com:vml', DE_EXCEL = 'urn:schemas-microsoft-com:office:excel';
   function sinNotas(t) {
-    const formas = [...t.matchAll(/<v:shape\b[\s\S]*?<\/v:shape>/g)], notas = formas.filter(m => /ObjectType="Note"/.test(m[0]));
-    if ((t.match(/ObjectType="Note"/g) || []).length !== notas.length) falla('notas');
+    let d = null; try { d = xml(t); } catch (e) { return sinNotasSuelto(t); } // algunos dibujos antiguos no son XML correcto
+    const datos = [...d.getElementsByTagNameNS(DE_EXCEL, 'ClientData')], notas = datos.filter(e => e.getAttribute('ObjectType') === 'Note'), formas = notas.map(e => e.parentElement);
+    if (!notas.length || formas.some(e => !e || e.namespaceURI !== DIBUJO)) falla('notas');
+    formas.forEach(e => e.remove());
+    return ['shape', 'group', 'rect', 'oval', 'line', 'roundrect', 'polyline', 'curve', 'arc', 'image'].some(n => d.getElementsByTagNameNS(DIBUJO, n).length) ? new XMLSerializer().serializeToString(d.documentElement) : null;
+  }
+  function sinNotasSuelto(t) {
+    const formas = [...t.matchAll(/<v:shape\b[\s\S]*?<\/v:shape>/g)], notas = formas.filter(m => ES_NOTA.test(m[0]));
+    if ((t.match(new RegExp(ES_NOTA.source, 'g')) || []).length !== notas.length) falla('notas');
     if (notas.length === (t.match(/<x:ClientData\b/g) || []).length && notas.length === formas.length && !/<v:(group|rect|oval|line|roundrect)\b/.test(t)) return null;
     let r = t; notas.forEach(m => { r = r.replace(m[0], ''); }); return r;
   }
@@ -73,12 +91,12 @@
       }
 
       // Comentarios y notas
-      const personas = new Map();
-      for (const [n, t] of fichas) if (/^xl\/persons\//.test(n)) local(xml(t), 'person').forEach(p => { personas.set(p.getAttribute('id'), p.getAttribute('displayName') || ''); gente.add(p.getAttribute('displayName') || ''); });
+      const personas = new Map(), notas = notasDe(z, fichas);
+      for (const [n, t] of fichas) if (/^xl\/persons\//.test(n) || (notas.has(n) && /<(?:\w+:)?personList\b/.test(t))) local(xml(t), 'person').forEach(p => { personas.set(p.getAttribute('id'), p.getAttribute('displayName') || ''); gente.add(p.getAttribute('displayName') || ''); });
       for (const [n, t] of fichas) {
-        if (!COMENTARIOS.test(n) || /persons/.test(n)) continue;
+        if (!notas.has(n) || /persons/.test(n)) continue;
         const d = xml(t);
-        if (/threaded/i.test(n)) local(d, 'threadedComment').forEach(c => comentarios.push({ q: personas.get(c.getAttribute('personId')) || '', t: local(c, 'text').map(x => x.textContent).join('').trim() }));
+        if (local(d, 'threadedComment').length) local(d, 'threadedComment').forEach(c => comentarios.push({ q: personas.get(c.getAttribute('personId')) || '', t: local(c, 'text').map(x => x.textContent).join('').trim() }));
         else {
           const a = local(d, 'author').map(x => x.textContent.trim());
           a.forEach(x => { if (!/^tc=/.test(x)) gente.add(x); });
@@ -114,23 +132,29 @@
       if ([...z.keys()].some(n => /^docProps\/thumbnail\./i.test(n))) pon('Miniatura', 'Una imagen de la primera hoja, que puede ser de una versión anterior.');
 
       const hay = r => [...z.keys()].some(n => r.test(n));
-      if (tablas) avisos.push('Hay una tabla dinámica. Puede guardar una copia de todos los datos de los que salió, aunque hayas borrado esa hoja. No la quitamos.');
+      if (tablas) avisos.push('Hay una tabla dinámica. Puede guardar una copia de todos los datos de los que salió, aunque hayas borrado esa hoja. Solo la quitamos si salió de algo escondido y eliges borrarlo.');
       if (hay(/^xl\/externalLinks\//)) avisos.push('Hay fórmulas que usan otro archivo de Excel. Dentro queda una copia de esos valores. No la quitamos. Si la copia limpia pide actualizar enlaces, elige que no.');
       if (hay(/^xl\/(connections\.xml|queryTables\/|model\/)/) || [...fichas].some(([n, t]) => /^customXml\/item\d+\.xml$/.test(n) && /DataMashup/.test(t.slice(0, 400)))) avisos.push('Trae datos de otro sitio, como una base de datos o una web. Puede llevar dentro la dirección. No la quitamos.');
       if (hay(/^xl\/embeddings\//)) avisos.push('Lleva dentro otros archivos, como un Word. No los limpiamos.');
       if (hay(/vbaProject\.bin$/i)) avisos.push('Lleva macros, que son pequeños programas. No las tocamos.');
       if (ia) avisos.push('Una imagen de dentro dice que se hizo con IA. Esa marca la dejamos en su sitio.');
       if (sinMirar) avisos.push(sinMirar === 1 ? 'Hay una imagen que no hemos podido limpiar. Se queda como estaba.' : 'Hay ' + sinMirar + ' imágenes que no hemos podido limpiar. Se quedan como estaban.');
-      return { estado: lleva.length || escondido.length || comentarios.length ? 'ok' : 'nada', lleva, escondido, comentarios, avisos, limpia: q => limpia({ z, fichas, fotos, hojas, macros: hay(/vbaProject\.bin$/i) }, q || {}) };
+      return { estado: lleva.length || escondido.length || comentarios.length ? 'ok' : 'nada', lleva, escondido, comentarios, avisos, limpia: q => limpia({ z, fichas, fotos, hojas, notas, macros: hay(/vbaProject\.bin$/i) }, q || {}) };
     } catch (e) { console.warn(e); return { estado: 'raro', motivo: e.message }; }
   }
   const enlacesDe = t => [...xml(t).documentElement.children].map(e => ({ tipo: e.getAttribute('Type') || '', a: e.getAttribute('Target') || '', externo: e.getAttribute('TargetMode') === 'External' }));
 
-  async function limpia({ z, fichas, fotos, hojas, macros }, { comentarios, mostrar }) {
+  async function limpia({ z, fichas, fotos, hojas, notas, macros }, { comentarios, mostrar, borrar }) {
     const f = new Map(fichas), fuera = new Set();
-    for (const n of z.keys()) if (/^docProps\/(custom\.xml|thumbnail\.)/i.test(n) || /^(docMetadata|xl\/revisions|xl\/printerSettings)\//.test(n) || (comentarios && COMENTARIOS.test(n))) fuera.add(n);
+    for (const n of z.keys()) if (/^docProps\/(custom\.xml|thumbnail\.)/i.test(n) || /^(docMetadata|xl\/revisions|xl\/printerSettings)\//.test(n) || (comentarios && notas.has(n))) fuera.add(n);
     for (const n of deEmpresa(fichas)) { const i = /item(\d+)/.exec(n)[1]; [n, 'customXml/_rels/item' + i + '.xml.rels', 'customXml/itemProps' + i + '.xml'].forEach(k => { if (z.has(k)) fuera.add(k); }); }
-    if (comentarios) for (const [n, t] of fichas) if (/\.vml$/i.test(n) && /ObjectType="Note"/.test(t)) {
+    // Lo escondido se borra lo primero. Si había comentarios en esas celdas, se van todos.
+    let borrado = null;
+    if (borrar) {
+      borrado = global.EscudoBorra.borra({ f, fuera, z, hojas, util: global.EscudoWord.util });
+      if (borrado.info.comentarios && !comentarios) { comentarios = true; for (const n of z.keys()) if (notas.has(n)) fuera.add(n); } else borrado.info.comentarios = false;
+    }
+    if (comentarios) for (const [n, t] of fichas) if (/\.vml$/i.test(n) && !fuera.has(n) && ES_NOTA.test(t)) {
       const r = sinNotas(t);
       if (r !== null) f.set(n, r); else { fuera.add(n); if (z.has(rels(n))) fuera.add(rels(n)); }
     }
@@ -165,8 +189,8 @@
       } else if (HOJA.test(n)) {
         const [antes, resto] = parte(x, 'sheetData');
         const toca = s => etiquetas(s, e => {
-          if (/^<(?:\w+:)?legacyDrawing\b/.test(e)) return ids.has(atrib(e, 'r:id')) ? '' : e;
-          if (/^<(?:\w+:)?pageSetup\b/.test(e) && ids.has(atrib(e, 'r:id'))) return e.replace(/\sr:id="[^"]*"/, '');
+          if (/^<(?:\w+:)?legacyDrawing\b/.test(e)) return ids.has(atrib(e, '\\w+:id')) ? '' : e;
+          if (/^<(?:\w+:)?pageSetup\b/.test(e) && ids.has(atrib(e, '\\w+:id'))) return e.replace(/\s\w+:id="[^"]*"/, '');
           if (mostrar && /^<(?:\w+:)?col\b/.test(e) && si(atrib(e, 'hidden'))) return e.replace(/\shidden="[^"]*"/, '').replace(/\swidth="0(?:\.0+)?"/, ' width="10"');
           if (mostrar && /^<(?:\w+:)?sheetFormatPr\b/.test(e)) return e.replace(/\szeroHeight="[^"]*"/, '');
           return e;
@@ -176,7 +200,7 @@
       } else if (/^xl\/pivotCache\/pivotCacheDefinition/.test(n)) x = etiquetas(x, e => /^<(?:\w+:)?pivotCacheDefinition\b/.test(e) ? e.replace(/\srefreshedBy="[^"]*"/, '').replace(/\srefreshedDate(?:Iso)?="[^"]*"/g, '') : e);
       else if (/^xl\/persons\//.test(n)) x = etiquetas(x, e => /^<(?:\w+:)?person\b/.test(e) ? e.replace(/\sdisplayName="[^"]*"/, ' displayName="Autor"').replace(/\suserId="[^"]*"/, ' userId="Autor"').replace(/\sproviderId="[^"]*"/, ' providerId="None"') : e);
       else if (/^xl\/threadedComments\//.test(n)) x = etiquetas(x, e => e.replace(/\sdT="[^"]*"/, ''));
-      else if (COMENTARIOS.test(n)) {
+      else if (notas.has(n)) {
         const d = xml(x), a = local(d, 'author'), q = a.map(e => e.textContent.trim());
         local(d, 'comment').forEach(c => { const v = q[+c.getAttribute('authorId')], p = local(c, 't')[0]; if (v && p && !/^tc=/.test(v) && p.textContent.startsWith(v)) p.textContent = 'Autor' + p.textContent.slice(v.length); });
         a.forEach((e, i) => { if (!/^tc=/.test(q[i])) { nombres.add(q[i]); e.textContent = 'Autor'; } });
@@ -198,9 +222,16 @@
     const bytes = new Uint8Array(await blob.arrayBuffer()), y = abreZip(bytes);
     if (y.size !== z.size - fuera.size) falla('faltan partes');
     for (const [n, e] of y) if (suma(await lee(e)) !== e.crc) falla('copia dañada');
-    for (const h of hojas) if (celdas(aTexto(await lee(y.get(h.f))).replace(/^\uFEFF/, '')) !== celdas(fichas.get(h.f))) falla('las celdas no coinciden');
+    if (!borrado) { for (const h of hojas) if (celdas(aTexto(await lee(y.get(h.f))).replace(/^\uFEFF/, '')) !== celdas(fichas.get(h.f))) falla('las celdas no coinciden'); }
+    else { const t = new Map(); for (const [n, e] of y) if (/\.(xml|rels|vml)$/i.test(n)) t.set(n, aTexto(await lee(e)).replace(/^\uFEFF/, '')); global.EscudoBorra.comprueba(t, borrado); }
     const r = await mirar(bytes);
     if (r.estado === 'raro' || r.lleva.length || (comentarios && r.comentarios.length) || (mostrar && r.escondido.length)) falla('quedan datos: ' + (r.lleva || []).map(q => q.t).join());
+    if (borrado) {
+      const { conserva, titulos, combinadas } = borrado.info, guardadas = hojas.filter(h => conserva.has(h.nombre.toLowerCase()));
+      const quedan = r.escondido.filter(x => guardadas.some(h => x.t.endsWith('«' + h.nombre + '»')));
+      if (quedan.length !== r.escondido.length && !titulos.length && !combinadas) falla('queda algo escondido');
+      blob.informe = { ...borrado.info, conserva: guardadas.map(h => ({ hoja: h.nombre, porque: conserva.get(h.nombre.toLowerCase()) })), quedan };
+    }
     return blob;
   }
   // Separa lo de antes, las celdas y lo de después: en las celdas solo se tocan las filas escondidas

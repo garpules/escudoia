@@ -50,8 +50,10 @@ h3{margin:22px 0 10px}
 <div id="cajaEscondido" hidden><h3>Escondido, pero sigue dentro</h3><ul class="frases" id="escondido"></ul></div>
 <div id="cajaComentarios" hidden><h3>Comentarios</h3><ul class="frases" id="comentarios"></ul></div>
 <dl class="datos" id="datos"></dl>
+<label class="opcion" id="opBorrar" hidden><input type="checkbox" id="borrar"><span>Borrar también lo escondido</span></label>
 <label class="opcion" id="opMostrar" hidden><input type="checkbox" id="mostrar"><span>Dejar a la vista lo escondido en la copia, para que puedas revisarlo y borrarlo tú</span></label>
 <label class="opcion" id="opComentarios" hidden><input type="checkbox" id="quitar" checked><span>Quitar también los comentarios</span></label>
+<div id="informe" hidden><h3 id="tituloInforme">En esta copia</h3><ul class="frases" id="cambios"></ul></div>
 <button type="button" class="boton" id="guardar" hidden>Guardar la copia limpia</button>
 <p id="peso"></p>
 </section>
@@ -68,14 +70,18 @@ h3{margin:22px 0 10px}
 <p><b>Los comentarios y las notas.</b> Si prefieres dejarlos, solo quitamos los nombres de quien los escribió.</p>
 <p><b>Las carpetas de tu ordenador y la impresora.</b> Ahí suele estar tu nombre de usuario o el de tu oficina.</p>
 <p><b>Los datos de las fotos JPG, PNG y WebP.</b> Pueden guardar la cámara, el día o el lugar.</p>
-<p>Las celdas y las fórmulas no se tocan. Antes de darte la copia, comprobamos que son las mismas.</p>
+<p><b>Lo escondido, si tú lo pides.</b> Marca «Borrar también lo escondido». Las hojas ocultas se quitan enteras. Las filas y las columnas ocultas se quedan vacías, para que nada cambie de sitio.</p>
+<p>Si una fórmula a la vista usa algo que se borra, dejamos su resultado en lugar de la fórmula. Así no salen errores. También quitamos las listas desplegables y los colores que dependían de ello.</p>
+<p>Si no marcas esa opción, las celdas y las fórmulas no se tocan. En los dos casos, antes de darte la copia comprobamos que lo que se ve vale lo mismo.</p>
 </section>
 
 <section class="texto">
 <h2>Qué no quitamos</h2>
-<p><b>Las hojas, filas y columnas escondidas.</b> Puede haber fórmulas que las necesiten. Te decimos cuáles son para que decidas tú.</p>
+<p><b>Lo escondido, si no marcas la opción.</b> Puede que lo necesites para seguir trabajando. Te decimos qué es para que decidas tú.</p>
+<p><b>Una hoja escondida que usa un gráfico.</b> Si la quitamos, el gráfico se queda vacío. La dejamos y te avisamos.</p>
+<p><b>Lo escondido en algunos archivos.</b> Si lleva macros, botones de filtro o datos de otro sitio, no lo borramos y te decimos por qué.</p>
 <p><b>Lo que escondes de otra forma.</b> Por ejemplo, letras blancas sobre fondo blanco.</p>
-<p><b>La copia de una tabla dinámica.</b> Puede guardar todos los datos de los que salió. Si hay una, te avisamos.</p>
+<p><b>La copia de una tabla dinámica.</b> Puede guardar todos los datos de los que salió. Si salió de algo que borras, la dejamos como números sueltos, sin esa copia. Si no, sigue igual y te avisamos.</p>
 <p><b>Lo que se lee.</b> Si tu nombre está en una celda, en el nombre de una hoja o en el del archivo, ahí sigue.</p>
 <p><b>La marca de IA.</b> Si una imagen de dentro dice que se hizo con IA, esa marca se queda.</p>
 </section>
@@ -88,7 +94,7 @@ h3{margin:22px 0 10px}
 
 <section class="texto">
 <h2>Preguntas</h2>
-<details><summary>¿Cómo borro una hoja escondida sin romper las fórmulas?</summary><p>Marca «Dejar a la vista lo escondido» y abre la copia. Copia las celdas que quieres enviar, pégalas como valores y después borra la hoja. Así quedan los números, sin la cuenta que había detrás.</p></details>
+<details><summary>¿Cómo borro una hoja escondida sin romper las fórmulas?</summary><p>Marca «Borrar también lo escondido». Las fórmulas que usaban esa hoja se cambian por su resultado. Quedan los números, sin la cuenta que había detrás. Guarda el original, porque en la copia esos números ya no se actualizan solos.</p></details>
 <details><summary>¿Se puede hacer en el propio Excel?</summary><p>Sí, en Excel para Windows: Archivo, Información, «Comprobar si hay problemas» e «Inspeccionar documento». Hazlo sobre una copia, porque algunas cosas no se pueden recuperar.</p></details>
 <details><summary>¿Sirve una hoja con contraseña?</summary><p>Si la contraseña es para abrir el archivo, no podemos leerlo. Si solo protege una hoja, sí lo miramos: esa protección evita cambios, pero no esconde los datos.</p></details>
 <details><summary>Mi archivo acaba en .xls o .xlsb. ¿Sirve?</summary><p>No. Ábrelo con Excel, elige «Guardar como», guarda un .xlsx y prueba con ese. Si usas Google Sheets, descárgalo como «Microsoft Excel (.xlsx)».</p></details>
@@ -109,7 +115,8 @@ h3{margin:22px 0 10px}
 <script src="detector.js?v=2"></script>
 <script src="limpiador.js?v=2"></script>
 <script src="limpia-word.js?v=2"></script>
-<script src="limpia-excel.js"></script>
+<script src="borra-excel.js"></script>
+<script src="limpia-excel.js?v=2"></script>
 <script src="analitica.js"></script>
 <script>
 (function () {
@@ -136,20 +143,45 @@ h3{margin:22px 0 10px}
   }
 
   // La copia se hace y se comprueba antes de ofrecer el botón
-  const pide = () => ({ comentarios: $('quitar').checked, mostrar: !$('opMostrar').hidden && $('mostrar').checked });
+  const pide = () => ({ comentarios: $('quitar').checked, mostrar: !$('opMostrar').hidden && $('mostrar').checked, borrar: !$('opBorrar').hidden && $('borrar').checked });
+  const cosas = (n, una, varias) => n + ' ' + (n === 1 ? una : varias);
+  // Qué se ha borrado y qué no, antes de guardar
+  function cuenta(i) {
+    const v = [], pon = (t, x) => { const li = crea('li'); li.append(crea('b', t), x); v.push(li); };
+    i.conserva.forEach(x => pon('No hemos borrado lo escondido en «' + x.hoja + '»', 'Lo usa ' + x.porque + ', y sin eso se quedaría vacío. Sigue dentro.'));
+    if (i.repetidos.length) pon('También está en otro sitio', 'Esto estaba escondido, pero aparece además en otra parte del Excel y ahí sigue: ' + i.repetidos.map(corta).join(' · '));
+    if (i.hojas.length) pon(i.hojas.length === 1 ? 'Hoja borrada' : 'Hojas borradas', i.hojas.join(' · '));
+    if (i.celdas) pon('Datos borrados', cosas(i.celdas, 'celda escondida.', 'celdas escondidas.'));
+    if (i.resultados) pon('Fórmulas', cosas(i.resultados, 'fórmula usaba algo borrado. Ahora está su resultado.', 'fórmulas usaban algo borrado. Ahora está su resultado.'));
+    if (i.listas) pon('Listas desplegables', cosas(i.listas, 'quitada, porque usaba algo borrado.', 'quitadas, porque usaban algo borrado.') + ' El valor de la celda sigue.');
+    if (i.formatos) pon('Colores automáticos', cosas(i.formatos, 'regla de color quitada, porque usaba algo borrado.', 'reglas de color quitadas, porque usaban algo borrado.'));
+    if (i.dinamicas) pon('Tablas dinámicas', cosas(i.dinamicas, 'tabla dinámica se queda como números sueltos.', 'tablas dinámicas se quedan como números sueltos.'));
+    if (i.enlaces) pon('Enlaces', cosas(i.enlaces, 'enlace quitado.', 'enlaces quitados.'));
+    if (i.dibujos) pon('Dibujos borrados', cosas(i.dibujos, 'imagen o dibujo que estaba escondido.', 'imágenes o dibujos que estaban escondidos.'));
+    if (i.titulos.length) pon('Títulos de tabla', 'Una tabla necesita un título en cada columna. En lo borrado hemos puesto: ' + i.titulos.slice(0, 8).join(', ') + '.');
+    if (i.combinadas) pon('Celdas combinadas', 'Dejamos el texto de ' + cosas(i.combinadas, 'celda que empieza en lo escondido, porque se ve.', 'celdas que empiezan en lo escondido, porque se ven.'));
+    if (i.comentarios) pon('Comentarios', 'Los hemos quitado todos, porque alguno estaba en una celda borrada.');
+    $('cambios').replaceChildren(...v); $('informe').hidden = !v.length;
+  }
   let intento = 0;
   async function prepara() {
     const mio = ++intento, q = pide();
     copia = null; $('guardar').hidden = false; $('guardar').disabled = true; $('peso').textContent = 'Preparando la copia…';
     await new Promise(r => setTimeout(r, 30)); // para que se vea el aviso en archivos grandes
-    let b = null; try { b = await actual.limpia(q); } catch (e) { console.warn(e); }
+    let b = null, motivo = ''; $('informe').hidden = true;
+    try { b = await actual.limpia(q); } catch (e) { console.warn(e); motivo = e.motivo || 'La copia no ha pasado nuestra comprobación.'; }
     if (mio !== intento) return;
+    if (!b && q.borrar) { // sin borrar lo escondido, casi siempre sí se puede
+      $('borrar').checked = false; $('borrar').disabled = true; await prepara();
+      $('tituloInforme').textContent = 'No podemos borrar lo escondido'; const li = crea('li'); li.append(crea('b', 'Por qué'), motivo); $('cambios').replaceChildren(li); $('informe').hidden = false; return;
+    }
     copia = b; $('guardar').hidden = !b; $('guardar').disabled = false;
     if (!b) { $('titulo').textContent = 'Lo hemos mirado, pero no podemos limpiarlo'; $('nota').textContent = ''; $('peso').textContent = 'La copia no ha pasado nuestra comprobación y preferimos no dártela.'; return; }
     $('titulo').textContent = DICE[actual.estado][0];
     const dentro = [];
-    if (!$('opMostrar').hidden) dentro.push(q.mostrar ? 'lo escondido sigue dentro, pero a la vista' : 'lo escondido sigue dentro');
-    if (!$('opComentarios').hidden && !q.comentarios) dentro.push('los comentarios se quedan, sin nombres');
+    if (b.informe) { $('tituloInforme').textContent = 'En esta copia'; cuenta(b.informe); if (b.informe.quedan.length) dentro.push('parte de lo escondido sigue dentro'); }
+    else if (!$('opMostrar').hidden) dentro.push(q.mostrar ? 'lo escondido sigue dentro, pero a la vista' : 'lo escondido sigue dentro');
+    if (!$('opComentarios').hidden && !q.comentarios && !(b.informe && b.informe.comentarios)) dentro.push('los comentarios se quedan, sin nombres');
     $('nota').textContent = dentro.length ? 'La copia no lleva los demás datos. Ojo: ' + dentro.join(', y ') + '.' : DICE[actual.estado][1];
     $('peso').textContent = 'Pesaba ' + mega(antes) + ' y la copia pesa ' + mega(b.size) + '. Ábrela y compruébala antes de enviarla.';
   }
@@ -169,7 +201,7 @@ h3{margin:22px 0 10px}
     $('datos').replaceChildren(...(r.lleva || []).flatMap(x => [crea('dt', x.t), crea('dd', x.v)]));
     lista('cajaEscondido', 'escondido', (r.escondido || []).map(x => { const li = crea('li'); li.append(crea('b', x.t), x.v); return li; }));
     lista('cajaComentarios', 'comentarios', (r.comentarios || []).map(c => { const li = crea('li'); if (c.q) li.append(crea('b', c.q)); li.append(corta(c.t || '(sin texto)')); return li; }));
-    $('opMostrar').hidden = !(r.escondido || []).length; $('mostrar').checked = false;
+    $('opMostrar').hidden = $('opBorrar').hidden = !(r.escondido || []).length; $('mostrar').checked = $('borrar').checked = $('borrar').disabled = false; $('informe').hidden = true;
     $('opComentarios').hidden = !(r.comentarios || []).length; $('quitar').checked = true;
     $('guardar').hidden = true; $('peso').textContent = '';
     $('resultado').hidden = false;
@@ -179,7 +211,9 @@ h3{margin:22px 0 10px}
     if (r.limpia) await prepara();
   }
 
-  $('quitar').onchange = $('mostrar').onchange = prepara;
+  $('quitar').onchange = prepara;
+  $('mostrar').onchange = () => { if ($('mostrar').checked) $('borrar').checked = false; prepara(); };
+  $('borrar').onchange = () => { if ($('borrar').checked) $('mostrar').checked = false; prepara(); };
   $('guardar').onclick = () => {
     if (!copia) return;
     const a = crea('a'), u = URL.createObjectURL(copia);
